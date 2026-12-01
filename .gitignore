@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local AI / MCP editor addons
+addons/godot_ai/
+addons/godot_omni/
