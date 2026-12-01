@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_data.gd" id="1_npc_data"]
+
+[resource]
+script = ExtResource("1_npc_data")
+npc_id = "pak_budi"
+npc_name = "Pak Budi"
+role = "Pedagang Benih"
+sprite_row = 0
+is_merchant = true
+dialogues_morning = Array[String](["Selamat pagi, petani muda! Pagi hari adalah waktu terbaik untuk menyiram tanaman.", "Nanti kalau tokoku sudah buka, kamu bisa membeli benih dan menjual hasil panenmu di sini."])
+dialogues_afternoon = Array[String](["Siang yang cerah! Jangan lupa cek apakah tanamanmu sudah disiram hari ini.", "Jagung hanya bisa tumbuh di musim Summer dan Autumn, sedangkan Lobak cocok untuk Spring."])
+dialogues_evening = Array[String](["Hari sudah mulai gelap. Jangan lupa beristirahat dan menulis Diary di dalam rumahmu!"])
+schedule = Array[Dictionary]([{
+"hour": 6,
+"position": Vector2(208, 128)
+}, {
+"hour": 12,
+"position": Vector2(248, 144)
+}, {
+"hour": 18,
+"position": Vector2(184, 128)
+}])

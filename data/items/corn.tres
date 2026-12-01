@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "corn"
+item_name = "Jagung"
+category = 2
+max_stack = 99
+buy_price = 0
+sell_price = 50
+crop_id = ""
+icon_index = 5
+description = "Hasil panen jagung manis. Dapat dijual di toko."

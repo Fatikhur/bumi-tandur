@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/farming/crop_data.gd" id="1_crop_data"]
+
+[resource]
+script = ExtResource("1_crop_data")
+crop_id = "turnip"
+crop_name = "Lobak"
+seed_name = "Benih Lobak"
+days_to_grow = 3
+growth_stages = 4
+sell_price = 30
+valid_seasons = Array[String](["Spring"])
+sprite_row = 0

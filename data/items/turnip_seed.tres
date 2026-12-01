@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "turnip_seed"
+item_name = "Benih Lobak"
+category = 1
+max_stack = 99
+buy_price = 15
+sell_price = 7
+crop_id = "turnip"
+icon_index = 2
+description = "Tumbuh dalam 3 hari di musim Spring."

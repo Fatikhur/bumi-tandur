@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/farming/crop_data.gd" id="1_crop_data"]
+
+[resource]
+script = ExtResource("1_crop_data")
+crop_id = "corn"
+crop_name = "Jagung"
+seed_name = "Benih Jagung"
+days_to_grow = 4
+growth_stages = 4
+sell_price = 50
+valid_seasons = Array[String](["Summer", "Autumn"])
+sprite_row = 1

@@ -1,0 +1,71 @@
+# Technical Notes — Bumi Tandur
+
+## 1. Engine & Environment
+- **Engine:** Godot 4.7.2-stable (Win64)
+- **MCP Integration:** `godot_ai` + `godot_omni` di `res://addons/`.
+  - `godot-ai` MCP server berjalan melalui `uv` cache dan mendengarkan koneksi WebSocket dari plugin editor (default port `9500`).
+
+## 2. Agreed Project Structure
+
+Folder dibuat secara bertahap sesuai milestone aktif (tidak membuat folder kosong sebelum dibutuhkan):
+
+```text
+res://
+├── addons/         # Plugin editor & MCP (godot_ai, godot_omni)
+├── assets/         # Dibuat bertahap: characters/, environment/, crops/, items/, ui/, audio/
+├── scenes/         # Dibuat bertahap: main/, player/, world/, farming/, npc/, fishing/, ui/
+├── scripts/        # Dibuat bertahap: core/, player/, farming/, inventory/, economy/, time/, npc/, fishing/
+├── data/           # Resource (.tres): crops/, items/, npc/, seasons/
+├── docs/           # GDD, Roadmap, Tasks, Project Status, Technical Notes
+└── project.godot
+```
+
+## 3. Architecture & Coding Standards (Godot 4.7)
+- Gunakan **typed GDScript** (`var speed: float = 100.0`, return types, parameter types) untuk kejelasan dan deteksi error dini.
+- Gunakan **Resource** (`.tres` / custom `class_name` extending `Resource`) untuk data item, tanaman, musim, dan NPC agar bersifat *data-driven*.
+- Gunakan **Signals** untuk komunikasi antar sistem (mis. `TimeManager` -> `FarmingSystem`, `Inventory` -> `ShopUI`) guna meminimalkan coupling.
+- Gunakan **Autoload** hanya untuk sistem global yang benar-benar memerlukannya (mis. `TimeManager`, `EconomyManager`, `InventoryManager`, `SaveManager` pada milestone terkait).
+- Pisahkan tanggung jawab: logic, data, UI, input, visual, dan save/load.
+
+## 4. Pixel Art Configuration
+Konfigurasi aktif di `project.godot` (diterapkan di Milestone 1):
+- `display/window/size/viewport_width=640`, `viewport_height=360`
+- `window/stretch/mode="canvas_items"`, `window/stretch/aspect="expand"`
+- `rendering/textures/canvas_textures/default_texture_filter=0` (**Nearest**) agar pixel art tajam dan tidak blur.
+- `Camera2D` pada `Player` menggunakan `zoom = Vector2(2, 2)` (efektif area pandang `320x180` pixel) dengan `position_smoothing_enabled = true`.
+- `assets/characters/player_placeholder.png` adalah aset placeholder sementara (64x96, 16x24 per frame) untuk Milestone 1 dan akan diganti pada tahap polish/asset final.
+
+## 5. World & TileMap Architecture (Milestone 2)
+- Ukuran tile standar: **16x16 pixel** (`world_tileset.tres`).
+- Menggunakan node `TileMapLayer` (standar Godot 4.3+/4.7) alih-alih `TileMap` lama:
+  - `GroundLayer` (`z_index = -10`): tanah, rumput, jalan, petak lahan, dan kolam air (dengan collision di tile air).
+  - `BoundaryLayer` (`y_sort_enabled = true`): pagar dan semak pembatas area pertanian.
+- `BuildingsAndProps` (`y_sort_enabled = true`) dan `Main` (`y_sort_enabled = true`) memastikan pemain dapat berjalan di depan maupun di belakang rumah dan pohon secara natural.
+
+## 6. Interaction System Architecture (Milestone 3)
+- **Physics Layer:** Layer 1 = `World`, Layer 2 = `Interactable`.
+- `Interactable` (`scripts/core/interactable.gd`) adalah komponen/base class `Area2D` (`collision_layer = 2`, `monitorable = true`) yang dapat ditempel atau di-extend oleh objek apa pun (Signpost, NPC, Shipping Bin, Fishing Spot, Door).
+- `Interactor` (`scripts/player/interactor.gd`) pada `Player` (`collision_mask = 2`, `monitoring = true`) memilih `Interactable` valid terdekat dan memancarkan `target_changed` ke UI (`InteractionPrompt`).
+- Gunakan `preload()` untuk referensi tipe lintas skrip agar skrip tetap valid di headless CLI maupun editor sebelum `global_script_class_cache.cfg` diperbarui.
+
+## 7. Farming System Architecture (Milestone 4)
+- **Persistence:** `FarmingManager` didaftarkan sebagai Autoload di `project.godot` dan menyimpan dictionary `plots` berbasis koordinat grid `Vector2i`, sehingga status tanah dan pertumbuhan tanaman tidak hilang saat berpindah scene.
+- **Data-Driven Crops:** Setiap jenis tanaman didefinisikan melalui `CropData` (`Resource` `.tres` di `data/crops/`).
+- **Growth Rule:** Pada `FarmingManager.advance_day()`, hanya tanaman di petak dengan `watered == true` yang bertambah `growth_days`-nya; setelah itu `watered` di-reset ke `false`.
+- **Decoupled Visuals:** `FarmPlot` hanya membaca state dari `FarmingManager` dan bereaksi terhadap signal `plot_changed` / `plots_refreshed`.
+
+## 8. Inventory & Item Architecture (Milestone 5)
+- **Data-Driven Items:** Semua item menggunakan `ItemData` (`Resource` `.tres` di `data/items/`). Benih memiliki `crop_id` untuk terhubung ke `CropData` di `FarmingManager`.
+- **InventoryManager Autoload:** Menyimpan 16 slot (`slots[0..5]` berfungsi sebagai Hotbar) dengan stacking otomatis hingga `max_stack` dan validasi `remove_item()`/`remove_from_slot()` agar jumlah tidak pernah negatif.
+- **UI Layering:** `InventoryUI` berada di `layer = 5`, `InteractionPrompt` digeser ke atas Hotbar (`offset_top = -80`), dan `MessageBox` di `layer = 10` sehingga tidak saling bertumpuk.
+
+## 9. Time & Season Architecture (Milestone 6)
+- **Single Source of Truth:** `TimeManager` (Autoload pertama sebelum `FarmingManager`) mengelola jam (`06:00`–`24:00`), hari, musim, dan tahun.
+- **Data-Driven Seasons:** Durasi dan nuansa warna musim disimpan di `SeasonData` (`data/seasons/*.tres`), tidak di-hardcode.
+- **Seasonal Crop Rules:** `FarmingManager` memvalidasi `valid_seasons` saat `plant_seed()` dan membersihkan tanaman yang tidak kompatibel saat `season_changed`.
+- **Pause Sync:** `Main._update_player_lock()` menjeda `TimeManager.is_paused` ketika `MessageBox` atau Tas `InventoryUI` sedang terbuka.
+
+## 10. NPC & Dialogue Architecture (Milestone 7)
+- **Data-Driven NPCs:** `NPCData` (`Resource` di `data/npc/*.tres`) menyimpan identitas, `sprite_row`, flag `is_merchant`, dialog pagi/siang/sore, dan `schedule` (`hour` → `position`).
+- **Reusable Scene:** Satu scene `scenes/npc/npc.tscn` dapat dipakai oleh banyak NPC hanya dengan mengganti `npc_data`.
+- **Shop Hook:** `NPC` memancarkan `npc_talked(npc_data)` dan memiliki `is_merchant`, sehingga Milestone 8 dapat langsung membuka Toko saat berinteraksi dengan pedagang (`Pak Budi`).

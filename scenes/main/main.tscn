@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main_script"]
+[ext_resource type="PackedScene" path="res://scenes/world/farm_world.tscn" id="2_farm_world"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction_prompt.tscn" id="4_prompt_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/message_box.tscn" id="5_msg_box_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/farming_hud.tscn" id="6_farming_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="7_inventory_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/storage_ui.tscn" id="8_storage_ui"]
+
+[node name="Main" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_main_script")
+
+[node name="WorldContainer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="FarmWorld" parent="WorldContainer" instance=ExtResource("2_farm_world")]
+
+[node name="Player" parent="." instance=ExtResource("3_player_scene")]
+position = Vector2(120, 104)
+
+[node name="InteractionPrompt" parent="." instance=ExtResource("4_prompt_scene")]
+
+[node name="MessageBox" parent="." instance=ExtResource("5_msg_box_scene")]
+
+[node name="FarmingHUD" parent="." instance=ExtResource("6_farming_hud")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("7_inventory_ui")]
+
+[node name="StorageUI" parent="." instance=ExtResource("8_storage_ui")]
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_data.gd" id="1_npc_data"]
+
+[resource]
+script = ExtResource("1_npc_data")
+npc_id = "bu_sari"
+npc_name = "Bu Sari"
+role = "Warga Desa"
+sprite_row = 1
+is_merchant = false
+dialogues_morning = Array[String](["Halo! Senang melihat lahan pertanian ini kembali terawat.", "Bunga-bunga di halaman terlihat makin segar setiap pagi."])
+dialogues_afternoon = Array[String](["Kalau tasmu penuh, kamu bisa menyimpan sebagian barang di Peti Penyimpanan dalam rumah.", "Semoga panenmu melimpah musim ini!"])
+dialogues_evening = Array[String](["Udara sore di desa ini selalu terasa tenang, ya."])
+schedule = Array[Dictionary]([{
+"hour": 6,
+"position": Vector2(144, 168)
+}, {
+"hour": 12,
+"position": Vector2(192, 160)
+}, {
+"hour": 18,
+"position": Vector2(128, 136)
+}])

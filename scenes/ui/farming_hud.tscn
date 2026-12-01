@@ -1,0 +1,63 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/farming_hud.gd" id="1_hud_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.12, 0.1, 0.09, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.58, 0.4, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="FarmingHUD" type="CanvasLayer"]
+script = ExtResource("1_hud_script")
+
+[node name="TopLeft" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 320.0
+offset_bottom = 76.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="TopLeft"]
+layout_mode = 0
+offset_right = 290.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Margin" type="MarginContainer" parent="TopLeft/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DayLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
+theme_override_font_sizes/font_size = 11
+text = "Hari: 1  |  [N] Ganti Hari"
+
+[node name="ToolLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.92, 0.88, 1)
+theme_override_font_sizes/font_size = 10
+text = "Alat: [1:Cangkul]  2:Lobak  3:Jagung  4:Siram"
+
+[node name="HarvestLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 10
+text = "Panen: 0  |  [F] Pakai Alat / Panen"

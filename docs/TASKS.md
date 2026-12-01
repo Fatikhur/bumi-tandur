@@ -1,0 +1,81 @@
+# Task Checklist — Bumi Tandur
+
+## Milestone 0 — Project Audit & Foundation
+- [x] Audit struktur folder dan file project yang ada
+- [x] Identifikasi versi Godot (`Godot_v4.7.2-stable_win64`)
+- [x] Periksa konfigurasi `project.godot`
+- [x] Periksa koneksi Godot MCP (`godot-mcp` / `godot-ai`) dan pasang addon `godot_ai` + `godot_omni`
+- [x] Aktifkan plugin `godot_ai` dan `godot_omni` di `project.godot`
+- [x] Buat `docs/GDD.md`
+- [x] Buat `docs/ROADMAP.md`
+- [x] Buat `docs/TASKS.md`
+- [x] Buat `docs/PROJECT_STATUS.md`
+- [x] Buat `docs/TECHNICAL_NOTES.md`
+- [ ] **User Action:** Reload project di Godot Editor (`Project -> Reload Current Project`) agar sesi MCP aktif
+
+## Milestone 1 — Player Movement
+- [x] Planning Milestone 1
+- [x] Siapkan folder `scenes/player/`, `scripts/player/`, `assets/characters/` (placeholder)
+- [x] Buat player scene (`CharacterBody2D`, `CollisionShape2D`, `AnimatedSprite2D`, `Camera2D`)
+- [x] Implementasi movement 2D 4-arah dan input map (`move_up`, `move_down`, `move_left`, `move_right`)
+- [x] Implementasi animasi dasar (idle & walk 4 arah)
+- [x] Buat minimal test scene (`scenes/main/main.tscn`) dengan obstacle solid untuk uji collision & kamera
+- [x] Verifikasi headless run tanpa error; **User Action:** Playtest manual di Godot Editor (`F5`) untuk menguji feel movement, animasi, dan collision
+
+## Milestone 2 — World & Pixel Art Environment
+- [x] Buat tileset pixel art placeholder (`assets/environment/world_tileset.png`) & `TileSet` resource (`world_tileset.tres`) dengan physics collision pada air, pagar, dan semak batas
+- [x] Buat aset prop placeholder (`house_placeholder.png`, `tree_placeholder.png`)
+- [x] Bangun `scenes/world/farm_world.tscn` menggunakan `TileMapLayer` (`GroundLayer`, `BoundaryLayer`) + `BuildingsAndProps` (Farmhouse, 4 Tree, `PlayerSpawn`)
+- [x] Hubungkan `FarmWorld` dan `Player` di `scenes/main/main.tscn` dengan Y-sorting
+- [ ] **User Action:** Fokuskan Godot Editor agar 3 PNG baru ter-import, lalu tekan `F5` untuk menguji eksplorasi dunia & collision
+
+## Milestone 3 — Interaction System
+- [x] Buat base class reusable `Interactable` (`scripts/core/interactable.gd`) pada physics layer 2 (`Interactable`)
+- [x] Buat `Interactor` (`scripts/player/interactor.gd`) pada `Player` untuk mendeteksi objek terdekat dan memicu `interact()`
+- [x] Tambahkan input action `interact` (`E` / `Space`) di `project.godot`
+- [x] Buat UI `InteractionPrompt` (`scenes/ui/interaction_prompt.tscn`, `scripts/ui/interaction_prompt.gd`) untuk feedback `[E] <Action>`
+- [x] Buat objek uji `Signpost` (`scripts/world/signpost.gd`) di `FarmWorld`
+- [x] Verifikasi headless GDScript tanpa parse/script error; **User Action:** Uji interaksi di Godot Editor (`F5`) dengan mendekati papan petunjuk dan menekan `E` / `Space`
+
+## Milestone 4 — Farming System
+- [x] Buat `CropData` Resource (`scripts/farming/crop_data.gd`) & data contoh (`data/crops/turnip.tres`, `corn.tres`)
+- [x] Buat sprite placeholder tanah & tanaman (`assets/farming/soil_tiles.png`, `assets/crops/crops_placeholder.png`)
+- [x] Buat Autoload `FarmingManager` (`scripts/farming/farming_manager.gd`) agar data lahan & tanaman persisten antar scene
+- [x] Buat `FarmPlot` (`scenes/farming/farm_plot.tscn`, `scripts/farming/farm_plot.gd`) untuk visual tanah cangkul/siram & tahapan tanaman
+- [x] Buat `PlayerFarming` (`scripts/player/player_farming.gd`) dan `FarmingHUD` (`scenes/ui/farming_hud.tscn`) untuk memilih alat (`1-4`), memakai alat (`F`), panen, dan uji ganti hari (`N`)
+- [x] Uji unit logika `FarmingManager` (`FARMING_LOGIC_TEST_PASSED`) & verifikasi headless tanpa script error; **User Action:** Fokuskan Godot Editor agar PNG baru ter-import, lalu uji alur cangkul → tanam → siram → ganti hari (`N`) → panen dengan `F5`
+
+## Milestone 5 — Inventory & Item System
+- [x] Buat `ItemData` Resource (`scripts/inventory/item_data.gd`) & data item awal (`data/items/*.tres`: `hoe`, `watering_can`, `turnip_seed`, `corn_seed`, `turnip`, `corn`)
+- [x] Buat sprite ikon item placeholder (`assets/items/items_placeholder.png`)
+- [x] Buat Autoload `InventoryManager` (`scripts/inventory/inventory_manager.gd`) dengan sistem 16 slot, item stack, dan 6 slot Hotbar
+- [x] Buat `InventoryUI` (`scenes/ui/inventory_ui.tscn`, `scripts/ui/inventory_ui.gd`) untuk Hotbar & panel Tas (`I` / `Tab`)
+- [x] Hubungkan `PlayerFarming` & `FarmingHUD` ke `InventoryManager` (konsumsi benih saat tanam, hasil panen masuk ke inventory)
+- [x] Uji unit `InventoryManager` (`INVENTORY_LOGIC_TEST_PASSED`) & verifikasi headless tanpa error; **User Action:** Fokuskan Godot Editor agar `items_placeholder.png` ter-import, lalu uji hotbar, tas (`I`), tanam, dan panen dengan `F5`
+
+## Milestone 6 — Time & Season System
+- [x] Buat `SeasonData` Resource (`scripts/time/season_data.gd`) & konfigurasi 4 musim (`data/seasons/spring.tres`, `summer.tres`, `autumn.tres`, `winter.tres`, default 28 hari)
+- [x] Buat Autoload `TimeManager` (`scripts/time/time_manager.gd`) sebagai *single source of truth* untuk jam, hari, musim, dan tahun
+- [x] Hubungkan `FarmingManager` ke `TimeManager` (validasi musim saat tanam & pelayuan tanaman saat ganti musim)
+- [x] Tambahkan `SleepDoor` di pintu rumah (`scripts/world/sleep_door.gd`), `SeasonModulate` di `FarmWorld` (`scripts/world/farm_world.gd`), dan jam/kalender di `FarmingHUD`
+- [x] Uji unit `TimeManager` + `FarmingManager` (`TIME_SEASON_TEST_PASSED`) & verifikasi headless tanpa error; **User Action:** Uji di Godot Editor (`F5`) untuk melihat jam berjalan, tidur di pintu rumah, dan aturan musim saat menanam Jagung di Spring
+
+## Milestone 7 — NPC & Dialogue
+- [x] Buat sprite placeholder NPC (`assets/characters/npcs_placeholder.png`) & `NPCData` Resource (`scripts/npc/npc_data.gd`)
+- [x] Buat data NPC: `data/npc/pak_budi.tres` (`is_merchant = true`) & `data/npc/bu_sari.tres`
+- [x] Upgrade `MessageBox` (`scripts/ui/message_box.gd`) untuk dialog berurutan (`show_dialogue`) dengan indikator `[E] Lanjut (1/2)`
+- [x] Buat scene NPC reusable (`scenes/npc/npc.tscn`, `scripts/npc/npc.gd`, `scripts/npc/npc_interactable.gd`) terhubung ke `TimeManager` untuk jadwal & dialog berbasis waktu
+- [x] Tempatkan `PakBudi` dan `BuSari` di `FarmWorld`
+- [x] Uji unit NPC (`NPC_LOGIC_TEST_PASSED`) & verifikasi headless tanpa error; **User Action:** Fokuskan Godot Editor agar `npcs_placeholder.png` ter-import, lalu dekati Pak Budi & Bu Sari dengan `F5` dan tekan `E` untuk berbicara
+
+## Milestone 8 — Economy & Shop
+- [ ] Planning & implementasi sistem ekonomi & toko
+
+## Milestone 9 — Fishing System
+- [ ] Planning & implementasi sistem memancing
+
+## Milestone 10 — Save & Load
+- [ ] Planning & implementasi sistem save & load
+
+## Milestone 11 — Polish & Optimization
+- [ ] Polish, audio, UI, optimasi, dan playtesting
