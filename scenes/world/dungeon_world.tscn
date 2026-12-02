@@ -1,0 +1,225 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/dungeon_world.gd" id="1_dungeon_script"]
+[ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
+[ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="3_door_portal"]
+[ext_resource type="PackedScene" path="res://scenes/monster/monster.tscn" id="4_monster_scene"]
+[ext_resource type="Resource" path="res://data/monsters/slime_hijau.tres" id="5_slime_data"]
+[ext_resource type="Resource" path="res://data/monsters/kelelawar_gua.tres" id="6_bat_data"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_props.png" id="7_dungeon_props"]
+[ext_resource type="PackedScene" path="res://scenes/world/dungeon_chest.tscn" id="8_chest_scene"]
+[ext_resource type="Script" path="res://scripts/world/signpost.gd" id="9_signpost"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_v"]
+size = Vector2(16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_small"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stalagmite"]
+size = Vector2(22, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 14.0
+
+[node name="DungeonWorld" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_dungeon_script")
+
+[node name="CaveAmbient" type="CanvasModulate" parent="."]
+color = Color(0.78, 0.8, 0.9, 1)
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("2_tileset")
+
+[node name="BoundaryLayer" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("2_tileset")
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Torch_1" type="StaticBody2D" parent="Props"]
+position = Vector2(56, 152)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Torch_1"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Torch_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Torch_2" type="StaticBody2D" parent="Props"]
+position = Vector2(144, 152)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Torch_2"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Torch_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Torch_3" type="StaticBody2D" parent="Props"]
+position = Vector2(368, 152)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Torch_3"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Torch_3"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Crystal_1" type="StaticBody2D" parent="Props"]
+position = Vector2(208, 72)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Crystal_1"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Crystal_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Crystal_2" type="StaticBody2D" parent="Props"]
+position = Vector2(336, 288)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Crystal_2"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Crystal_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Crystal_3" type="StaticBody2D" parent="Props"]
+position = Vector2(512, 184)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Crystal_3"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Crystal_3"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Stalagmite_1" type="StaticBody2D" parent="Props"]
+position = Vector2(272, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Stalagmite_1"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(48, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Stalagmite_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_stalagmite")
+
+[node name="Stalagmite_2" type="StaticBody2D" parent="Props"]
+position = Vector2(240, 280)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Stalagmite_2"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(48, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Stalagmite_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_stalagmite")
+
+[node name="CaveSign" type="StaticBody2D" parent="Props"]
+position = Vector2(96, 128)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CaveSign"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CaveSign"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Interactable" type="Area2D" parent="Props/CaveSign"]
+script = ExtResource("9_signpost")
+title_text = "Prasasti Gua Tandur"
+message_text = "Aula Masuk aman dari monster. Di balik gerbang timur terdapat Aula Kristal dan Ruang Harta Karun. Siapkan Pedang Kayu [Space]!"
+prompt_text = "Baca Prasasti"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CaveSign/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Chest_1" parent="Props" instance=ExtResource("8_chest_scene")]
+position = Vector2(512, 112)
+
+[node name="Interactable" parent="Props/Chest_1" index="2"]
+chest_id = "dungeon_chest_1"
+reward_gold = 80
+reward_item_id = "corn_seed"
+reward_item_count = 3
+
+[node name="Chest_2" parent="Props" instance=ExtResource("8_chest_scene")]
+position = Vector2(512, 264)
+
+[node name="Interactable" parent="Props/Chest_2" index="2"]
+chest_id = "dungeon_chest_2"
+reward_gold = 120
+reward_item_id = "slime_gel"
+reward_item_count = 2
+
+[node name="Monsters" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Slime_1" parent="Monsters" instance=ExtResource("4_monster_scene")]
+position = Vector2(224, 128)
+monster_data = ExtResource("5_slime_data")
+
+[node name="Slime_2" parent="Monsters" instance=ExtResource("4_monster_scene")]
+position = Vector2(288, 248)
+monster_data = ExtResource("5_slime_data")
+
+[node name="Bat_1" parent="Monsters" instance=ExtResource("4_monster_scene")]
+position = Vector2(320, 144)
+monster_data = ExtResource("6_bat_data")
+
+[node name="Slime_3" parent="Monsters" instance=ExtResource("4_monster_scene")]
+position = Vector2(448, 136)
+monster_data = ExtResource("5_slime_data")
+
+[node name="Bat_2" parent="Monsters" instance=ExtResource("4_monster_scene")]
+position = Vector2(464, 240)
+monster_data = ExtResource("6_bat_data")
+
+[node name="ScenicPortal" type="Area2D" parent="."]
+position = Vector2(8, 192)
+script = ExtResource("3_door_portal")
+target_scene_path = "res://scenes/world/scenic_world.tscn"
+target_spawn_name = "FromDungeonSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScenicPortal"]
+shape = SubResource("RectangleShape2D_gate_v")
+
+[node name="FromScenicSpawn" type="Marker2D" parent="."]
+position = Vector2(40, 192)
+
+[editable path="Props/Chest_1"]
+[editable path="Props/Chest_2"]

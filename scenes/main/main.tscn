@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/storage_ui.tscn" id="8_storage_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="9_shop_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="10_pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fishing_minigame.tscn" id="11_fishing_minigame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_map_ui.tscn" id="12_world_map_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/minimap_ui.tscn" id="13_minimap_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_board_ui.tscn" id="14_quest_board_ui"]
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
@@ -36,6 +40,14 @@ position = Vector2(120, 104)
 [node name="ShopUI" parent="." instance=ExtResource("9_shop_ui")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("10_pause_menu")]
+
+[node name="FishingMinigame" parent="." instance=ExtResource("11_fishing_minigame")]
+
+[node name="WorldMapUI" parent="." instance=ExtResource("12_world_map_ui")]
+
+[node name="MinimapUI" parent="." instance=ExtResource("13_minimap_ui")]
+
+[node name="QuestBoardUI" parent="." instance=ExtResource("14_quest_board_ui")]
 
 [node name="TransitionLayer" type="CanvasLayer" parent="."]
 layer = 20

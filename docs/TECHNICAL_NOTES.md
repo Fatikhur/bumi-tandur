@@ -86,3 +86,41 @@ Konfigurasi aktif di `project.godot` (diterapkan di Milestone 1):
 ## 14. Audio & Rendering Polish (Milestone 11)
 - **Audio Pooling:** `AudioManager` (Autoload) memutar `bgm_cozy.wav` secara loop dan menggunakan pool 6 `AudioStreamPlayer` untuk SFX (`hoe`, `plant`, `water`, `harvest`, `coin`, `ui`, `catch`) tanpa alokasi node berulang.
 - **Pixel-Perfect Snapping:** `rendering/2d/snap/snap_2d_transforms_to_pixel=true` aktif di `project.godot` untuk menjaga kestabilan pixel art saat kamera bergerak.
+
+## 15. Fantasy Expansion Integration Plan (Milestone F0)
+Prinsip utama: **memperluas sistem existing tanpa membuat duplikat**:
+- **World Transitions:** Gunakan `DoorPortal` (`scripts/world/door_portal.gd`) + `Main.change_world()` (`WorldContainer`) untuk menghubungkan Farm, Village, Market District, Plaza, Guild, Scenic Area, dan Cave/Dungeon.
+- **Inventory & Equipment:** Gunakan `ItemData` (`scripts/inventory/item_data.gd`) dan `InventoryManager` untuk pedang, pickaxe, material monster/mining, dan item quest (tambah enum/field opsional di `ItemData` bila perlu, tanpa membuat inventory RPG terpisah).
+- **Economy & Shops:** Gunakan `EconomyManager` dan `ShopUI` (`open(merchant_name)` / filter barang per toko bila diperlukan di F2) untuk Seed Shop, General Store, dan Weapon Shop.
+- **Fishing:** Gunakan `FishingSpot` + `FishingMinigame` di area sungai/air terjun (Milestone F3).
+- **Interaction & UI:** Gunakan `Interactable` untuk Quest Board, Guild NPC, portal dungeon, dan node tambang, serta `MessageBox` untuk dialog.
+- **Save/Load:** Perluas `SaveManager` (`version` 2 → 3 pada F10) dengan backward-compatible defaults untuk `quests`, `player_hp`, dan `dungeon` state.
+
+## 16. World Map & Location Graph (Milestone F1)
+- **WorldRegistry:** `scripts/world/world_registry.gd` menjadi sumber tunggal metadata lokasi (`id`, `name`, `subtitle`, `scene_path`, `grid_pos`).
+- **Jalur Dunia:** `HouseInterior ↔ FarmWorld ↔ VillageWorld ↔ ScenicWorld ↔ DungeonWorld` seluruhnya menggunakan `DoorPortal` (`auto_trigger = true` untuk gerbang jalan) dan `Main.change_world()`.
+- **WorldMapUI:** Dibuka dengan tombol **V** (`toggle_map`) dan ikut mengunci pergerakan pemain + menjeda `TimeManager` melalui `Main._is_any_modal_open()`.
+
+## 17. Village & Market District Architecture (Milestone F2)
+- **Expanded Village Layout:** `VillageWorld` diperluas menjadi `38x24` tile dengan pembagian zona jelas: Village Plaza (tengah), perumahan & jalur utara ke `ScenicWorld`, Market District (selatan), serta jalur timur menuju `GuildHall` placeholder.
+- **Reusable Merchant Filtering:** `NPCData` menambahkan `shop_categories: Array[int] = []` (kosong = semua kategori). `ShopUI.open(merchant_name, categories)` memfilter item mode Beli berdasarkan `ItemData.category` sambil tetap memakai `EconomyManager` & `InventoryManager` terpusat.
+
+## 18. Scenic Area & Reusable FishingSpot (Milestone F3)
+- **ScenicWorld (`32x22`):** Sungai mengalir dengan collision tile air, jembatan kayu (`WoodenBridge` + `BridgeRailLeft/Right`), serta `WaterfallCliff` 2-frame dengan partikel kabut.
+- **Reusable `FishingSpot`:** `scripts/fishing/fishing_spot.gd` mengganti `WATER_RECT` statis dengan `@export var water_rect` (default tetap untuk `FarmWorld`), sehingga `ScenicWorld` (`RiverFishingSpot`) menggunakan ulang `FishingSpot` dan `FishingMinigame` tanpa duplikasi.
+
+## 19. Adventurer Guild & Quest System (Milestone F4)
+- **QuestManager (Autoload):** `scripts/quest/quest_manager.gd` memuat seluruh `QuestData` dari `res://data/quests/`, mengelola transisi `AVAILABLE -> ACCEPTED -> COMPLETED -> CLAIMED`, mendengarkan `InventoryManager.inventory_changed` untuk quest `COLLECT`, dan `Main.change_world()` untuk quest `EXPLORE`.
+- **Guild & UI:** `QuestBoardUI` (`[Q]` atau interaksi `QuestBoard` di `GuildInterior`) terhubung ke `Main._is_any_modal_open_except_quest()` sehingga pergerakan pemain & `TimeManager` terjeda saat UI terbuka. `export_state()` / `import_state()` sudah disiapkan untuk integrasi `SaveManager` pada F10.
+
+## 20. Combat Foundation Architecture (Milestone F5)
+- **Modular Combat Components:** `HealthComponent`, `Hitbox`, dan `Hurtbox` (layer 4) dirancang independen dari `Player` agar dapat langsung dipakai ulang oleh Monster di Milestone F6.
+- **PlayerCombat:** Mendukung serangan pedang 4-arah via `[Space]` (`attack`) atau `[F]` (`use_tool`) saat item kategori `WEAPON` terpilih di Hotbar, dilengkapi cooldown, `SlashArc`, knockback, i-frame, floating damage label, serta `player_defeated` yang memicu respawn aman di `Main._on_player_defeated()`.
+
+## 21. Monster System Architecture (Milestone F6)
+- **Data-Driven `MonsterData`:** `scripts/monster/monster_data.gd` mendefinisikan statistik, kecepatan, jangkauan deteksi/serang, dan tabel loot.
+- **Reusable `Monster` & `LootDrop`:** `scenes/monster/monster.tscn` memakai ulang `HealthComponent`, `Hurtbox` (`team = "enemy"`), dan `Hitbox` (`team = "enemy"`), memancarkan `monster_defeated` ke `QuestManager.report_progress(DEFEAT, monster_id, 1)`, serta menjatuhkan `LootDrop` ke `InventoryManager`.
+
+## 22. Cave & Dungeon Architecture (Milestone F7)
+- **3-Room Modular Layout (`36x24`):** `DungeonWorld` membagi area menjadi Ruang Masuk Aman (barat), Aula Kristal (tengah), dan Ruang Harta (timur) yang terhubung koridor 2-tile, dengan `CaveAmbient` (`CanvasModulate`), obor, kristal, stalagmit, dan sinyal `dungeon_cleared` saat semua monster kalah.
+- **DungeonChest:** `scripts/world/dungeon_chest.gd` mewarisi `Interactable` dan memberikan reward satu kali melalui `EconomyManager` & `InventoryManager`.

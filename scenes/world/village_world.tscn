@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/village_world.gd" id="1_village_script"]
 [ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="7_npc_scene"]
 [ext_resource type="Resource" path="res://data/npc/pak_budi.tres" id="8_pak_budi"]
 [ext_resource type="Resource" path="res://data/npc/bu_sari.tres" id="9_bu_sari"]
+[ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="10_village_props"]
+[ext_resource type="Resource" path="res://data/npc/mbak_rina.tres" id="11_mbak_rina"]
+[ext_resource type="Resource" path="res://data/npc/mas_agung.tres" id="12_mas_agung"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_house"]
 size = Vector2(48, 20)
@@ -17,13 +20,28 @@ size = Vector2(48, 20)
 size = Vector2(12, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sign"]
-size = Vector2(10, 6)
+size = Vector2(18, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fountain"]
+size = Vector2(36, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stall"]
+size = Vector2(44, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench"]
+size = Vector2(28, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lantern"]
+size = Vector2(8, 6)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
-radius = 10.0
+radius = 14.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_road_portal"]
 size = Vector2(16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_north_portal"]
+size = Vector2(32, 16)
 
 [node name="VillageWorld" type="Node2D"]
 y_sort_enabled = true
@@ -43,7 +61,7 @@ tile_set = ExtResource("2_tileset")
 y_sort_enabled = true
 
 [node name="VillagerHouse" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(120, 72)
+position = Vector2(144, 88)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/VillagerHouse"]
 texture = ExtResource("3_house_tex")
@@ -54,7 +72,7 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_house")
 
 [node name="ShopHouse" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(232, 72)
+position = Vector2(400, 88)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/ShopHouse"]
 texture = ExtResource("3_house_tex")
@@ -64,8 +82,206 @@ offset = Vector2(0, -24)
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_house")
 
+[node name="GuildHall" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(528, 128)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildHall"]
+modulate = Color(0.84, 0.88, 0.98, 1)
+texture = ExtResource("3_house_tex")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildHall"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_house")
+
+[node name="GuildBoard" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(496, 152)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBoard"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBoard"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Interactable" type="Area2D" parent="BuildingsAndProps/GuildBoard"]
+script = ExtResource("5_signpost")
+title_text = "Balai Guild Petualang"
+message_text = "Balai Guild Petualang sudah dibuka! Masuk melalui pintu Balai Guild untuk menemui Kapten Arya dan Papan Quest."
+prompt_text = "Baca Papan Guild"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBoard/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PlazaFountain" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(288, 176)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaFountain"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/PlazaFountain"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_fountain")
+
+[node name="Interactable" type="Area2D" parent="BuildingsAndProps/PlazaFountain"]
+script = ExtResource("5_signpost")
+title_text = "Air Mancur Alun-Alun"
+message_text = "Air mancur batu di pusat Alun-Alun Desa Tandur. Suara gemericik airnya membuat suasana desa terasa damai."
+prompt_text = "Periksa Air Mancur"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/PlazaFountain/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PlazaBench_1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(216, 144)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaBench_1"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(48, 40, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/PlazaBench_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="PlazaBench_2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(360, 144)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaBench_2"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(48, 40, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/PlazaBench_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="Lantern_1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(248, 136)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_1"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(80, 40, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Lantern_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_lantern")
+
+[node name="Lantern_2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(328, 136)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_2"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(80, 40, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Lantern_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_lantern")
+
+[node name="Lantern_Market_1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(136, 264)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_Market_1"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(80, 40, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Lantern_Market_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_lantern")
+
+[node name="Lantern_Market_2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(440, 264)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_Market_2"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(80, 40, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Lantern_Market_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_lantern")
+
+[node name="VillageSign" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(176, 152)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/VillageSign"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/VillageSign"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Interactable" type="Area2D" parent="BuildingsAndProps/VillageSign"]
+script = ExtResource("5_signpost")
+title_text = "Papan Petunjuk Desa Tandur"
+message_text = "Utara: Sungai & Air Terjun | Tengah: Alun-Alun | Selatan: Distrik Pasar (Kios Benih, Toko Umum, Pandai Besi) | Timur: Balai Guild."
+prompt_text = "Baca Papan Desa"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/VillageSign/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="SeedStall" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(176, 320)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/SeedStall"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(48, 0, 48, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/SeedStall"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_stall")
+
+[node name="GeneralStall" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(288, 320)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GeneralStall"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(96, 0, 48, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GeneralStall"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_stall")
+
+[node name="BlacksmithStall" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(400, 320)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/BlacksmithStall"]
+texture = ExtResource("10_village_props")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(144, 0, 48, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/BlacksmithStall"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_stall")
+
 [node name="Tree_1" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(56, 80)
+position = Vector2(64, 96)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_1"]
 texture = ExtResource("4_tree_tex")
@@ -76,7 +292,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_tree")
 
 [node name="Tree_2" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(360, 128)
+position = Vector2(544, 240)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_2"]
 texture = ExtResource("4_tree_tex")
@@ -87,7 +303,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_tree")
 
 [node name="Tree_3" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(320, 224)
+position = Vector2(80, 320)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_3"]
 texture = ExtResource("4_tree_tex")
@@ -97,43 +313,36 @@ offset = Vector2(0, -20)
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_tree")
 
-[node name="VillageSign" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(104, 152)
+[node name="Tree_4" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(512, 320)
 
-[node name="PostVisual" type="ColorRect" parent="BuildingsAndProps/VillageSign"]
-offset_left = -2.0
-offset_top = -8.0
-offset_right = 2.0
-color = Color(0.42, 0.27, 0.16, 1)
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_4"]
+texture = ExtResource("4_tree_tex")
+offset = Vector2(0, -20)
 
-[node name="BoardVisual" type="ColorRect" parent="BuildingsAndProps/VillageSign"]
-offset_left = -6.0
-offset_top = -14.0
-offset_right = 6.0
-offset_bottom = -6.0
-color = Color(0.68, 0.48, 0.28, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/VillageSign"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Tree_4"]
 position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_sign")
-
-[node name="Interactable" type="Area2D" parent="BuildingsAndProps/VillageSign"]
-script = ExtResource("5_signpost")
-title_text = "Alun-Alun Desa Tandur"
-message_text = "Selamat datang di Desa Tandur! Kamu bisa berbincang dengan Pak Budi dan Bu Sari di sekitar alun-alun."
-prompt_text = "Baca Papan Desa"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/VillageSign/Interactable"]
-position = Vector2(0, -2)
-shape = SubResource("CircleShape2D_interact")
+shape = SubResource("RectangleShape2D_tree")
 
 [node name="PakBudi" parent="BuildingsAndProps" instance=ExtResource("7_npc_scene")]
-position = Vector2(208, 128)
+position = Vector2(176, 288)
 npc_data = ExtResource("8_pak_budi")
+wander_radius = 12.0
 
 [node name="BuSari" parent="BuildingsAndProps" instance=ExtResource("7_npc_scene")]
-position = Vector2(144, 168)
+position = Vector2(224, 152)
 npc_data = ExtResource("9_bu_sari")
+wander_radius = 28.0
+
+[node name="MbakRina" parent="BuildingsAndProps" instance=ExtResource("7_npc_scene")]
+position = Vector2(288, 288)
+npc_data = ExtResource("11_mbak_rina")
+wander_radius = 12.0
+
+[node name="MasAgung" parent="BuildingsAndProps" instance=ExtResource("7_npc_scene")]
+position = Vector2(400, 288)
+npc_data = ExtResource("12_mas_agung")
+wander_radius = 12.0
 
 [node name="FarmPortal" type="Area2D" parent="."]
 position = Vector2(8, 176)
@@ -148,3 +357,30 @@ shape = SubResource("RectangleShape2D_road_portal")
 
 [node name="FromFarmSpawn" type="Marker2D" parent="."]
 position = Vector2(40, 176)
+
+[node name="ScenicPortal" type="Area2D" parent="."]
+position = Vector2(288, 8)
+script = ExtResource("6_door_portal")
+target_scene_path = "res://scenes/world/scenic_world.tscn"
+target_spawn_name = "FromVillageSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScenicPortal"]
+shape = SubResource("RectangleShape2D_north_portal")
+
+[node name="FromScenicSpawn" type="Marker2D" parent="."]
+position = Vector2(288, 40)
+
+[node name="GuildPortal" type="Area2D" parent="."]
+position = Vector2(528, 136)
+script = ExtResource("6_door_portal")
+target_scene_path = "res://scenes/world/guild_interior.tscn"
+target_spawn_name = "FromVillageSpawn"
+auto_trigger = false
+prompt_text = "Masuk Balai Guild"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuildPortal"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="FromGuildSpawn" type="Marker2D" parent="."]
+position = Vector2(528, 152)

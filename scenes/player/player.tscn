@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" path="res://assets/characters/player_placeholder.png" id="2_player_tex"]
 [ext_resource type="Script" path="res://scripts/player/interactor.gd" id="3_interactor_script"]
 [ext_resource type="Script" path="res://scripts/player/player_farming.gd" id="4_farming_script"]
+[ext_resource type="Script" path="res://scripts/player/player_combat.gd" id="5_combat_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="6_health_script"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="7_hitbox_script"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="8_hurtbox_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_down_0"]
 atlas = ExtResource("2_player_tex")
@@ -178,6 +182,12 @@ size = Vector2(10, 6)
 [sub_resource type="CircleShape2D" id="CircleShape2D_interactor"]
 radius = 9.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sword_hit"]
+size = Vector2(18, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player_hurt"]
+size = Vector2(12, 14)
+
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_player_script")
 
@@ -206,3 +216,33 @@ shape = SubResource("CircleShape2D_interactor")
 
 [node name="PlayerFarming" type="Node" parent="."]
 script = ExtResource("4_farming_script")
+
+[node name="PlayerCombat" type="Node2D" parent="."]
+position = Vector2(0, -6)
+script = ExtResource("5_combat_script")
+
+[node name="HealthComponent" type="Node" parent="PlayerCombat"]
+script = ExtResource("6_health_script")
+max_hp = 100
+
+[node name="SwordHitbox" type="Area2D" parent="PlayerCombat"]
+script = ExtResource("7_hitbox_script")
+team = "player"
+damage = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCombat/SwordHitbox"]
+shape = SubResource("RectangleShape2D_sword_hit")
+
+[node name="SlashArc" type="Polygon2D" parent="PlayerCombat/SwordHitbox"]
+visible = false
+z_index = 12
+color = Color(0.96, 0.94, 0.72, 0.85)
+polygon = PackedVector2Array(-4, -11, 6, -9, 10, 0, 6, 9, -4, 11, 2, 0)
+
+[node name="PlayerHurtbox" type="Area2D" parent="PlayerCombat" node_paths=PackedStringArray("health_component")]
+script = ExtResource("8_hurtbox_script")
+team = "player"
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCombat/PlayerHurtbox"]
+shape = SubResource("RectangleShape2D_player_hurt")

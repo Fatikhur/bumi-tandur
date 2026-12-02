@@ -37,6 +37,9 @@ func _register_default_items() -> void:
 		"res://data/items/fish_nila.tres",
 		"res://data/items/fish_lele.tres",
 		"res://data/items/fish_mas.tres",
+		"res://data/items/wooden_sword.tres",
+		"res://data/items/slime_gel.tres",
+		"res://data/items/bat_wing.tres",
 	]
 	for path in paths:
 		var res: Resource = load(path)
@@ -59,6 +62,7 @@ func _give_starter_items() -> void:
 	add_item("turnip_seed", 5)
 	add_item("corn_seed", 3)
 	add_item("fishing_rod", 1)
+	add_item("wooden_sword", 1)
 
 
 func get_item_data(item_id: String) -> ItemDataScript:
@@ -160,6 +164,12 @@ func select_hotbar_slot(index: int) -> void:
 	if clamped != selected_hotbar_index:
 		selected_hotbar_index = clamped
 		hotbar_selection_changed.emit(selected_hotbar_index)
+
+
+func get_selected_hotbar_item() -> Dictionary:
+	if selected_hotbar_index < 0 or selected_hotbar_index >= slots.size():
+		return {}
+	return slots[selected_hotbar_index]
 
 
 func swap_slots(index_a: int, index_b: int) -> void:

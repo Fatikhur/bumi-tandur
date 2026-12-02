@@ -1,5 +1,5 @@
 extends Node2D
-## Builds the village plaza, roads, and perimeter boundaries, and applies seasonal tint.
+## Builds the expanded Village Plaza, Market District, roads, and perimeter boundaries.
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 
@@ -23,12 +23,12 @@ func _ready() -> void:
 
 func _setup_petals() -> void:
 	_petals = CPUParticles2D.new()
-	_petals.position = Vector2(224, 144)
+	_petals.position = Vector2(304, 192)
 	_petals.z_index = 20
-	_petals.amount = 20
+	_petals.amount = 28
 	_petals.lifetime = 5.5
 	_petals.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	_petals.emission_rect_extents = Vector2(220, 140)
+	_petals.emission_rect_extents = Vector2(300, 190)
 	_petals.direction = Vector2(1, 0.6)
 	_petals.spread = 25.0
 	_petals.gravity = Vector2(6, 8)
@@ -41,8 +41,8 @@ func _setup_petals() -> void:
 
 
 func _build_tiles() -> void:
-	var width: int = 28
-	var height: int = 18
+	var width: int = 38
+	var height: int = 24
 
 	for y in range(height):
 		for x in range(width):
@@ -50,23 +50,54 @@ func _build_tiles() -> void:
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(1, 0) if is_flower else Vector2i(0, 0))
 
 	# West road from FarmWorld
-	for x in range(0, 9):
+	for x in range(0, 12):
 		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
 
-	# Central stone plaza
-	for y in range(7, 13):
-		for x in range(9, 19):
+	# Central Village Plaza (stone)
+	for y in range(8, 14):
+		for x in range(12, 24):
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 1))
 
-	# East village path
-	for x in range(19, 25):
+	# North path to ScenicWorld
+	for y in range(0, 8):
+		ground_layer.set_cell(Vector2i(17, y), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(18, y), 0, Vector2i(2, 0))
+
+	# House & Guild paths
+	for y in range(5, 10):
+		ground_layer.set_cell(Vector2i(8, y), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(9, y), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(24, y), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(25, y), 0, Vector2i(2, 0))
+
+	# East path toward Guild Hall area
+	for x in range(24, 34):
 		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
+	for y in range(8, 10):
+		ground_layer.set_cell(Vector2i(32, y), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(33, y), 0, Vector2i(2, 0))
 
-	# Perimeter fence & hedges (leave west gate open at x=0, y=10..11)
+	# Avenue from Village Plaza to Market District
+	for y in range(14, 16):
+		ground_layer.set_cell(Vector2i(17, y), 0, Vector2i(3, 1))
+		ground_layer.set_cell(Vector2i(18, y), 0, Vector2i(3, 1))
+
+	# Market District stone promenade
+	for y in range(16, 19):
+		for x in range(8, 30):
+			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 1))
+
+	# Dirt pads under market stalls
+	for y in range(19, 21):
+		for x in range(9, 29):
+			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(2, 0))
+
+	# Perimeter fence & hedges (leave west gate x=0, y=10..11 and north gate x=17..18, y=0 open)
 	for x in range(width):
-		boundary_layer.set_cell(Vector2i(x, 0), 0, Vector2i(2, 1))
+		if x != 17 and x != 18:
+			boundary_layer.set_cell(Vector2i(x, 0), 0, Vector2i(2, 1))
 		boundary_layer.set_cell(Vector2i(x, height - 1), 0, Vector2i(1, 1))
 	for y in range(1, height - 1):
 		if y != 10 and y != 11:

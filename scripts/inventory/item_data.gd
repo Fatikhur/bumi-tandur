@@ -8,6 +8,7 @@ enum Category {
 	CROP = 2,
 	FISH = 3,
 	MATERIAL = 4,
+	WEAPON = 5,
 }
 
 @export var item_id: String = ""
@@ -17,5 +18,6 @@ enum Category {
 @export var buy_price: int = 0
 @export var sell_price: int = 0
 @export var crop_id: String = ""
+@export var attack_damage: int = 0
 @export var icon_index: int = 0
 @export_multiline var description: String = ""

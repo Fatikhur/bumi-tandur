@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_quest_data"]
+
+[resource]
+script = ExtResource("1_quest_data")
+quest_id = "quest_river_fish"
+title = "Tangkapan Sungai Tandur"
+description = "Pancing dan miliki 1 Ikan Nila dari kolam atau Sungai & Air Terjun."
+quest_type = 4
+target_id = "fish_nila"
+target_count = 1
+reward_gold = 75
+reward_item_id = "corn_seed"
+reward_item_count = 2

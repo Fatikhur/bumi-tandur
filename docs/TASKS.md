@@ -94,3 +94,73 @@
 - [x] Hubungkan SFX ke pertanian, memancing, toko, save, dan dialog UI
 - [x] Aktifkan `2d/snap/snap_2d_transforms_to_pixel=true` & animasi walk bobbing pada NPC
 - [x] Uji E2E menyeluruh (`FULL_E2E_QA_PASSED`) & verifikasi headless tanpa error skrip; **User Action:** Fokuskan Godot Editor agar aset `.wav` ter-import, lalu playtest lengkap dengan `F5`
+
+---
+
+# FANTASY EXPANSION CHECKLIST
+
+## Milestone F0 — Existing Project Audit & Expansion Planning
+- [x] Audit dokumentasi existing (`GDD.md`, `ROADMAP.md`, `TASKS.md`, `PROJECT_STATUS.md`, `TECHNICAL_NOTES.md`) — *Completed*
+- [x] Audit `project.godot`, Autoloads, scenes, scripts, dan data `.tres` — *Completed*
+- [x] Cek status koneksi Godot MCP (`session_manage`: server aktif, `sessions: []`) — *Completed*
+- [x] Identifikasi sistem existing yang dapat digunakan ulang & rencana integrasi teknis — *Completed*
+- [x] Perbarui `GDD.md`, `ROADMAP.md`, `TASKS.md`, `PROJECT_STATUS.md`, `TECHNICAL_NOTES.md` — *Completed*
+
+## Milestone F1 — World Map & Location Structure
+- [x] Buat `WorldRegistry` (`scripts/world/world_registry.gd`) untuk daftar lokasi & hubungan antararea — *Completed*
+- [x] Buat `WorldMapUI` (`scenes/ui/world_map_ui.tscn`, `scripts/ui/world_map_ui.gd`) dengan tombol **V** (`toggle_map`) — *Completed*
+- [x] Buat scene stub terhubung portal untuk `ScenicWorld` (`scenes/world/scenic_world.tscn`) & `DungeonWorld` (`scenes/world/dungeon_world.tscn`) — *Completed*
+- [x] Hubungkan gerbang utara `VillageWorld` ke `ScenicWorld` & sinkronkan `Main` — *Completed*
+- [x] Uji navigasi & save/load semua area (`MILESTONE_F1_TEST_PASSED`, `FULL_E2E_QA_PASSED`) — *Completed*
+
+## Milestone F2 — Village & Market District
+- [x] Perluas layout `VillageWorld` menjadi `38x24` tile (Village Plaza, Market District, area Guild, jalur ke Farm & Scenic) — *Completed*
+- [x] Tambahkan landmark Village Plaza (`PlazaFountain`, bangku, lampu jalan, papan petunjuk, dan placeholder `GuildHall` + `GuildBoard`) — *Completed*
+- [x] Bangun Market District (`SeedStall`, `GeneralStall`, `BlacksmithStall`) beserta aset `assets/environment/village_props.png` — *Completed*
+- [x] Tambahkan NPC baru (`Mbak Rina` & `Mas Agung`) di `data/npc/` + perpanjang `npcs_placeholder.png` & sesuaikan jadwal `Pak Budi` / `Bu Sari` — *Completed*
+- [x] Hubungkan filter kategori toko opsional (`shop_categories`) pada `NPCData`, `NPC`, dan `ShopUI` ke `EconomyManager` existing — *Completed*
+- [x] Uji headless `VillageWorld`, NPC, Minimap, ShopUI, dan portal (`MILESTONE_F2_TEST_PASSED`) — *Completed*
+
+## Milestone F3 — Scenic Area: River & Waterfall
+- [x] Perluas & bangun tata letak `ScenicWorld` (`32x22` tile) dengan sungai mengalir, kolam air terjun, jembatan kayu, dan jalur ke `VillageWorld` & `DungeonWorld` — *Completed*
+- [x] Tambahkan `WaterfallCliff` beranimasi + partikel kabut air, batu alam, pepohonan, bangku pandang, serta `ScenicSign` & `CaveSign` — *Completed*
+- [x] Generalisasi `water_rect` di `FishingSpot` & pasang `RiverFishingSpot` di tepi kolam air terjun — *Completed*
+- [x] Sinkronkan `SeasonModulate` & uji headless (`MILESTONE_F3_TEST_PASSED`) — *Completed*
+
+## Milestone F4 — Adventurer Guild & Quest Board
+- [x] Buat struktur data `QuestData` (`scripts/quest/quest_data.gd`) dan Autoload `QuestManager` (`scripts/quest/quest_manager.gd`) dengan state `AVAILABLE -> ACCEPTED -> COMPLETED -> CLAIMED` — *Completed*
+- [x] Buat 3 quest awal di `data/quests/` (`quest_turnip_harvest.tres`, `quest_river_fish.tres`, `quest_scenic_explore.tres`) — *Completed*
+- [x] Bangun interior Balai Guild (`scenes/world/guild_interior.tscn`, `scripts/world/guild_interior.gd`) & hubungkan `GuildPortal` di `VillageWorld` — *Completed*
+- [x] Tambahkan NPC Guild Master (`Kapten Arya` di `data/npc/kapten_arya.tres`, sprite row 4 di `npcs_placeholder.png`) — *Completed*
+- [x] Buat `QuestBoardUI` (`scenes/ui/quest_board_ui.tscn`, `scripts/ui/quest_board_ui.gd`) + `QuestBoardInteractable` + shortcut `[Q]` (`toggle_quest`) di `Main` — *Completed*
+- [x] Uji headless Guild, Quest Board, auto-complete, & reward (`MILESTONE_F4_TEST_PASSED`) — *Completed*
+
+## Milestone F5 — Combat Foundation
+- [x] Tambahkan `Category.WEAPON`, `attack_damage` pada `ItemData`, `data/items/wooden_sword.tres`, ikon pedang di `items_placeholder.png`, dan daftarkan di `InventoryManager` — *Completed*
+- [x] Buat komponen modular `HealthComponent`, `Hitbox`, dan `Hurtbox` (`scripts/combat/`) — *Completed*
+- [x] Implementasikan `PlayerCombat` (`scripts/player/player_combat.gd`) di `Player` (`[Space]` / `[F]`, tebasan 4-arah, damage, knockback, i-frame, defeat) — *Completed*
+- [x] Tambahkan bar HP pemain pada `FarmingHUD` dan respawn aman di `Main._on_player_defeated()` — *Completed*
+- [x] Uji headless Combat Foundation (`MILESTONE_F5_TEST_PASSED`) — *Completed*
+
+## Milestone F6 — Monster System
+- [x] Buat `MonsterData` (`scripts/monster/monster_data.gd`), sprite `monsters_placeholder.png`, serta `slime_hijau.tres` & `kelelawar_gua.tres` di `data/monsters/` — *Completed*
+- [x] Buat item material loot (`slime_gel.tres`, `bat_wing.tres`) + ikon di `items_placeholder.png` dan daftarkan di `InventoryManager` — *Completed*
+- [x] Buat `LootDrop` (`scenes/monster/loot_drop.tscn`, `scripts/monster/loot_drop.gd`) untuk pickup item ke `InventoryManager` — *Completed*
+- [x] Buat scene & controller `Monster` reusable (`scenes/monster/monster.tscn`, `scripts/monster/monster.gd`) dengan AI Idle/Chase/Attack, `HealthComponent`, `Hurtbox`, `Hitbox`, mini HP bar, & loot drop — *Completed*
+- [x] Tempatkan monster awal di `DungeonWorld` & uji headless (`MILESTONE_F6_TEST_PASSED`) — *Completed*
+
+## Milestone F7 — Cave & Dungeon
+- [x] Perluas `DungeonWorld` (`36x24`) menjadi 3 ruangan modular (Aula Masuk Aman, Aula Kristal, Ruang Harta) dengan dinding gua & koridor — *Completed*
+- [x] Buat aset prop gua (`assets/environment/dungeon_props.png`: obor, kristal, stalagmit, peti harta) dan pencahayaan `CaveAmbient` — *Completed*
+- [x] Buat `DungeonChest` (`scenes/world/dungeon_chest.tscn`, `scripts/world/dungeon_chest.gd`) berbasis `Interactable` untuk hadiah satu kali — *Completed*
+- [x] Tempatkan 5 monster encounter (`Slime Gua` & `Kelelawar Gua`) dan sinyal `dungeon_cleared` — *Completed*
+- [x] Uji headless Cave & Dungeon (`MILESTONE_F7_TEST_PASSED`) — *Completed*
+
+## Milestone F8 — Quest Integration
+- [ ] Not Started
+
+## Milestone F9 — Fantasy Tools & Equipment
+- [ ] Not Started
+
+## Milestone F10 — Save/Load Integration & World Polish
+- [ ] Not Started

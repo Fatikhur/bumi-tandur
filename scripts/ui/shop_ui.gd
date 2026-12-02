@@ -20,8 +20,9 @@ enum Mode { BUY = 0, SELL = 1 }
 
 var _items_tex: Texture2D
 var _mode: int = Mode.BUY
-var _entries: Array[Dictionary] = [] # [{"item_id": String, "price": int, "owned": int}]
+var _entries: Array[Dictionary] = []
 var _selected_index: int = 0
+var _allowed_categories: Array[int] = []
 
 
 func _ready() -> void:
@@ -49,12 +50,13 @@ func is_open() -> bool:
 	return panel.visible
 
 
-func open(merchant_name: String = "Pak Budi") -> void:
+func open(merchant_name: String = "Pak Budi", categories: Array[int] = []) -> void:
 	title_label.text = "Toko %s" % merchant_name
+	_allowed_categories = categories.duplicate()
 	_mode = Mode.BUY
 	_selected_index = 0
-	feedback_label.add_theme_color_override("font_color", Color(0.88, 0.86, 0.78, 1))
-	feedback_label.text = "Selamat datang! Pilih barang untuk dibeli atau dijual."
+	feedback_label.add_theme_color_override("font_color", Color(0.28, 0.16, 0.06, 1))
+	feedback_label.text = "Mode BELI aktif. Tekan [Tab] untuk pindah ke Mode JUAL."
 	panel.visible = true
 	_refresh()
 	opened.emit()
@@ -95,6 +97,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _set_mode(new_mode: int) -> void:
 	_mode = new_mode
 	_selected_index = 0
+	feedback_label.add_theme_color_override("font_color", Color(0.28, 0.16, 0.06, 1))
+	feedback_label.text = "Mode %s aktif." % ("BELI" if _mode == Mode.BUY else "JUAL")
 	_refresh()
 
 
@@ -117,8 +121,8 @@ func _refresh() -> void:
 	if econ != null:
 		money_label.text = "Uang: %d G" % econ.money
 
-	buy_tab_btn.disabled = (_mode == Mode.BUY)
-	sell_tab_btn.disabled = (_mode == Mode.SELL)
+	_style_tab_button(buy_tab_btn, _mode == Mode.BUY, "Beli (Buy)")
+	_style_tab_button(sell_tab_btn, _mode == Mode.SELL, "Jual (Sell)")
 
 	_entries.clear()
 	if inv != null:
@@ -127,7 +131,8 @@ func _refresh() -> void:
 			if data == null:
 				continue
 			var owned: int = inv.get_item_count(item_id)
-			if _mode == Mode.BUY and data.buy_price > 0:
+			var cat_ok: bool = _allowed_categories.is_empty() or _allowed_categories.has(int(data.category))
+			if _mode == Mode.BUY and data.buy_price > 0 and cat_ok:
 				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.buy_price, "owned": owned, "icon": data.icon_index})
 			elif _mode == Mode.SELL and data.sell_price > 0 and owned > 0:
 				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.sell_price, "owned": owned, "icon": data.icon_index})
@@ -144,7 +149,7 @@ func _refresh() -> void:
 		var empty_lbl := Label.new()
 		empty_lbl.text = "Tidak ada barang untuk dijual di tas." if _mode == Mode.SELL else "Stok toko kosong."
 		empty_lbl.add_theme_font_size_override("font_size", 10)
-		empty_lbl.add_theme_color_override("font_color", Color(0.75, 0.72, 0.65, 1))
+		empty_lbl.add_theme_color_override("font_color", Color(0.36, 0.22, 0.1, 1))
 		empty_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		list_vbox.add_child(empty_lbl)
 		return
@@ -153,15 +158,37 @@ func _refresh() -> void:
 		list_vbox.add_child(_create_entry_row(i, _entries[i], i == _selected_index))
 
 
+func _style_tab_button(btn: Button, is_active: bool, label_text: String) -> void:
+	btn.disabled = false
+	btn.text = ("▶ " + label_text) if is_active else label_text
+
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.76, 0.44, 0.16, 1.0) if is_active else Color(0.84, 0.72, 0.5, 0.75)
+	style.border_width_left = 2 if is_active else 1
+	style.border_width_top = 2 if is_active else 1
+	style.border_width_right = 2 if is_active else 1
+	style.border_width_bottom = 2 if is_active else 1
+	style.border_color = Color(0.42, 0.18, 0.06, 1.0) if is_active else Color(0.58, 0.4, 0.22, 0.8)
+	style.corner_radius_top_left = 3
+	style.corner_radius_top_right = 3
+	style.corner_radius_bottom_right = 3
+	style.corner_radius_bottom_left = 3
+
+	for state in ["normal", "hover", "pressed"]:
+		btn.add_theme_stylebox_override(state, style)
+	btn.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86, 1.0) if is_active else Color(0.36, 0.22, 0.1, 0.9))
+	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.96, 0.86, 1.0) if is_active else Color(0.24, 0.12, 0.04, 1.0))
+
+
 func _create_entry_row(idx: int, entry: Dictionary, selected: bool) -> PanelContainer:
 	var row := PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.24, 0.19, 0.14, 0.95) if selected else Color(0.15, 0.12, 0.09, 0.85)
-	style.border_width_left = 1
-	style.border_width_top = 1
-	style.border_width_right = 1
-	style.border_width_bottom = 1
-	style.border_color = Color(0.96, 0.82, 0.36, 1.0) if selected else Color(0.42, 0.34, 0.24, 0.8)
+	style.bg_color = Color(0.98, 0.9, 0.7, 0.98) if selected else Color(0.92, 0.81, 0.58, 0.88)
+	style.border_width_left = 2 if selected else 1
+	style.border_width_top = 2 if selected else 1
+	style.border_width_right = 2 if selected else 1
+	style.border_width_bottom = 2 if selected else 1
+	style.border_color = Color(0.84, 0.2, 0.14, 1.0) if selected else Color(0.64, 0.44, 0.24, 0.85)
 	style.corner_radius_top_left = 3
 	style.corner_radius_top_right = 3
 	style.corner_radius_bottom_right = 3
@@ -189,14 +216,14 @@ func _create_entry_row(idx: int, entry: Dictionary, selected: bool) -> PanelCont
 	name_lbl.text = "%s (Tas: %d)" % [entry["name"], entry["owned"]]
 	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_lbl.add_theme_font_size_override("font_size", 10)
-	name_lbl.add_theme_color_override("font_color", Color(0.95, 0.93, 0.86, 1))
+	name_lbl.add_theme_color_override("font_color", Color(0.24, 0.12, 0.04, 1))
 	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hbox.add_child(name_lbl)
 
 	var price_lbl := Label.new()
-	price_lbl.text = "%d G" % entry["price"]
+	price_lbl.text = ("Beli %d G" % entry["price"]) if _mode == Mode.BUY else ("Jual +%d G" % entry["price"])
 	price_lbl.add_theme_font_size_override("font_size", 10)
-	price_lbl.add_theme_color_override("font_color", Color(0.96, 0.84, 0.42, 1))
+	price_lbl.add_theme_color_override("font_color", Color(0.58, 0.14, 0.08, 1) if _mode == Mode.BUY else Color(0.16, 0.46, 0.14, 1))
 	price_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hbox.add_child(price_lbl)
 
@@ -214,12 +241,12 @@ func _on_money_changed(_amount: int) -> void:
 
 
 func _on_tx_ok(msg: String) -> void:
-	feedback_label.add_theme_color_override("font_color", Color(0.74, 0.92, 0.68, 1))
+	feedback_label.add_theme_color_override("font_color", Color(0.16, 0.44, 0.14, 1))
 	feedback_label.text = msg
 	if panel.visible:
 		_refresh()
 
 
 func _on_tx_fail(reason: String) -> void:
-	feedback_label.add_theme_color_override("font_color", Color(0.98, 0.58, 0.52, 1))
+	feedback_label.add_theme_color_override("font_color", Color(0.72, 0.14, 0.1, 1))
 	feedback_label.text = reason

@@ -1,24 +1,24 @@
 # Project Status — Bumi Tandur
 
 **Last Updated:** 2026-12-02  
-**Active Milestone:** Milestone 11 — Polish & Optimization (Completed — All Roadmap Milestones 0–11 Complete!)
+**Active Milestone:** Milestone F7 — Cave & Dungeon (Completed, awaiting User Approval)
 
 ---
 
 ## 1. Completed Milestones
-- **Milestone 0 — Project Audit & Foundation:** Selesai.
-- **Milestone 1 — Player Movement:** Selesai.
-- **Milestone 2 — World & Pixel Art Environment:** Selesai.
-- **Milestone 3 — Interaction System:** Selesai.
-- **Milestone 4 — Farming System:** Selesai (termasuk animasi aksi & partikel).
-- **Milestone 5 — Inventory & Item System:** Selesai (Hotbar + Tas 8x2 navigasi Panah).
-- **Milestone 6 — Time & Season System:** Selesai (jam, kalender, 4 musim, interior rumah).
-- **Milestone 7 — NPC & Dialogue:** Selesai (Desa Tandur + NPC wandering & jadwal).
-- **Milestone 8 — Economy & Shop:** Selesai (`EconomyManager` + `ShopUI` Pak Budi).
-- **Milestone 9 — Fishing System:** Selesai (`FishingSpot` + `Pancingan` + 3 jenis ikan).
-- **Milestone 10 — Save & Load:** Selesai (`SaveManager` JSON + `PauseMenu` `Esc` + Diary).
-- **Milestone 11 — Polish & Optimization:** Selesai (`AudioManager` BGM + 7 SFX, mute `[M]`, pixel-snap 2D, walk bobbing NPC, QA E2E).
+- **Baseline (Milestones 0 – 11):** Selesai.
+- **Milestone F0 — Existing Project Audit & Expansion Planning:** Selesai.
+- **Milestone F1 — World Map & Location Structure:** Selesai. `WorldRegistry`, `WorldMapUI` (tombol **V**), jalur utara `VillageWorld ↔ ScenicWorld ↔ DungeonWorld`, serta verifikasi save/load lintas area telah selesai dan lulus uji.
+- **Milestone F2 — Village & Market District:** Selesai. `VillageWorld` diperluas (`38x24`) dengan Village Plaza, Air Mancur, Market District (3 kios pasar), area placeholder `GuildHall`, serta NPC baru (`Mbak Rina` & `Mas Agung`) yang terhubung ke `ShopUI` & `EconomyManager` existing.
+- **Milestone F3 — Scenic Area: River & Waterfall:** Selesai. `ScenicWorld` (`32x22`) dilengkapi sungai mengalir, tebing air terjun beranimasi + kabut air, jembatan kayu penyeberangan, `RiverFishingSpot` yang memakai ulang `FishingSpot` + `FishingMinigame`, dan portal ke `VillageWorld` & `DungeonWorld`.
+- **Milestone F4 — Adventurer Guild & Quest Board:** Selesai. Interior Balai Guild (`GuildInterior`), NPC Guild Master (`Kapten Arya`), `QuestData`, Autoload `QuestManager`, `QuestBoardUI` (Papan Quest & shortcut `[Q]`), serta 3 quest awal + HUD Quest Tracker telah selesai dan lulus uji.
+- **Milestone F5 — Combat Foundation:** Selesai. Komponen modular `HealthComponent`, `Hitbox`, `Hurtbox`, `PlayerCombat` (serangan pedang 4-arah, knockback, i-frame, floating damage), `wooden_sword`, HP bar di `FarmingHUD`, serta respawn aman ke rumah saat kalah telah selesai dan lulus uji.
+- **Milestone F6 — Monster System:** Selesai. `MonsterData`, scene reusable `Monster` (AI Idle/Chase/Attack, mini HP bar, knockback), `LootDrop` ke `InventoryManager`, `slime_hijau` & `kelelawar_gua`, serta encounter awal di `DungeonWorld` telah selesai dan lulus uji.
+- **Milestone F7 — Cave & Dungeon:** Selesai. `DungeonWorld` (`36x24`) memiliki 3 ruangan modular (Aula Masuk Aman, Aula Kristal, Ruang Harta), obor/kristal/stalagmit, 2 `DungeonChest`, 5 encounter monster, dan sinyal `dungeon_cleared`.
 
-## 2. Verification Summary
-- Seluruh unit test & E2E test (`FARMING_LOGIC_TEST_PASSED`, `INVENTORY_LOGIC_TEST_PASSED`, `TIME_SEASON_TEST_PASSED`, `HOUSE_FEATURES_TEST_PASSED`, `NPC_LOGIC_TEST_PASSED`, `VILLAGE_WORLD_TEST_PASSED`, `ECONOMY_LOGIC_TEST_PASSED`, `SHOP_UI_TEST_PASSED`, `FISHING_LOGIC_TEST_PASSED`, `SAVE_LOAD_TEST_PASSED`, `FULL_E2E_QA_PASSED`) lulus.
-- Seluruh scene utama (`main.tscn`, `farm_world.tscn`, `house_interior.tscn`, `village_world.tscn`) terverifikasi bersih tanpa error skrip.
+## 2. Implemented in Milestone F7
+- `scenes/world/dungeon_world.tscn`, `scripts/world/dungeon_world.gd`: layout dungeon 3-ruangan modular dengan `CaveAmbient`, prasasti, 5 monster encounter, dan pelacakan `dungeon_cleared`.
+- `scenes/world/dungeon_chest.tscn`, `scripts/world/dungeon_chest.gd`, `assets/environment/dungeon_props.png`: peti harta karun satu kali ke `EconomyManager` & `InventoryManager`, serta dekorasi gua.
+
+## 3. Next Steps
+1. Menunggu persetujuan User untuk masuk ke tahap **Planning Milestone F8 — Quest Integration**.
