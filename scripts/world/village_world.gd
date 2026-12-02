@@ -1,6 +1,8 @@
 extends Node2D
 ## Builds the village plaza, roads, and perimeter boundaries, and applies seasonal tint.
 
+const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
+
 @onready var ground_layer: TileMapLayer = $GroundLayer
 @onready var boundary_layer: TileMapLayer = $BoundaryLayer
 @onready var season_modulate: CanvasModulate = $SeasonModulate
@@ -11,6 +13,7 @@ var _petals: CPUParticles2D
 
 func _ready() -> void:
 	_build_tiles()
+	WorldAutoTiler.apply(ground_layer, boundary_layer)
 	_setup_petals()
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
