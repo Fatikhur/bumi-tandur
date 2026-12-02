@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monster/monster_data.gd" id="1_monster_data"]
+
+[resource]
+script = ExtResource("1_monster_data")
+monster_id = "slime_hijau"
+monster_name = "Slime Gua"
+sprite_row = 0
+tint_color = Color(1, 1, 1, 1)
+max_hp = 40
+attack_damage = 10
+move_speed = 32.0
+detection_range = 100.0
+attack_range = 18.0
+attack_cooldown = 1.1
+loot_item_id = "slime_gel"
+loot_chance = 1.0

@@ -22,6 +22,7 @@ var _items_tex: Texture2D
 var _mode: int = Mode.BUY
 var _entries: Array[Dictionary] = []
 var _selected_index: int = 0
+var _allowed_categories: Array[int] = []
 
 
 func _ready() -> void:
@@ -49,8 +50,9 @@ func is_open() -> bool:
 	return panel.visible
 
 
-func open(merchant_name: String = "Pak Budi") -> void:
+func open(merchant_name: String = "Pak Budi", categories: Array[int] = []) -> void:
 	title_label.text = "Toko %s" % merchant_name
+	_allowed_categories = categories.duplicate()
 	_mode = Mode.BUY
 	_selected_index = 0
 	feedback_label.add_theme_color_override("font_color", Color(0.28, 0.16, 0.06, 1))
@@ -129,7 +131,8 @@ func _refresh() -> void:
 			if data == null:
 				continue
 			var owned: int = inv.get_item_count(item_id)
-			if _mode == Mode.BUY and data.buy_price > 0:
+			var cat_ok: bool = _allowed_categories.is_empty() or _allowed_categories.has(int(data.category))
+			if _mode == Mode.BUY and data.buy_price > 0 and cat_ok:
 				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.buy_price, "owned": owned, "icon": data.icon_index})
 			elif _mode == Mode.SELL and data.sell_price > 0 and owned > 0:
 				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.sell_price, "owned": owned, "icon": data.icon_index})

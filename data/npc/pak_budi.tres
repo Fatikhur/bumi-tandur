@@ -9,16 +9,17 @@ npc_name = "Pak Budi"
 role = "Pedagang Benih"
 sprite_row = 0
 is_merchant = true
+shop_categories = Array[int]([1])
 dialogues_morning = Array[String](["Selamat pagi, petani muda! Pagi hari adalah waktu terbaik untuk menyiram tanaman.", "Nanti kalau tokoku sudah buka, kamu bisa membeli benih dan menjual hasil panenmu di sini."])
 dialogues_afternoon = Array[String](["Siang yang cerah! Jangan lupa cek apakah tanamanmu sudah disiram hari ini.", "Jagung hanya bisa tumbuh di musim Summer dan Autumn, sedangkan Lobak cocok untuk Spring."])
 dialogues_evening = Array[String](["Hari sudah mulai gelap. Jangan lupa beristirahat dan menulis Diary di dalam rumahmu!"])
 schedule = Array[Dictionary]([{
 "hour": 6,
-"position": Vector2(208, 128)
+"position": Vector2(176, 288)
 }, {
 "hour": 12,
-"position": Vector2(248, 144)
+"position": Vector2(192, 288)
 }, {
 "hour": 18,
-"position": Vector2(184, 128)
+"position": Vector2(288, 136)
 }])

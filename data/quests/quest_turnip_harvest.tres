@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_quest_data"]
+
+[resource]
+script = ExtResource("1_quest_data")
+quest_id = "quest_turnip_harvest"
+title = "Pasokan Lobak Desa"
+description = "Kumpulkan 2 Lobak hasil panen dari Lahan Pertanian untuk persediaan dapur Desa Tandur."
+quest_type = 4
+target_id = "turnip"
+target_count = 2
+reward_gold = 60
+reward_item_id = ""
+reward_item_count = 0

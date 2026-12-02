@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_data.gd" id="1_npc_data"]
+
+[resource]
+script = ExtResource("1_npc_data")
+npc_id = "mbak_rina"
+npc_name = "Mbak Rina"
+role = "Pedagang Toko Umum"
+sprite_row = 2
+is_merchant = true
+shop_categories = Array[int]([])
+dialogues_morning = Array[String](["Selamat pagi! Toko Umum Desa Tandur siap melayani kebutuhan pertanian dan hasil panenmu."])
+dialogues_afternoon = Array[String](["Bawa hasil panen dan ikan tangkapanmu kemari untuk dijual dengan harga terbaik!"])
+dialogues_evening = Array[String](["Pasar mulai sepi, tapi kamu masih bisa mampir kapan saja."])
+schedule = Array[Dictionary]([{
+"hour": 6,
+"position": Vector2(288, 288)
+}, {
+"hour": 12,
+"position": Vector2(304, 288)
+}, {
+"hour": 18,
+"position": Vector2(336, 176)
+}])

@@ -26,6 +26,27 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quest_tracker"]
+bg_color = Color(0.14, 0.11, 0.08, 0.74)
+border_width_left = 2
+border_color = Color(0.94, 0.76, 0.28, 0.95)
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.32, 0.14, 0.12, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.84, 0.22, 0.18, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="FarmingHUD" type="CanvasLayer"]
 script = ExtResource("1_hud_script")
 
@@ -120,6 +141,28 @@ theme_override_font_sizes/font_size = 11
 text = "G   100"
 horizontal_alignment = 2
 
+[node name="HPRow" type="HBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HPLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/HPRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52, 0.12, 0.08, 1)
+theme_override_font_sizes/font_size = 9
+text = "HP 100/100"
+
+[node name="HPBar" type="ProgressBar" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/HPRow"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
 [node name="ToolPanel" type="PanelContainer" parent="Root/TopLeftStack"]
 custom_minimum_size = Vector2(168, 0)
 layout_mode = 2
@@ -150,6 +193,34 @@ theme_override_colors/font_color = Color(0.22, 0.42, 0.16, 1)
 theme_override_font_sizes/font_size = 8
 text = "[F] Pakai [I] Tas [V] Peta"
 clip_text = true
+
+[node name="QuestTrackerPanel" type="PanelContainer" parent="Root/TopLeftStack"]
+visible = false
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_quest_tracker")
+
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/QuestTrackerPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeftStack/QuestTrackerPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderLabel" type="Label" parent="Root/TopLeftStack/QuestTrackerPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.36, 1)
+theme_override_font_sizes/font_size = 9
+text = "Misi Aktif [Q]"
+
+[node name="ListVBox" type="VBoxContainer" parent="Root/TopLeftStack/QuestTrackerPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
 
 [node name="AreaBanner" type="PanelContainer" parent="Root"]
 modulate = Color(1, 1, 1, 0)
