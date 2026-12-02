@@ -5,6 +5,7 @@ extends CharacterBody2D
 
 const Interactor := preload("res://scripts/player/interactor.gd")
 const PlayerFarming := preload("res://scripts/player/player_farming.gd")
+const PlayerCombat := preload("res://scripts/player/player_combat.gd")
 const ACTION_TEX_PATH: String = "res://assets/characters/player_actions_placeholder.png"
 
 @export var move_speed: float = 90.0
@@ -15,9 +16,11 @@ var _is_performing_action: bool = false
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interactor: Interactor = $Interactor
 @onready var player_farming: PlayerFarming = $PlayerFarming
+@onready var player_combat: PlayerCombat = $PlayerCombat
 
 
 func _ready() -> void:
+	add_to_group("player")
 	_register_action_animations()
 	if animated_sprite != null:
 		animated_sprite.animation_finished.connect(_on_animation_finished)
@@ -29,6 +32,10 @@ func get_interactor() -> Interactor:
 
 func get_farming() -> PlayerFarming:
 	return player_farming
+
+
+func get_combat() -> PlayerCombat:
+	return player_combat
 
 
 func is_performing_action() -> bool:

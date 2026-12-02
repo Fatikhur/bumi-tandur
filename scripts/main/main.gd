@@ -12,6 +12,7 @@ const PauseMenu := preload("res://scripts/ui/pause_menu.gd")
 const FishingMinigame := preload("res://scripts/ui/fishing_minigame.gd")
 const WorldMapUI := preload("res://scripts/ui/world_map_ui.gd")
 const MinimapUI := preload("res://scripts/ui/minimap_ui.gd")
+const QuestBoardUI := preload("res://scripts/ui/quest_board_ui.gd")
 const WorldRegistryScript := preload("res://scripts/world/world_registry.gd")
 
 @onready var world_container: Node2D = $WorldContainer
@@ -26,6 +27,7 @@ const WorldRegistryScript := preload("res://scripts/world/world_registry.gd")
 @onready var fishing_minigame: FishingMinigame = $FishingMinigame
 @onready var world_map_ui: WorldMapUI = $WorldMapUI
 @onready var minimap_ui: MinimapUI = $MinimapUI
+@onready var quest_board_ui: QuestBoardUI = $QuestBoardUI
 @onready var fade_rect: ColorRect = $TransitionLayer/FadeRect
 
 var _is_transitioning: bool = false
@@ -38,6 +40,10 @@ func _ready() -> void:
 		interaction_prompt.bind_interactor(player.get_interactor())
 	if player != null and farming_hud != null:
 		farming_hud.bind_farming(player.get_farming())
+		if player.get_combat() != null:
+			farming_hud.bind_health(player.get_combat().health)
+	if player != null and player.get_combat() != null:
+		player.get_combat().player_defeated.connect(_on_player_defeated)
 	if message_box != null:
 		message_box.opened.connect(_update_player_lock)
 		message_box.closed.connect(_update_player_lock)
@@ -63,13 +69,27 @@ func _ready() -> void:
 		world_map_ui.opened.connect(_update_player_lock)
 		world_map_ui.closed.connect(_update_player_lock)
 		world_map_ui.set_current_scene(_current_world_path)
+	if quest_board_ui != null:
+		quest_board_ui.opened.connect(_update_player_lock)
+		quest_board_ui.closed.connect(_update_player_lock)
 	if minimap_ui != null and world_container.get_child_count() > 0:
 		minimap_ui.call_deferred("bind_world", world_container.get_child(0), player, _current_world_path)
 	if farming_hud != null:
 		farming_hud.call_deferred("show_area_banner", WorldRegistryScript.get_display_name(_current_world_path))
+	var qm: Node = get_node_or_null("/root/QuestManager")
+	if qm != null and qm.has_method("report_area_visited"):
+		qm.report_area_visited(_current_world_path)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_quest") and not _is_transitioning:
+		if quest_board_ui != null and not _is_any_modal_open_except_quest():
+			if quest_board_ui.is_open():
+				quest_board_ui.close()
+			else:
+				quest_board_ui.open(false)
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("toggle_map") and not _is_transitioning:
 		if world_map_ui != null and not _is_any_modal_open_except_map():
 			if world_map_ui.is_open():
@@ -114,6 +134,9 @@ func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", overri
 		minimap_ui.call_deferred("bind_world", new_world, player, _current_world_path)
 	if farming_hud != null:
 		farming_hud.call_deferred("show_area_banner", WorldRegistryScript.get_display_name(_current_world_path))
+	var qm: Node = get_node_or_null("/root/QuestManager")
+	if qm != null and qm.has_method("report_area_visited"):
+		qm.report_area_visited(_current_world_path)
 
 	if player != null:
 		if override_pos is Vector2:
@@ -151,7 +174,27 @@ func _on_pause_load() -> void:
 	await change_world(target_world, "", target_pos)
 
 
+func _on_player_defeated() -> void:
+	if player != null and player.get_combat() != null:
+		player.get_combat().heal_full()
+	await change_world("res://scenes/world/house_interior.tscn", "InsideSpawn")
+	if message_box != null:
+		message_box.show_message("Tumbang", "HP-mu habis! Kamu diselamatkan kembali ke rumah untuk beristirahat.")
+
+
 func _is_any_modal_open_except_map() -> bool:
+	if quest_board_ui != null and quest_board_ui.is_open():
+		return true
+	return _is_any_modal_open_base()
+
+
+func _is_any_modal_open_except_quest() -> bool:
+	if world_map_ui != null and world_map_ui.is_open():
+		return true
+	return _is_any_modal_open_base()
+
+
+func _is_any_modal_open_base() -> bool:
 	if message_box != null and message_box.is_open():
 		return true
 	if inventory_ui != null and inventory_ui.is_bag_open():

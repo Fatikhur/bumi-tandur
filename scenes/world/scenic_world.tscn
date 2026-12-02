@@ -1,8 +1,46 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/scenic_world.gd" id="1_scenic_script"]
 [ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
 [ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="3_door_portal"]
+[ext_resource type="Texture2D" path="res://assets/environment/scenic_props.png" id="4_scenic_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/tree_placeholder.png" id="5_tree_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="6_village_props"]
+[ext_resource type="Script" path="res://scripts/world/signpost.gd" id="7_signpost"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fishing_spot.tscn" id="8_fishing_spot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cliff"]
+size = Vector2(64, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge_rail"]
+size = Vector2(4, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(22, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench"]
+size = Vector2(28, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sign"]
+size = Vector2(18, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_pool"]
+size = Vector2(184, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_west"]
+size = Vector2(96, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_mid"]
+size = Vector2(68, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_east"]
+size = Vector2(160, 72)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_h"]
 size = Vector2(32, 16)
@@ -14,6 +52,8 @@ size = Vector2(16, 32)
 y_sort_enabled = true
 script = ExtResource("1_scenic_script")
 
+[node name="SeasonModulate" type="CanvasModulate" parent="."]
+
 [node name="GroundLayer" type="TileMapLayer" parent="."]
 z_index = -10
 tile_set = ExtResource("2_tileset")
@@ -22,8 +62,204 @@ tile_set = ExtResource("2_tileset")
 y_sort_enabled = true
 tile_set = ExtResource("2_tileset")
 
+[node name="WoodenBridge" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(336, 136)
+texture = ExtResource("4_scenic_props")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 48)
+
+[node name="BridgeRailLeft" type="StaticBody2D" parent="WoodenBridge"]
+position = Vector2(-15, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WoodenBridge/BridgeRailLeft"]
+shape = SubResource("RectangleShape2D_bridge_rail")
+
+[node name="BridgeRailRight" type="StaticBody2D" parent="WoodenBridge"]
+position = Vector2(15, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WoodenBridge/BridgeRailRight"]
+shape = SubResource("RectangleShape2D_bridge_rail")
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="WaterfallCliff" type="StaticBody2D" parent="Props"]
+position = Vector2(176, 36)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/WaterfallCliff"]
+texture = ExtResource("4_scenic_props")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/WaterfallCliff"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_cliff")
+
+[node name="ScenicBench" type="StaticBody2D" parent="Props"]
+position = Vector2(128, 196)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/ScenicBench"]
+texture = ExtResource("6_village_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(48, 40, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ScenicBench"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="ScenicSign" type="StaticBody2D" parent="Props"]
+position = Vector2(224, 240)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/ScenicSign"]
+texture = ExtResource("6_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ScenicSign"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Interactable" type="Area2D" parent="Props/ScenicSign"]
+script = ExtResource("7_signpost")
+title_text = "Sungai & Air Terjun Tandur"
+message_text = "Air sungai jernih dari pegunungan utara. Bawa pancinganmu ke tepi kolam air terjun atau seberangi jembatan kayu menuju Gua."
+prompt_text = "Baca Papan Wisata"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ScenicSign/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="CaveSign" type="StaticBody2D" parent="Props"]
+position = Vector2(456, 72)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CaveSign"]
+texture = ExtResource("6_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CaveSign"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Interactable" type="Area2D" parent="Props/CaveSign"]
+script = ExtResource("7_signpost")
+title_text = "Peringatan Gua & Dungeon"
+message_text = "Jalan timur mengarah ke Gua & Dungeon. Pastikan perlengkapanmu siap sebelum menjelajah lebih jauh!"
+prompt_text = "Baca Peringatan"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CaveSign/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Rock_1" type="StaticBody2D" parent="Props"]
+position = Vector2(72, 64)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Rock_1"]
+texture = ExtResource("4_scenic_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Rock_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Rock_2" type="StaticBody2D" parent="Props"]
+position = Vector2(280, 64)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Rock_2"]
+texture = ExtResource("4_scenic_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(160, 32, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Rock_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Tree_1" type="StaticBody2D" parent="Props"]
+position = Vector2(64, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_1"]
+texture = ExtResource("5_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_2" type="StaticBody2D" parent="Props"]
+position = Vector2(72, 248)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_2"]
+texture = ExtResource("5_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_3" type="StaticBody2D" parent="Props"]
+position = Vector2(400, 240)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_3"]
+texture = ExtResource("5_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_3"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_4" type="StaticBody2D" parent="Props"]
+position = Vector2(360, 56)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_4"]
+texture = ExtResource("5_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_4"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="RiverFishingSpot" parent="." instance=ExtResource("8_fishing_spot")]
+position = Vector2(176, 112)
+water_rect = Rect2(104, 72, 144, 80)
+prompt_text = "Memancing di Sungai"
+
+[node name="CollisionShape2D" parent="RiverFishingSpot" index="0"]
+shape = SubResource("RectangleShape2D_fish_spot_pool")
+
+[node name="WestRiverFishingSpot" parent="." instance=ExtResource("8_fishing_spot")]
+position = Vector2(48, 136)
+water_rect = Rect2(8, 118, 88, 36)
+prompt_text = "Memancing di Sungai"
+
+[node name="CollisionShape2D" parent="WestRiverFishingSpot" index="0"]
+shape = SubResource("RectangleShape2D_fish_spot_west")
+
+[node name="MidRiverFishingSpot" parent="." instance=ExtResource("8_fishing_spot")]
+position = Vector2(288, 136)
+water_rect = Rect2(256, 118, 60, 36)
+prompt_text = "Memancing di Sungai"
+
+[node name="CollisionShape2D" parent="MidRiverFishingSpot" index="0"]
+shape = SubResource("RectangleShape2D_fish_spot_mid")
+
+[node name="EastRiverFishingSpot" parent="." instance=ExtResource("8_fishing_spot")]
+position = Vector2(432, 136)
+water_rect = Rect2(356, 118, 144, 36)
+prompt_text = "Memancing di Sungai"
+
+[node name="CollisionShape2D" parent="EastRiverFishingSpot" index="0"]
+shape = SubResource("RectangleShape2D_fish_spot_east")
+
 [node name="VillagePortal" type="Area2D" parent="."]
-position = Vector2(192, 248)
+position = Vector2(256, 344)
 script = ExtResource("3_door_portal")
 target_scene_path = "res://scenes/world/village_world.tscn"
 target_spawn_name = "FromScenicSpawn"
@@ -33,7 +269,7 @@ auto_trigger = true
 shape = SubResource("RectangleShape2D_gate_h")
 
 [node name="DungeonPortal" type="Area2D" parent="."]
-position = Vector2(376, 144)
+position = Vector2(504, 96)
 script = ExtResource("3_door_portal")
 target_scene_path = "res://scenes/world/dungeon_world.tscn"
 target_spawn_name = "FromScenicSpawn"
@@ -43,7 +279,12 @@ auto_trigger = true
 shape = SubResource("RectangleShape2D_gate_v")
 
 [node name="FromVillageSpawn" type="Marker2D" parent="."]
-position = Vector2(192, 216)
+position = Vector2(256, 312)
 
 [node name="FromDungeonSpawn" type="Marker2D" parent="."]
-position = Vector2(344, 144)
+position = Vector2(472, 96)
+
+[editable path="RiverFishingSpot"]
+[editable path="WestRiverFishingSpot"]
+[editable path="MidRiverFishingSpot"]
+[editable path="EastRiverFishingSpot"]

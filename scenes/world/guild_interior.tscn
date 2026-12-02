@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/guild_interior.gd" id="1_guild_script"]
+[ext_resource type="TileSet" path="res://assets/environment/interior_tileset.tres" id="2_int_tileset"]
+[ext_resource type="Script" path="res://scripts/world/prop_sprite.gd" id="3_prop_sprite"]
+[ext_resource type="Script" path="res://scripts/quest/quest_board_interactable.gd" id="4_quest_board"]
+[ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="5_village_props"]
+[ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="6_door_portal"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="7_npc_scene"]
+[ext_resource type="Resource" path="res://data/npc/kapten_arya.tres" id="8_kapten_arya"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
+size = Vector2(24, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_board"]
+size = Vector2(22, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(28, 12)
+
+[node name="GuildInterior" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_guild_script")
+
+[node name="FloorLayer" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("2_int_tileset")
+
+[node name="WallLayer" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_int_tileset")
+
+[node name="Furniture" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="GuildDesk" type="StaticBody2D" parent="Furniture"]
+position = Vector2(80, 56)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/GuildDesk"]
+offset = Vector2(0, -10)
+script = ExtResource("3_prop_sprite")
+prop_index = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/GuildDesk"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_desk")
+
+[node name="QuestBoard" type="StaticBody2D" parent="Furniture"]
+position = Vector2(184, 52)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/QuestBoard"]
+texture = ExtResource("5_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/QuestBoard"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_board")
+
+[node name="Interactable" type="Area2D" parent="Furniture/QuestBoard"]
+position = Vector2(0, 4)
+script = ExtResource("4_quest_board")
+prompt_text = "Lihat Papan Quest"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/QuestBoard/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="KaptenArya" parent="Furniture" instance=ExtResource("7_npc_scene")]
+position = Vector2(112, 72)
+npc_data = ExtResource("8_kapten_arya")
+wander_radius = 10.0
+
+[node name="ExitDoor" type="Area2D" parent="."]
+position = Vector2(128, 152)
+script = ExtResource("6_door_portal")
+target_scene_path = "res://scenes/world/village_world.tscn"
+target_spawn_name = "FromGuildSpawn"
+auto_trigger = true
+prompt_text = "Keluar ke Desa"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="FromVillageSpawn" type="Marker2D" parent="."]
+position = Vector2(128, 132)

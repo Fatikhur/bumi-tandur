@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/fishing_minigame.tscn" id="11_fishing_minigame"]
 [ext_resource type="PackedScene" path="res://scenes/ui/world_map_ui.tscn" id="12_world_map_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/minimap_ui.tscn" id="13_minimap_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_board_ui.tscn" id="14_quest_board_ui"]
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
@@ -45,6 +46,8 @@ position = Vector2(120, 104)
 [node name="WorldMapUI" parent="." instance=ExtResource("12_world_map_ui")]
 
 [node name="MinimapUI" parent="." instance=ExtResource("13_minimap_ui")]
+
+[node name="QuestBoardUI" parent="." instance=ExtResource("14_quest_board_ui")]
 
 [node name="TransitionLayer" type="CanvasLayer" parent="."]
 layer = 20

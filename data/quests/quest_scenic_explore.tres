@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_quest_data"]
+
+[resource]
+script = ExtResource("1_quest_data")
+quest_id = "quest_scenic_explore"
+title = "Pengintaian Air Terjun"
+description = "Kunjungi area Sungai & Air Terjun di sebelah utara Desa Tandur untuk memantau jalur menuju Gua."
+quest_type = 2
+target_id = "res://scenes/world/scenic_world.tscn"
+target_count = 1
+reward_gold = 50
+reward_item_id = ""
+reward_item_count = 0

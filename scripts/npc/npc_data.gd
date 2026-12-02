@@ -7,6 +7,7 @@ extends Resource
 @export var role: String = "Penduduk Desa"
 @export var sprite_row: int = 0
 @export var is_merchant: bool = false
+@export var shop_categories: Array[int] = []
 
 @export_multiline var dialogues_morning: Array[String] = []
 @export_multiline var dialogues_afternoon: Array[String] = []

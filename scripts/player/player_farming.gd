@@ -32,6 +32,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 
 	if event.is_action_pressed("use_tool"):
+		if _is_weapon_selected():
+			return
 		_use_active_tool()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("debug_next_day"):
@@ -39,6 +41,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		if tm != null:
 			tm.advance_day()
 		get_viewport().set_input_as_handled()
+
+
+func _is_weapon_selected() -> bool:
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if inv == null:
+		return false
+	var slot: Dictionary = inv.get_selected_hotbar_item()
+	var item_id: String = str(slot.get("item_id", ""))
+	if item_id.is_empty():
+		return false
+	var data = inv.get_item_data(item_id)
+	return data != null and int(data.category) == ItemDataScript.Category.WEAPON
 
 
 func _get_target_world_pos() -> Vector2:

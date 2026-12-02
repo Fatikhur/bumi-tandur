@@ -118,7 +118,7 @@ func talk_to(interactor: Node) -> void:
 	if data.is_merchant:
 		var shop_ui := get_tree().get_first_node_in_group("shop_ui")
 		if shop_ui is ShopUIScript:
-			(shop_ui as ShopUIScript).open(data.npc_name)
+			(shop_ui as ShopUIScript).open(data.npc_name, data.shop_categories)
 			npc_talked.emit(data)
 			return
 

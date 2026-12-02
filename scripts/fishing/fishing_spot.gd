@@ -5,7 +5,8 @@ extends "res://scripts/core/interactable.gd"
 const MessageBoxScript := preload("res://scripts/ui/message_box.gd")
 const FishingMinigameScript := preload("res://scripts/ui/fishing_minigame.gd")
 const ITEMS_TEX_PATH: String = "res://assets/items/items_placeholder.png"
-const WATER_RECT := Rect2(326.0, 214.0, 52.0, 36.0)
+
+@export var water_rect: Rect2 = Rect2(326.0, 214.0, 52.0, 36.0)
 
 signal fish_caught(fish_id: String)
 
@@ -56,8 +57,8 @@ func _start_fishing(interactor: Node) -> void:
 
 	if bobber != null and interactor is Node2D:
 		var target_pos: Vector2 = (interactor as Node2D).global_position + cast_dir * 20.0
-		target_pos.x = clampf(target_pos.x, WATER_RECT.position.x, WATER_RECT.end.x)
-		target_pos.y = clampf(target_pos.y, WATER_RECT.position.y, WATER_RECT.end.y)
+		target_pos.x = clampf(target_pos.x, water_rect.position.x, water_rect.end.x)
+		target_pos.y = clampf(target_pos.y, water_rect.position.y, water_rect.end.y)
 		bobber.global_position = target_pos - Vector2(2.0, 2.0)
 		bobber.visible = true
 

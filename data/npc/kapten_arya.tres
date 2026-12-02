@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_data.gd" id="1_npc_data"]
+
+[resource]
+script = ExtResource("1_npc_data")
+npc_id = "kapten_arya"
+npc_name = "Kapten Arya"
+role = "Ketua Guild Petualang"
+sprite_row = 4
+is_merchant = false
+shop_categories = Array[int]([])
+dialogues_morning = Array[String](["Selamat datang di Balai Guild Petualang Desa Tandur!", "Periksa Papan Quest di sebelah kanan untuk mengambil misi dan mendapatkan hadiah."])
+dialogues_afternoon = Array[String](["Petualang sejati tidak hanya pandai bertarung, tapi juga membantu warga desa.", "Tekan [Q] kapan saja untuk memantau progres quest aktifmu."])
+dialogues_evening = Array[String](["Gua di balik Air Terjun menyimpan banyak misteri. Bersiaplah sebelum masuk ke sana!"])
+schedule = Array[Dictionary]([{
+"hour": 0,
+"position": Vector2(112, 72)
+}])

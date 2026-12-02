@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "wooden_sword"
+item_name = "Pedang Kayu"
+category = 5
+max_stack = 1
+buy_price = 40
+sell_price = 15
+crop_id = ""
+attack_damage = 20
+icon_index = 10
+description = "Pedang latihan ringan untuk menghadapi monster di Gua & Dungeon."

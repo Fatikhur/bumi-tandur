@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monster/monster_data.gd" id="1_monster_data"]
+
+[resource]
+script = ExtResource("1_monster_data")
+monster_id = "kelelawar_gua"
+monster_name = "Kelelawar Gua"
+sprite_row = 1
+tint_color = Color(1, 1, 1, 1)
+max_hp = 35
+attack_damage = 12
+move_speed = 46.0
+detection_range = 120.0
+attack_range = 16.0
+attack_cooldown = 0.95
+loot_item_id = "bat_wing"
+loot_chance = 1.0
