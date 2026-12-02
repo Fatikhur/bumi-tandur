@@ -73,7 +73,7 @@ func _physics_process(delta: float) -> void:
 			_facing_col = 0
 			_walk_bob_time = 0.0
 			if sprite != null:
-				sprite.position.y = -11.0
+				sprite.position.y = -12.0
 			_apply_sprite_frame()
 			_wander_timer = _rng.randf_range(1.8, 4.0)
 			return
@@ -85,7 +85,7 @@ func _physics_process(delta: float) -> void:
 		_face_direction(dir)
 		_walk_bob_time += delta * 10.0
 		if sprite != null:
-			sprite.position.y = -11.0 - absf(sin(_walk_bob_time)) * 1.5
+			sprite.position.y = -12.0 - absf(sin(_walk_bob_time)) * 1.5
 
 		# If blocked by wall/player, pick a new spot shortly.
 		if global_position.distance_to(prev_pos) < 0.05:

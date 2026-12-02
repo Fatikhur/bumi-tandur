@@ -13,8 +13,8 @@ radius = 10.0
 script = ExtResource("1_npc_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -11)
-scale = Vector2(0.42, 0.42)
+position = Vector2(0, -12)
+scale = Vector2(0.45, 0.45)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2)

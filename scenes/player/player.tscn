@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player_script"]
 [ext_resource type="Texture2D" path="res://assets/characters/player_placeholder.png" id="2_player_tex"]
@@ -21,22 +21,6 @@ region = Rect2(128, 0, 64, 64)
 atlas = ExtResource("2_player_tex")
 region = Rect2(192, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_down_4"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_down_5"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_down_6"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(384, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_down_7"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(448, 0, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_up_0"]
 atlas = ExtResource("2_player_tex")
 region = Rect2(0, 64, 64, 64)
@@ -52,22 +36,6 @@ region = Rect2(128, 64, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_up_3"]
 atlas = ExtResource("2_player_tex")
 region = Rect2(192, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_up_4"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(256, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_up_5"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(320, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_up_6"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(384, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_up_7"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(448, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_left_0"]
 atlas = ExtResource("2_player_tex")
@@ -85,22 +53,6 @@ region = Rect2(128, 128, 64, 64)
 atlas = ExtResource("2_player_tex")
 region = Rect2(192, 128, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_left_4"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(256, 128, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_left_5"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(320, 128, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_left_6"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(384, 128, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_left_7"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(448, 128, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_right_0"]
 atlas = ExtResource("2_player_tex")
 region = Rect2(0, 192, 64, 64)
@@ -116,22 +68,6 @@ region = Rect2(128, 192, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_right_3"]
 atlas = ExtResource("2_player_tex")
 region = Rect2(192, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_right_4"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(256, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_right_5"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(320, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_right_6"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(384, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_right_7"]
-atlas = ExtResource("2_player_tex")
-region = Rect2(448, 192, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_player"]
 animations = [{
@@ -179,22 +115,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_down_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_down_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_down_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_down_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_down_7")
 }],
 "loop": true,
 "name": &"walk_down",
-"speed": 10.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -208,22 +132,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_left_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_left_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_left_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_left_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_left_7")
 }],
 "loop": true,
 "name": &"walk_left",
-"speed": 10.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -237,22 +149,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_right_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_right_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_right_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_right_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_right_7")
 }],
 "loop": true,
 "name": &"walk_right",
-"speed": 10.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -266,22 +166,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_up_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_up_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_up_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_up_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_up_7")
 }],
 "loop": true,
 "name": &"walk_up",
-"speed": 10.0
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
@@ -294,8 +182,8 @@ radius = 9.0
 script = ExtResource("1_player_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -11)
-scale = Vector2(0.42, 0.42)
+position = Vector2(0, -12)
+scale = Vector2(0.45, 0.45)
 sprite_frames = SubResource("SpriteFrames_player")
 animation = &"idle_down"
 
