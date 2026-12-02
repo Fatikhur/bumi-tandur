@@ -1,14 +1,26 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/farming_hud.gd" id="1_hud_script"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
-bg_color = Color(0.12, 0.1, 0.09, 0.82)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_parchment"]
+bg_color = Color(0.95, 0.85, 0.64, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54, 0.31, 0.14, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_money"]
+bg_color = Color(0.9, 0.76, 0.48, 0.98)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.7, 0.58, 0.4, 0.9)
+border_color = Color(0.62, 0.38, 0.18, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -17,47 +29,107 @@ corner_radius_bottom_left = 3
 [node name="FarmingHUD" type="CanvasLayer"]
 script = ExtResource("1_hud_script")
 
+[node name="TopRight" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -134.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 78.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="WidgetPanel" type="PanelContainer" parent="TopRight"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
+
+[node name="Margin" type="MarginContainer" parent="TopRight/WidgetPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="TopRight/WidgetPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="DateLabel" type="Label" parent="TopRight/WidgetPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
+theme_override_font_sizes/font_size = 10
+text = "Spring • Hari 1"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="TopRight/WidgetPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.18, 0.08, 1)
+theme_override_font_sizes/font_size = 10
+text = "06:00 • Th 1"
+horizontal_alignment = 1
+
+[node name="MoneyBox" type="PanelContainer" parent="TopRight/WidgetPanel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_money")
+
+[node name="MoneyMargin" type="MarginContainer" parent="TopRight/WidgetPanel/Margin/VBox/MoneyBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="MoneyLabel" type="Label" parent="TopRight/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 11
+text = "G   100"
+horizontal_alignment = 2
+
 [node name="TopLeft" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 8.0
 offset_top = 8.0
-offset_right = 320.0
-offset_bottom = 76.0
+offset_right = 220.0
+offset_bottom = 52.0
 mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="TopLeft"]
 layout_mode = 0
-offset_right = 290.0
-offset_bottom = 58.0
+offset_right = 196.0
+offset_bottom = 38.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
 
 [node name="Margin" type="MarginContainer" parent="TopLeft/Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 5
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 4
 
 [node name="VBox" type="VBoxContainer" parent="TopLeft/Panel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="DayLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
-theme_override_font_sizes/font_size = 11
-text = "Hari: 1  |  [N] Ganti Hari"
+theme_override_constants/separation = 1
 
 [node name="ToolLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.94, 0.92, 0.88, 1)
+theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
 theme_override_font_sizes/font_size = 10
-text = "Alat: [1:Cangkul]  2:Lobak  3:Jagung  4:Siram"
+text = "Dipilih: Cangkul"
 
 [node name="HarvestLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.9, 0.72, 1)
-theme_override_font_sizes/font_size = 10
-text = "Panen: 0  |  [F] Pakai Alat / Panen"
+theme_override_colors/font_color = Color(0.24, 0.42, 0.18, 1)
+theme_override_font_sizes/font_size = 9
+text = "[F] Pakai  [I] Tas  [Esc] Menu"

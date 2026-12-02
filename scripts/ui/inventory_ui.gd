@@ -129,12 +129,12 @@ func _create_slot_panel(slot_idx: int, key_hint: String, is_hotbar: bool) -> Pan
 	panel.custom_minimum_size = Vector2(28, 28)
 
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.18, 0.14, 0.11, 0.92)
+	style.bg_color = Color(0.95, 0.84, 0.62, 0.96)
 	style.border_width_left = 1
 	style.border_width_top = 1
 	style.border_width_right = 1
 	style.border_width_bottom = 1
-	style.border_color = Color(0.55, 0.45, 0.32, 1.0)
+	style.border_color = Color(0.68, 0.45, 0.24, 1.0)
 	style.corner_radius_top_left = 2
 	style.corner_radius_top_right = 2
 	style.corner_radius_bottom_right = 2
@@ -162,7 +162,7 @@ func _create_slot_panel(slot_idx: int, key_hint: String, is_hotbar: bool) -> Pan
 		var key_lbl := Label.new()
 		key_lbl.text = key_hint
 		key_lbl.add_theme_font_size_override("font_size", 7)
-		key_lbl.add_theme_color_override("font_color", Color(0.75, 0.72, 0.65, 0.9))
+		key_lbl.add_theme_color_override("font_color", Color(0.38, 0.22, 0.1, 0.9))
 		key_lbl.position = Vector2(2, 0)
 		key_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(key_lbl)
@@ -170,7 +170,7 @@ func _create_slot_panel(slot_idx: int, key_hint: String, is_hotbar: bool) -> Pan
 	var qty_lbl := Label.new()
 	qty_lbl.name = "Qty"
 	qty_lbl.add_theme_font_size_override("font_size", 8)
-	qty_lbl.add_theme_color_override("font_color", Color(1.0, 0.98, 0.9, 1.0))
+	qty_lbl.add_theme_color_override("font_color", Color(0.2, 0.1, 0.04, 1.0))
 	qty_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	qty_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	qty_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -216,7 +216,7 @@ func _refresh_all() -> void:
 func _update_slot_visual(panel: PanelContainer, slot_data: Dictionary, inv: Node, highlighted: bool) -> void:
 	var style: StyleBoxFlat = panel.get_theme_stylebox("panel") as StyleBoxFlat
 	if style != null:
-		style.border_color = Color(0.96, 0.82, 0.36, 1.0) if highlighted else Color(0.55, 0.45, 0.32, 1.0)
+		style.border_color = Color(0.86, 0.2, 0.14, 1.0) if highlighted else Color(0.68, 0.45, 0.24, 1.0)
 		style.border_width_left = 2 if highlighted else 1
 		style.border_width_top = 2 if highlighted else 1
 		style.border_width_right = 2 if highlighted else 1

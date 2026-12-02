@@ -6,12 +6,35 @@ extends Node2D
 @onready var boundary_layer: TileMapLayer = $BoundaryLayer
 
 
+var _petals: CPUParticles2D
+
+
 func _ready() -> void:
 	_open_village_gate()
+	_setup_petals()
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.season_changed.connect(_on_season_changed)
 		_apply_season_tint()
+
+
+func _setup_petals() -> void:
+	_petals = CPUParticles2D.new()
+	_petals.position = Vector2(224, 144)
+	_petals.z_index = 20
+	_petals.amount = 20
+	_petals.lifetime = 5.5
+	_petals.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	_petals.emission_rect_extents = Vector2(220, 140)
+	_petals.direction = Vector2(1, 0.6)
+	_petals.spread = 25.0
+	_petals.gravity = Vector2(6, 8)
+	_petals.initial_velocity_min = 6.0
+	_petals.initial_velocity_max = 14.0
+	_petals.scale_amount_min = 1.5
+	_petals.scale_amount_max = 2.5
+	_petals.color = Color(0.98, 0.74, 0.86, 0.78)
+	add_child(_petals)
 
 
 func _open_village_gate() -> void:
@@ -36,3 +59,5 @@ func _apply_season_tint() -> void:
 	var s_data = tm.get_current_season_data()
 	if s_data != null:
 		season_modulate.color = s_data.ambient_tint
+	if _petals != null:
+		_petals.emitting = (tm.get_current_season_id() == "Spring")

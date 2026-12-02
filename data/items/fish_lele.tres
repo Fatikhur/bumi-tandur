@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "fish_lele"
+item_name = "Ikan Lele"
+category = 3
+max_stack = 99
+buy_price = 0
+sell_price = 35
+crop_id = ""
+icon_index = 8
+description = "Ikan berkumis hasil tangkapan kolam. Dapat dijual di toko."

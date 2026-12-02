@@ -69,3 +69,20 @@ Konfigurasi aktif di `project.godot` (diterapkan di Milestone 1):
 - **Data-Driven NPCs:** `NPCData` (`Resource` di `data/npc/*.tres`) menyimpan identitas, `sprite_row`, flag `is_merchant`, dialog pagi/siang/sore, dan `schedule` (`hour` → `position`).
 - **Reusable Scene:** Satu scene `scenes/npc/npc.tscn` dapat dipakai oleh banyak NPC hanya dengan mengganti `npc_data`.
 - **Shop Hook:** `NPC` memancarkan `npc_talked(npc_data)` dan memiliki `is_merchant`, sehingga Milestone 8 dapat langsung membuka Toko saat berinteraksi dengan pedagang (`Pak Budi`).
+
+## 11. Economy & Shop Architecture (Milestone 8)
+- **Centralized Transactions:** `EconomyManager` (Autoload) memvalidasi setiap pembelian (`can_afford` + cek kapasitas `InventoryManager`) dan penjualan (`has_item`), sehingga uang tidak pernah negatif dan item tidak hilang.
+- **Data-Driven Pricing:** `ShopUI` tidak menyimpan harga; seluruh `buy_price` dan `sell_price` dibaca langsung dari `ItemData` melalui `InventoryManager`.
+
+## 12. Fishing System Architecture (Milestone 9)
+- **Reusable Spot:** `FishingSpot` mewarisi `Interactable`, memverifikasi kepemilikan `fishing_rod` di `InventoryManager`, menjalankan jeda tunggu dengan visual `Bobber`, dan menghasilkan ikan berbobot (`roll_catch()`).
+- **Economy & Inventory Link:** Semua ikan menggunakan kategori `ItemData.Category.FISH` sehingga otomatis masuk ke `InventoryManager` dan dapat langsung dijual di `ShopUI`.
+
+## 13. Save & Load Architecture (Milestone 10)
+- **Format:** JSON (`user://save_bumi_tandur.json`) versi `2` dikelola terpusat oleh `SaveManager` (Autoload).
+- **State Coverage:** `world_scene`, `player_position`, `money`, `time` (`year`, `season_index`, `day`, `hour`, `minute`), `inventory` (`slots`, `storage_slots`, `selected_hotbar_index`), dan `farming` (`plots` keyed by `"x,y"`).
+- **Signal Sync:** Setelah `load_game()`, `SaveManager` memancarkan signal `season_changed`, `time_changed`, `day_started`, `money_changed`, `inventory_changed`, `storage_changed`, dan `plots_refreshed` agar seluruh HUD dan visual langsung sinkron.
+
+## 14. Audio & Rendering Polish (Milestone 11)
+- **Audio Pooling:** `AudioManager` (Autoload) memutar `bgm_cozy.wav` secara loop dan menggunakan pool 6 `AudioStreamPlayer` untuk SFX (`hoe`, `plant`, `water`, `harvest`, `coin`, `ui`, `catch`) tanpa alokasi node berulang.
+- **Pixel-Perfect Snapping:** `rendering/2d/snap/snap_2d_transforms_to_pixel=true` aktif di `project.godot` untuk menjaga kestabilan pixel art saat kamera bergerak.

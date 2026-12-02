@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing/fishing_spot.gd" id="1_fishing_spot"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fishing"]
+radius = 12.0
+
+[node name="FishingSpot" type="Area2D"]
+script = ExtResource("1_fishing_spot")
+prompt_text = "Memancing"
+
+[node name="PierVisual" type="ColorRect" parent="."]
+offset_left = -4.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+color = Color(0.54, 0.36, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fishing")
+
+[node name="Bobber" type="ColorRect" parent="."]
+visible = false
+offset_left = 18.0
+offset_top = -2.0
+offset_right = 22.0
+offset_bottom = 2.0
+color = Color(0.92, 0.28, 0.24, 1)
+
+[node name="StatusLabel" type="Label" parent="."]
+visible = false
+offset_left = -36.0
+offset_top = -24.0
+offset_right = 52.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 8
+text = "Menunggu ikan..."
+horizontal_alignment = 1

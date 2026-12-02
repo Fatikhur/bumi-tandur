@@ -4,7 +4,7 @@
 
 ---
 
-## Fitur yang Sudah Dibuat (Milestone 0 – Milestone 7)
+## Fitur yang Sudah Dibuat (Milestone 0 – Milestone 11)
 
 ### 1. Player Movement & Animasi (Milestone 1 & 4)
 - Pergerakan 2D 4-arah yang halus (`CharacterBody2D`) dengan `Camera2D` mengikuti pemain (*position smoothing*).
@@ -61,7 +61,8 @@
 | **I** atau **Tab** | Membuka / menutup Tas (Inventory) |
 | **Panah** *(saat Tas/Peti terbuka)* | Memilih slot item di Tas / Peti |
 | **E / Enter** *(saat Tas/Peti terbuka)* | Memasang item ke Hotbar / memindahkan item antara Tas dan Peti |
-| **Esc** | Menutup dialog, Tas, atau Peti |
+| **Esc** | Membuka Menu Game (Simpan / Muat Save / Audio / Keluar) atau menutup dialog/tas/toko |
+| **M** | Mute / Unmute musik & efek suara |
 | **N** | Shortcut uji coba untuk langsung ganti hari |
 
 ---
@@ -97,11 +98,22 @@ res://
 2. Import/buka file `project.godot` di folder project ini.
 3. Tekan **F5** untuk menjalankan game (`scenes/main/main.tscn`).
 
+### 8. Sistem Ekonomi & Toko (Milestone 8)
+- `EconomyManager` (Autoload) mengelola saldo uang (`G`) dan memvalidasi pembelian/penjualan.
+- `ShopUI` pada **Pak Budi** di Desa Tandur mendukung mode **Beli** dan **Jual** dengan harga berbasis `ItemData`.
+
+### 9. Sistem Memancing (Milestone 9)
+- `FishingSpot` di tepi kolam `FarmWorld` menggunakan **Pancingan** (`fishing_rod`) untuk menangkap **Ikan Nila**, **Ikan Lele**, dan **Ikan Mas** yang bisa dijual di toko.
+
+### 10. Sistem Save & Load (Milestone 10)
+- `SaveManager` menyimpan dan memuat posisi pemain, scene aktif, uang, waktu/musim, tas, peti penyimpanan, serta kondisi lahan/tanaman ke `user://save_bumi_tandur.json` melalui **Diary** atau **Menu Game (`Esc`)**.
+
+### 11. Polish, Audio & Optimasi (Milestone 11)
+- `AudioManager` (Autoload) dengan musik latar `bgm_cozy.wav` dan 7 efek suara (cangkul, tanam, siram, panen, koin, tangkap ikan, UI) + tombol Mute (`M`).
+- Pixel-snap transform 2D dan animasi jalan NPC.
+
 ---
 
-## Roadmap Selanjutnya
+## Roadmap
 
-- **Milestone 8:** Economy & Shop (mata uang, toko Pak Budi untuk beli benih & jual hasil panen)
-- **Milestone 9:** Fishing System
-- **Milestone 10:** Save & Load Lengkap
-- **Milestone 11:** Polish, Audio & Optimization
+Seluruh **Milestone 0 – Milestone 11** pada roadmap awal telah selesai diimplementasikan.

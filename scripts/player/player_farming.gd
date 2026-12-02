@@ -67,6 +67,7 @@ func _use_active_tool() -> void:
 			inv.add_item(harvested.crop_id, 1)
 			_player.play_action("harvest")
 			plot.play_fx(cell, "harvest")
+			_play_sfx("harvest")
 		return
 
 	var item: ItemDataScript = inv.get_selected_item()
@@ -77,15 +78,24 @@ func _use_active_tool() -> void:
 		if fm.till_soil(cell):
 			_player.play_action("hoe")
 			plot.play_fx(cell, "hoe")
+			_play_sfx("hoe")
 	elif item.item_id == "watering_can":
 		if fm.water_soil(cell):
 			_player.play_action("water")
 			plot.play_fx(cell, "water")
+			_play_sfx("water")
 	elif item.category == ItemDataScript.Category.SEED and not item.crop_id.is_empty():
 		if fm.plant_seed(cell, item.crop_id):
 			inv.remove_from_slot(inv.selected_hotbar_index, 1)
 			_player.play_action("plant")
 			plot.play_fx(cell, "plant")
+			_play_sfx("plant")
+
+
+func _play_sfx(sfx_name: String) -> void:
+	var am: Node = get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.play_sfx(sfx_name)
 
 
 func _get_farm_plot() -> FarmPlotScript:

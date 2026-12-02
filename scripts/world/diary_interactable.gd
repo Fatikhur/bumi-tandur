@@ -14,11 +14,12 @@ func can_interact(interactor: Node) -> bool:
 	return true
 
 
-func _on_interact(_interactor: Node) -> void:
+func _on_interact(interactor: Node) -> void:
 	var sm: Node = get_node_or_null("/root/SaveManager")
 	var ok: bool = false
 	if sm != null:
-		ok = sm.save_game("res://scenes/world/house_interior.tscn")
+		var pos: Vector2 = (interactor as Node2D).global_position if interactor is Node2D else Vector2(112, 120)
+		ok = sm.save_game("res://scenes/world/house_interior.tscn", pos)
 	var msg_box := _get_message_box()
 	if msg_box != null:
 		if ok:

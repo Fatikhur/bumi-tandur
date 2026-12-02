@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/farming_hud.tscn" id="6_farming_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="7_inventory_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/storage_ui.tscn" id="8_storage_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="9_shop_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="10_pause_menu"]
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
@@ -30,6 +32,10 @@ position = Vector2(120, 104)
 [node name="InventoryUI" parent="." instance=ExtResource("7_inventory_ui")]
 
 [node name="StorageUI" parent="." instance=ExtResource("8_storage_ui")]
+
+[node name="ShopUI" parent="." instance=ExtResource("9_shop_ui")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("10_pause_menu")]
 
 [node name="TransitionLayer" type="CanvasLayer" parent="."]
 layer = 20

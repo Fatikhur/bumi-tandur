@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 const NPCDataScript := preload("res://scripts/npc/npc_data.gd")
 const MessageBoxScript := preload("res://scripts/ui/message_box.gd")
+const ShopUIScript := preload("res://scripts/ui/shop_ui.gd")
 const NPC_TEX_PATH: String = "res://assets/characters/npcs_placeholder.png"
 
 signal npc_talked(npc_data: Resource)
@@ -20,6 +21,7 @@ var _target_position: Vector2 = Vector2.ZERO
 var _has_target: bool = false
 var _facing_col: int = 0 # 0: down, 1: up, 2: left, 3: right
 var _wander_timer: float = 1.5
+var _walk_bob_time: float = 0.0
 var _rng := RandomNumberGenerator.new()
 
 
@@ -50,12 +52,16 @@ func _setup_interactable() -> void:
 		return
 	var data := npc_data as NPCDataScript
 	if "prompt_text" in interactable:
-		interactable.prompt_text = "Bicara (%s)" % data.npc_name
+		interactable.prompt_text = ("Buka Toko (%s)" if data.is_merchant else "Bicara (%s)") % data.npc_name
 
 
 func _physics_process(delta: float) -> void:
 	var msg_box := get_tree().get_first_node_in_group("message_box")
 	if msg_box is MessageBoxScript and (msg_box as MessageBoxScript).is_open():
+		velocity = Vector2.ZERO
+		return
+	var shop_ui := get_tree().get_first_node_in_group("shop_ui")
+	if shop_ui is ShopUIScript and (shop_ui as ShopUIScript).is_open():
 		velocity = Vector2.ZERO
 		return
 
@@ -65,6 +71,9 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 			_has_target = false
 			_facing_col = 0
+			_walk_bob_time = 0.0
+			if sprite != null:
+				sprite.position.y = -10.0
 			_apply_sprite_frame()
 			_wander_timer = _rng.randf_range(1.8, 4.0)
 			return
@@ -74,6 +83,9 @@ func _physics_process(delta: float) -> void:
 		velocity = dir * move_speed
 		move_and_slide()
 		_face_direction(dir)
+		_walk_bob_time += delta * 10.0
+		if sprite != null:
+			sprite.position.y = -10.0 - absf(sin(_walk_bob_time)) * 1.5
 
 		# If blocked by wall/player, pick a new spot shortly.
 		if global_position.distance_to(prev_pos) < 0.05:
@@ -101,6 +113,13 @@ func talk_to(interactor: Node) -> void:
 	velocity = Vector2.ZERO
 	if interactor is Node2D:
 		_face_direction((interactor as Node2D).global_position - global_position)
+
+	if data.is_merchant:
+		var shop_ui := get_tree().get_first_node_in_group("shop_ui")
+		if shop_ui is ShopUIScript:
+			(shop_ui as ShopUIScript).open(data.npc_name)
+			npc_talked.emit(data)
+			return
 
 	var lines: Array[String] = _get_dialogue_for_current_time(data)
 	var msg_box := get_tree().get_first_node_in_group("message_box")

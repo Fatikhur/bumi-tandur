@@ -51,6 +51,9 @@ func close() -> void:
 
 func _display_current_line() -> void:
 	body_label.text = _lines[_line_index]
+	var am: Node = get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.play_sfx("ui")
 	if _line_index < _lines.size() - 1:
 		hint_label.text = "[E] Lanjut (%d/%d)" % [_line_index + 1, _lines.size()]
 	else:

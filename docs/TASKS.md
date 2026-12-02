@@ -69,13 +69,28 @@
 - [x] Uji unit NPC (`NPC_LOGIC_TEST_PASSED`) & verifikasi headless tanpa error; **User Action:** Fokuskan Godot Editor agar `npcs_placeholder.png` ter-import, lalu dekati Pak Budi & Bu Sari dengan `F5` dan tekan `E` untuk berbicara
 
 ## Milestone 8 — Economy & Shop
-- [ ] Planning & implementasi sistem ekonomi & toko
+- [x] Buat Autoload `EconomyManager` (`scripts/economy/economy_manager.gd`) untuk mata uang terpusat & validasi transaksi `buy_item` / `sell_item`
+- [x] Buat `ShopUI` (`scenes/ui/shop_ui.tscn`, `scripts/ui/shop_ui.gd`) dengan mode Beli & Jual, navigasi Panah + `E/Enter`, `Tab` ganti mode, serta harga diambil langsung dari `ItemData`
+- [x] Hubungkan NPC pedagang **Pak Budi** (`is_merchant = true`) ke `ShopUI` & tampilkan jumlah uang (`G`) di `FarmingHUD`
+- [x] Tambahkan penyimpanan `money` ke `SaveManager`
+- [x] Uji unit `EconomyManager` (`ECONOMY_LOGIC_TEST_PASSED`) & verifikasi headless tanpa error skrip; **User Action:** Pergi ke Desa Tandur (`F5`), dekati Pak Budi (`[E] Buka Toko (Pak Budi)`), coba beli benih & jual hasil panen
 
 ## Milestone 9 — Fishing System
-- [ ] Planning & implementasi sistem memancing
+- [x] Tambahkan ikon & `ItemData` untuk `fishing_rod` (`Pancingan`) dan 3 jenis ikan (`fish_nila`, `fish_lele`, `fish_mas`)
+- [x] Daftarkan item pancing & ikan di `InventoryManager` (pemain memulai dengan `Pancingan` di Hotbar)
+- [x] Buat scene `FishingSpot` (`scenes/fishing/fishing_spot.tscn`, `scripts/fishing/fishing_spot.gd`) dengan pelampung, timer tunggu, peluang tangkapan, dan hasil ke `InventoryManager`
+- [x] Tempatkan `FishingSpot` di tepi kolam `FarmWorld`
+- [x] Uji unit `FishingSpot` + `InventoryManager` + `EconomyManager` (`FISHING_LOGIC_TEST_PASSED`) & verifikasi headless tanpa error skrip; **User Action:** Fokuskan Godot Editor agar `items_placeholder.png` ter-import ulang, lalu dekati kolam (`[E] Memancing`) dan jual ikan ke Pak Budi dengan `F5`
 
 ## Milestone 10 — Save & Load
-- [ ] Planning & implementasi sistem save & load
+- [x] Lengkapi `SaveManager` (`scripts/core/save_manager.gd`) untuk menyimpan & memuat `world_scene`, `player_position`, `money`, `time`, `inventory`, `storage_slots`, dan `farming` (`plots`) dalam format JSON (`user://save_bumi_tandur.json`)
+- [x] Buat `PauseMenu` (`scenes/ui/pause_menu.tscn`, `scripts/ui/pause_menu.gd`) diakses via `Esc` (dan otomatis ditawarkan saat startup jika file save ditemukan)
+- [x] Hubungkan `Main` & `DiaryInteractable` ke `SaveManager` agar posisi pemain dan scene aktif ikut tersimpan & dimuat
+- [x] Uji roundtrip Save & Load (`SAVE_LOAD_TEST_PASSED`) & verifikasi headless tanpa error skrip; **User Action:** Coba simpan lewat Diary atau `Esc -> Simpan Game`, ubah state/pindah posisi, lalu `Esc -> Muat Save` (atau restart game) dengan `F5`
 
 ## Milestone 11 — Polish & Optimization
-- [ ] Polish, audio, UI, optimasi, dan playtesting
+- [x] Buat aset audio orisinal (`assets/audio/bgm_cozy.wav` + 7 SFX: `hoe`, `plant`, `water`, `harvest`, `coin`, `ui`, `catch`)
+- [x] Buat Autoload `AudioManager` (`scripts/core/audio_manager.gd`) dengan BGM loop & pool 6 `AudioStreamPlayer` SFX + tombol Mute `[M]` di `PauseMenu`
+- [x] Hubungkan SFX ke pertanian, memancing, toko, save, dan dialog UI
+- [x] Aktifkan `2d/snap/snap_2d_transforms_to_pixel=true` & animasi walk bobbing pada NPC
+- [x] Uji E2E menyeluruh (`FULL_E2E_QA_PASSED`) & verifikasi headless tanpa error skrip; **User Action:** Fokuskan Godot Editor agar aset `.wav` ter-import, lalu playtest lengkap dengan `F5`
