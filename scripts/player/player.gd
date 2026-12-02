@@ -139,7 +139,7 @@ func _register_action_animations() -> void:
 			for f in range(2):
 				var atlas := AtlasTexture.new()
 				atlas.atlas = tex
-				atlas.region = Rect2((action_idx * 2 + f) * 16, dir_idx * 24, 16, 24)
+				atlas.region = Rect2((action_idx * 2 + f) * 64, dir_idx * 64, 64, 64)
 				frames.add_frame(anim_name, atlas)
 
 
