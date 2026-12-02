@@ -1,0 +1,82 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fishing_minigame.gd" id="1_fish_mini"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.95, 0.85, 0.64, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54, 0.31, 0.14, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="FishingMinigame" type="CanvasLayer"]
+script = ExtResource("1_fish_mini")
+
+[node name="Anchor" type="Control" parent="."]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -126.0
+offset_top = -102.0
+offset_right = 126.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Anchor"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Anchor/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="Anchor/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HintLabel" type="Label" parent="Anchor/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
+theme_override_font_sizes/font_size = 9
+text = "Tekan [E / Spasi] di kotak hijau!"
+horizontal_alignment = 1
+
+[node name="Track" type="ColorRect" parent="Anchor/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(180, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.22, 0.14, 0.08, 1)
+
+[node name="TargetBox" type="ColorRect" parent="Anchor/Panel/Margin/VBox/Track"]
+layout_mode = 0
+offset_left = 70.0
+offset_right = 106.0
+offset_bottom = 16.0
+color = Color(0.32, 0.78, 0.34, 0.95)
+
+[node name="CursorBar" type="ColorRect" parent="Anchor/Panel/Margin/VBox/Track"]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 6.0
+offset_bottom = 17.0
+color = Color(0.98, 0.96, 0.9, 1)

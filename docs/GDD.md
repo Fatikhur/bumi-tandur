@@ -94,3 +94,25 @@ Menyimpan dan memuat progres permainan secara aman: posisi pemain, uang, invento
 - **2D Pixel Art** yang konsisten, tajam (non-blur / nearest-neighbor filtering), dengan palet warna harmonis.
 - Seluruh karakter, aset, map, dan musik bersifat **orisinal** (tidak menyalin aset berhak cipta dari game referensi).
 - Pada tahap awal pengembangan fitur, placeholder sederhana diperbolehkan selama dicatat dengan jelas.
+
+---
+
+# PART II — FANTASY EXPANSION GDD
+
+## 5. Expansion Overview
+**Bumi Tandur** berkembang menjadi **Fantasy Farming RPG** yang memadukan kehidupan bertani santai dengan petualangan fantasi: menjelajahi desa yang lebih luas, distrik pasar, alun-alun, Adventurer Guild, area sungai & air terjun, serta gua/dungeon berisi monster, material, dan quest.
+
+## 6. World Design (Expansion Areas)
+1. **Player Farm (`farm_world.tscn` + `house_interior.tscn`):** Tetap mempertahankan seluruh sistem pertanian, kolam, rumah, peti, dan diary.
+2. **Village & Village Plaza (`village_world.tscn`):** Pusat kehidupan warga dengan landmark/air mancur, rumah penduduk, dan jalur penghubung ke distrik lain.
+3. **Market District:** Pusat ekonomi (General Store, Seed Shop, Weapon Shop / Blacksmith) menggunakan `EconomyManager` & `ShopUI` yang sudah ada.
+4. **Adventurer Guild:** Bangunan Guild di desa dengan Guild NPC & Quest Board yang terhubung ke sistem quest.
+5. **Scenic Area:** Sungai, air terjun, jembatan, hutan, dan spot memancing baru yang terhubung ke `FishingSpot` existing.
+6. **Cave & Dungeon:** Pintu masuk gua, ruangan dungeon modular, monster, loot/material, dan objektif quest.
+
+## 7. Fantasy Gameplay Systems
+- **Combat System:** Pedang (`Sword`), serangan dasar, animasi serangan, hit detection, kalkulasi damage, HP pemain & monster, knockback, dan status kalah (*defeat*).
+- **Monster System:** Data monster berbasis `Resource` (`Name`, `Health`, `Damage`, `MoveSpeed`, `AttackRange`, `DetectionRange`, `LootTable`), dimulai dari Slime / Forest / Cave creature orisinal.
+- **Dungeon System:** Scene & room layout modular (non-procedural di tahap awal) dengan spawn monster, loot, dan pintu keluar.
+- **Quest System:** Quest dari Adventurer Guild (`Defeat monsters`, `Collect items`, `Explore`, `Deliver`, `Gather materials`) dengan status `Available → Accepted → In Progress → Completed → Claimed`, terintegrasi dengan `InventoryManager`, combat, dan `EconomyManager`.
+- **Fantasy Equipment & Materials:** Pedang, fantasy pickaxe, mining, serta crafting materials menggunakan `ItemData` & `InventoryManager` existing (tanpa inventory RPG terpisah).

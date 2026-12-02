@@ -94,3 +94,48 @@
 - [x] Hubungkan SFX ke pertanian, memancing, toko, save, dan dialog UI
 - [x] Aktifkan `2d/snap/snap_2d_transforms_to_pixel=true` & animasi walk bobbing pada NPC
 - [x] Uji E2E menyeluruh (`FULL_E2E_QA_PASSED`) & verifikasi headless tanpa error skrip; **User Action:** Fokuskan Godot Editor agar aset `.wav` ter-import, lalu playtest lengkap dengan `F5`
+
+---
+
+# FANTASY EXPANSION CHECKLIST
+
+## Milestone F0 — Existing Project Audit & Expansion Planning
+- [x] Audit dokumentasi existing (`GDD.md`, `ROADMAP.md`, `TASKS.md`, `PROJECT_STATUS.md`, `TECHNICAL_NOTES.md`) — *Completed*
+- [x] Audit `project.godot`, Autoloads, scenes, scripts, dan data `.tres` — *Completed*
+- [x] Cek status koneksi Godot MCP (`session_manage`: server aktif, `sessions: []`) — *Completed*
+- [x] Identifikasi sistem existing yang dapat digunakan ulang & rencana integrasi teknis — *Completed*
+- [x] Perbarui `GDD.md`, `ROADMAP.md`, `TASKS.md`, `PROJECT_STATUS.md`, `TECHNICAL_NOTES.md` — *Completed*
+
+## Milestone F1 — World Map & Location Structure
+- [x] Buat `WorldRegistry` (`scripts/world/world_registry.gd`) untuk daftar lokasi & hubungan antararea — *Completed*
+- [x] Buat `WorldMapUI` (`scenes/ui/world_map_ui.tscn`, `scripts/ui/world_map_ui.gd`) dengan tombol **V** (`toggle_map`) — *Completed*
+- [x] Buat scene stub terhubung portal untuk `ScenicWorld` (`scenes/world/scenic_world.tscn`) & `DungeonWorld` (`scenes/world/dungeon_world.tscn`) — *Completed*
+- [x] Hubungkan gerbang utara `VillageWorld` ke `ScenicWorld` & sinkronkan `Main` — *Completed*
+- [x] Uji navigasi & save/load semua area (`MILESTONE_F1_TEST_PASSED`, `FULL_E2E_QA_PASSED`) — *Completed*
+
+## Milestone F2 — Village & Market District
+- [ ] Not Started
+
+## Milestone F3 — Scenic Area: River & Waterfall
+- [ ] Not Started
+
+## Milestone F4 — Adventurer Guild & Quest Board
+- [ ] Not Started
+
+## Milestone F5 — Combat Foundation
+- [ ] Not Started
+
+## Milestone F6 — Monster System
+- [ ] Not Started
+
+## Milestone F7 — Cave & Dungeon
+- [ ] Not Started
+
+## Milestone F8 — Quest Integration
+- [ ] Not Started
+
+## Milestone F9 — Fantasy Tools & Equipment
+- [ ] Not Started
+
+## Milestone F10 — Save/Load Integration & World Polish
+- [ ] Not Started

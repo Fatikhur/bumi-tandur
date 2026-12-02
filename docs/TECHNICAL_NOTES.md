@@ -86,3 +86,17 @@ Konfigurasi aktif di `project.godot` (diterapkan di Milestone 1):
 ## 14. Audio & Rendering Polish (Milestone 11)
 - **Audio Pooling:** `AudioManager` (Autoload) memutar `bgm_cozy.wav` secara loop dan menggunakan pool 6 `AudioStreamPlayer` untuk SFX (`hoe`, `plant`, `water`, `harvest`, `coin`, `ui`, `catch`) tanpa alokasi node berulang.
 - **Pixel-Perfect Snapping:** `rendering/2d/snap/snap_2d_transforms_to_pixel=true` aktif di `project.godot` untuk menjaga kestabilan pixel art saat kamera bergerak.
+
+## 15. Fantasy Expansion Integration Plan (Milestone F0)
+Prinsip utama: **memperluas sistem existing tanpa membuat duplikat**:
+- **World Transitions:** Gunakan `DoorPortal` (`scripts/world/door_portal.gd`) + `Main.change_world()` (`WorldContainer`) untuk menghubungkan Farm, Village, Market District, Plaza, Guild, Scenic Area, dan Cave/Dungeon.
+- **Inventory & Equipment:** Gunakan `ItemData` (`scripts/inventory/item_data.gd`) dan `InventoryManager` untuk pedang, pickaxe, material monster/mining, dan item quest (tambah enum/field opsional di `ItemData` bila perlu, tanpa membuat inventory RPG terpisah).
+- **Economy & Shops:** Gunakan `EconomyManager` dan `ShopUI` (`open(merchant_name)` / filter barang per toko bila diperlukan di F2) untuk Seed Shop, General Store, dan Weapon Shop.
+- **Fishing:** Gunakan `FishingSpot` + `FishingMinigame` di area sungai/air terjun (Milestone F3).
+- **Interaction & UI:** Gunakan `Interactable` untuk Quest Board, Guild NPC, portal dungeon, dan node tambang, serta `MessageBox` untuk dialog.
+- **Save/Load:** Perluas `SaveManager` (`version` 2 → 3 pada F10) dengan backward-compatible defaults untuk `quests`, `player_hp`, dan `dungeon` state.
+
+## 16. World Map & Location Graph (Milestone F1)
+- **WorldRegistry:** `scripts/world/world_registry.gd` menjadi sumber tunggal metadata lokasi (`id`, `name`, `subtitle`, `scene_path`, `grid_pos`).
+- **Jalur Dunia:** `HouseInterior ↔ FarmWorld ↔ VillageWorld ↔ ScenicWorld ↔ DungeonWorld` seluruhnya menggunakan `DoorPortal` (`auto_trigger = true` untuk gerbang jalan) dan `Main.change_world()`.
+- **WorldMapUI:** Dibuka dengan tombol **V** (`toggle_map`) dan ikut mengunci pergerakan pemain + menjeda `TimeManager` melalui `Main._is_any_modal_open()`.

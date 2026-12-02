@@ -1,22 +1,34 @@
 class_name FarmingHUD
 extends CanvasLayer
-## Top-right Stardew-style wooden/parchment Clock, Season & Money widget + compact status pill.
+## Top-left proportional Clock/Weather/Money widget + Tool box + Top-center AreaBanner.
 
 const PlayerFarmingScript := preload("res://scripts/player/player_farming.gd")
+const WEATHER_TEX_PATH: String = "res://assets/ui/weather_icons.png"
 
-@onready var date_label: Label = $TopRight/WidgetPanel/Margin/VBox/DateLabel
-@onready var time_label: Label = $TopRight/WidgetPanel/Margin/VBox/TimeLabel
-@onready var money_label: Label = $TopRight/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin/MoneyLabel
-@onready var tool_label: Label = $TopLeft/Panel/Margin/VBox/ToolLabel
-@onready var harvest_label: Label = $TopLeft/Panel/Margin/VBox/HarvestLabel
+@onready var weather_icon: TextureRect = $Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/WeatherBox/WeatherIcon
+@onready var date_label: Label = $Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol/DateLabel
+@onready var time_label: Label = $Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol/TimeLabel
+@onready var money_label: Label = $Root/TopLeftStack/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin/MoneyLabel
+@onready var tool_label: Label = $Root/TopLeftStack/ToolPanel/Margin/VBox/ToolLabel
+@onready var harvest_label: Label = $Root/TopLeftStack/ToolPanel/Margin/VBox/HarvestLabel
+@onready var area_banner: PanelContainer = $Root/AreaBanner
+@onready var area_label: Label = $Root/AreaBanner/Margin/AreaLabel
+
+var _weather_tex: Texture2D
+var _banner_tween: Tween
 
 
 func _ready() -> void:
+	if ResourceLoader.exists(WEATHER_TEX_PATH):
+		_weather_tex = load(WEATHER_TEX_PATH) as Texture2D
+
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.time_changed.connect(_on_time_or_date_changed)
 		tm.day_started.connect(_on_day_started)
+		tm.weather_changed.connect(func(_w: int) -> void: _refresh_weather())
 		_refresh_date_time()
+		_refresh_weather()
 
 	var fm: Node = get_node_or_null("/root/FarmingManager")
 	if fm != null:
@@ -34,11 +46,24 @@ func _ready() -> void:
 	_refresh_money()
 
 	_refresh_selected_item()
-	harvest_label.text = "[F] Pakai  [I] Tas  [Esc] Menu"
+	harvest_label.text = "[F] Pakai [I] Tas [V] Peta"
 
 
 func bind_farming(_player_farming: PlayerFarmingScript) -> void:
 	_refresh_selected_item()
+
+
+func show_area_banner(area_name: String) -> void:
+	if area_banner == null or area_label == null:
+		return
+	area_label.text = area_name
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
+	area_banner.modulate.a = 0.0
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(area_banner, "modulate:a", 1.0, 0.25)
+	_banner_tween.tween_interval(2.0)
+	_banner_tween.tween_property(area_banner, "modulate:a", 0.0, 0.45)
 
 
 func _refresh_selected_item() -> void:
@@ -54,6 +79,16 @@ func _refresh_selected_item() -> void:
 		tool_label.text = "Dipilih: %s (x%d)" % [item.item_name, qty] if qty > 1 else "Dipilih: %s" % item.item_name
 
 
+func _refresh_weather() -> void:
+	var tm: Node = get_node_or_null("/root/TimeManager")
+	if tm == null or weather_icon == null or _weather_tex == null:
+		return
+	var atlas := AtlasTexture.new()
+	atlas.atlas = _weather_tex
+	atlas.region = Rect2(int(tm.current_weather) * 16, 0, 16, 16)
+	weather_icon.texture = atlas
+
+
 func _refresh_money() -> void:
 	var econ: Node = get_node_or_null("/root/EconomyManager")
 	if econ != null and money_label != null:
@@ -66,6 +101,7 @@ func _on_time_or_date_changed(_hour: int, _minute: int) -> void:
 
 func _on_day_started(_day: int, _season_id: String, _year: int) -> void:
 	_refresh_date_time()
+	_refresh_weather()
 
 
 func _refresh_date_time() -> void:
@@ -83,7 +119,7 @@ func _on_crop_harvested(crop_data: Resource) -> void:
 	if crop_data != null and "crop_name" in crop_data:
 		crop_name = crop_data.crop_name
 	harvest_label.add_theme_color_override("font_color", Color(0.2, 0.45, 0.16, 1))
-	harvest_label.text = "Panen masuk tas: +1 %s" % crop_name
+	harvest_label.text = "Panen: +1 %s" % crop_name
 
 
 func _on_action_rejected(reason: String) -> void:

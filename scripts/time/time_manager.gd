@@ -7,6 +7,9 @@ const SeasonDataScript := preload("res://scripts/time/season_data.gd")
 signal time_changed(hour: int, minute: int)
 signal day_started(day: int, season_id: String, year: int)
 signal season_changed(season_id: String)
+signal weather_changed(weather_id: int)
+
+enum Weather { SUNNY = 0, RAINY = 1, SNOWY = 2 }
 
 @export var seconds_per_10_minutes: float = 5.0
 @export var start_hour: int = 6
@@ -18,15 +21,19 @@ var current_season_index: int = 0
 var current_day: int = 1
 var current_hour: int = 6
 var current_minute: int = 0
+var current_weather: int = Weather.SUNNY
 var is_paused: bool = false
 
 var _elapsed: float = 0.0
+var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	_rng.randomize()
 	_load_seasons()
 	current_hour = start_hour
 	current_minute = 0
+	current_weather = Weather.SUNNY
 
 
 func _load_seasons() -> void:
@@ -87,8 +94,28 @@ func advance_day() -> void:
 	if new_season != old_season:
 		season_changed.emit(new_season)
 
+	_roll_weather(new_season)
 	time_changed.emit(current_hour, current_minute)
 	day_started.emit(current_day, new_season, current_year)
+
+
+func _roll_weather(season_id: String) -> void:
+	var r: float = _rng.randf()
+	if season_id == "Winter":
+		current_weather = Weather.SNOWY if r < 0.5 else Weather.SUNNY
+	else:
+		current_weather = Weather.RAINY if r < 0.25 else Weather.SUNNY
+	weather_changed.emit(current_weather)
+
+
+func get_weather_name() -> String:
+	match current_weather:
+		Weather.RAINY:
+			return "Hujan"
+		Weather.SNOWY:
+			return "Bersalju"
+		_:
+			return "Cerah"
 
 
 func get_current_season_data() -> SeasonDataScript:

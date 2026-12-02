@@ -26,6 +26,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	add_to_group("npc")
 	_rng.randomize()
 	_schedule_anchor = global_position
 	_target_position = global_position
