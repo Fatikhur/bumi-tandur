@@ -8,6 +8,7 @@ extends Node2D
 
 func _ready() -> void:
 	_build_tiles()
+	WorldAutoTiler.apply(ground_layer, boundary_layer)
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.season_changed.connect(func(_s: String) -> void: _apply_season_tint())

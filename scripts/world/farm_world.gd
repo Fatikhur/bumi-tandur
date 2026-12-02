@@ -8,6 +8,7 @@ extends Node2D
 
 func _ready() -> void:
 	_open_village_gate()
+	WorldAutoTiler.apply(ground_layer, boundary_layer)
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.season_changed.connect(_on_season_changed)
