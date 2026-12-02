@@ -56,8 +56,11 @@
 | :--- | :--- |
 | **W / A / S / D** atau **Panah** | Menggerakkan karakter |
 | **1 – 6** | Memilih slot Hotbar |
-| **F** | Menggunakan alat aktif / menanam / menyiram / memanen |
-| **E** atau **Space** | Berinteraksi (baca papan, masuk/keluar rumah, bicara NPC, tidur, diary, peti) & lanjut dialog |
+| **F** | Menggunakan alat aktif / menanam / menyiram / memanen / menyerang (jika pedang dipilih) |
+| **Space** | Menyerang dengan pedang (`Pedang Kayu`) |
+| **E** | Berinteraksi (baca papan, masuk/keluar rumah & guild, bicara NPC, buka peti, memancing) & lanjut dialog |
+| **V** | Membuka / menutup Peta Dunia (`WorldMapUI`) |
+| **Q** | Membuka / menutup Catatan Quest Aktif (`QuestBoardUI`) |
 | **I** atau **Tab** | Membuka / menutup Tas (Inventory) |
 | **Panah** *(saat Tas/Peti terbuka)* | Memilih slot item di Tas / Peti |
 | **E / Enter** *(saat Tas/Peti terbuka)* | Memasang item ke Hotbar / memindahkan item antara Tas dan Peti |
@@ -72,11 +75,12 @@
 ```text
 res://
 ├── addons/         # Plugin Godot MCP (godot_ai, godot_omni)
-├── assets/         # Aset visual pixel art placeholder (characters, environment, crops, farming, items)
-├── data/           # Resource data-driven (.tres): crops/, items/, npc/, seasons/
+├── assets/         # Aset visual pixel art (characters, environment, crops, farming, items, ui, audio)
+├── data/           # Resource data-driven (.tres): crops/, items/, monsters/, npc/, quests/, seasons/
 ├── docs/           # Dokumentasi desain & status pengembangan
-├── scenes/         # Scene modular: main/, player/, world/, farming/, npc/, ui/
-├── scripts/        # GDScript terstruktur: core/, main/, player/, farming/, inventory/, time/, npc/, world/, ui/
+├── scenes/         # Scene modular: main/, player/, world/, farming/, fishing/, monster/, npc/, ui/
+├── scripts/        # GDScript terstruktur: combat/, core/, economy/, farming/, fishing/, inventory/, main/, monster/, npc/, player/, quest/, time/, ui/, world/
+├── tests/          # Script verifikasi headless per milestone
 └── project.godot
 ```
 
@@ -114,6 +118,36 @@ res://
 
 ---
 
+## Fitur Fantasy Expansion (Milestone F1 – F7)
+
+### F1. Peta Dunia & Minimap Bundar
+- `WorldRegistry` & `WorldMapUI` (**V**) untuk melihat 5 lokasi terhubung (`Rumah Petani`, `Lahan Pertanian`, `Desa Tandur`, `Sungai & Air Terjun`, `Gua & Dungeon`).
+- `MinimapUI` bundar di kanan atas yang melacak posisi pemain & NPC secara real-time, serta banner nama area saat berpindah tempat.
+
+### F2. Desa Tandur: Village Plaza & Market District
+- Perluasan `VillageWorld` (`38x24`) dengan **Village Plaza** (`PlazaFountain`, bangku, lampu jalan), **Market District** (`SeedStall`, `GeneralStall`, `BlacksmithStall`), dan area **Balai Guild**.
+- NPC baru: **Mbak Rina** (`Toko Umum`) dan **Mas Agung** (`Pandai Besi`), serta filter kategori toko opsional pada `ShopUI`.
+
+### F3. Area Alam: Sungai & Air Terjun (`ScenicWorld`)
+- Aliran sungai penuh dengan jembatan kayu (`WoodenBridge`), `WaterfallCliff` beranimasi 2-frame + partikel kabut, dan `FishingSpot` di seluruh tepian kolam & sungai.
+
+### F4. Adventurer Guild & Quest Board
+- Interior `GuildInterior` lengkap dengan NPC Guild Master **Kapten Arya** dan `QuestBoard`.
+- `QuestManager` (Autoload), `QuestBoardUI` (**Q**), serta HUD **Misi Aktif** di sisi kiri layar dengan auto-tracking item & eksplorasi serta konsumsi item quest saat klaim hadiah.
+
+### F5. Combat Foundation
+- `Pedang Kayu` (`wooden_sword`) di Hotbar awal, komponen modular `HealthComponent`, `Hitbox`, `Hurtbox`, dan `PlayerCombat` (tebasan 4-arah, knockback, i-frame, floating damage).
+- Bar **HP** pemain pada `FarmingHUD` dan respawn aman ke dalam rumah (`InsideSpawn`) saat HP habis.
+
+### F6. Monster System
+- `MonsterData` & scene reusable `Monster` (AI Idle/Chase/Attack, mini HP bar) untuk **Slime Gua** dan **Kelelawar Gua**, lengkap dengan `LootDrop` material (`slime_gel`, `bat_wing`) ke `InventoryManager`.
+
+### F7. Cave & Dungeon (`DungeonWorld`)
+- Area gua `36x24` dengan 3 ruangan modular (Ruang Masuk Aman, Aula Kristal, Ruang Harta), obor, kristal bercahaya, stalagmit, 5 encounter monster, dan `DungeonChest` untuk harta karun satu kali.
+
+---
+
 ## Roadmap
 
-Seluruh **Milestone 0 – Milestone 11** pada roadmap awal telah selesai diimplementasikan.
+- **Baseline (Milestone 0 – Milestone 11):** Selesai.
+- **Fantasy Expansion (Milestone F0 – Milestone F7):** Selesai (`F8 – F10` dalam tahap lanjutan).
