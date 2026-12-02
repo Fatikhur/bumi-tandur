@@ -9,6 +9,10 @@ const InventoryUI := preload("res://scripts/ui/inventory_ui.gd")
 const StorageUI := preload("res://scripts/ui/storage_ui.gd")
 const ShopUI := preload("res://scripts/ui/shop_ui.gd")
 const PauseMenu := preload("res://scripts/ui/pause_menu.gd")
+const FishingMinigame := preload("res://scripts/ui/fishing_minigame.gd")
+const WorldMapUI := preload("res://scripts/ui/world_map_ui.gd")
+const MinimapUI := preload("res://scripts/ui/minimap_ui.gd")
+const WorldRegistryScript := preload("res://scripts/world/world_registry.gd")
 
 @onready var world_container: Node2D = $WorldContainer
 @onready var player: Player = $Player
@@ -19,6 +23,9 @@ const PauseMenu := preload("res://scripts/ui/pause_menu.gd")
 @onready var storage_ui: StorageUI = $StorageUI
 @onready var shop_ui: ShopUI = $ShopUI
 @onready var pause_menu: PauseMenu = $PauseMenu
+@onready var fishing_minigame: FishingMinigame = $FishingMinigame
+@onready var world_map_ui: WorldMapUI = $WorldMapUI
+@onready var minimap_ui: MinimapUI = $MinimapUI
 @onready var fade_rect: ColorRect = $TransitionLayer/FadeRect
 
 var _is_transitioning: bool = false
@@ -52,9 +59,25 @@ func _ready() -> void:
 		var sm: Node = get_node_or_null("/root/SaveManager")
 		if sm != null and sm.has_save():
 			pause_menu.open("Save ditemukan! Pilih Muat Save atau Lanjutkan.")
+	if world_map_ui != null:
+		world_map_ui.opened.connect(_update_player_lock)
+		world_map_ui.closed.connect(_update_player_lock)
+		world_map_ui.set_current_scene(_current_world_path)
+	if minimap_ui != null and world_container.get_child_count() > 0:
+		minimap_ui.call_deferred("bind_world", world_container.get_child(0), player, _current_world_path)
+	if farming_hud != null:
+		farming_hud.call_deferred("show_area_banner", WorldRegistryScript.get_display_name(_current_world_path))
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_map") and not _is_transitioning:
+		if world_map_ui != null and not _is_any_modal_open_except_map():
+			if world_map_ui.is_open():
+				world_map_ui.close()
+			else:
+				world_map_ui.open(_current_world_path)
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("ui_cancel") and not _is_transitioning:
 		if pause_menu != null:
 			if pause_menu.is_open():
@@ -85,6 +108,12 @@ func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", overri
 	var new_world: Node = packed.instantiate()
 	world_container.add_child(new_world)
 	_current_world_path = scene_path
+	if world_map_ui != null:
+		world_map_ui.set_current_scene(_current_world_path)
+	if minimap_ui != null:
+		minimap_ui.call_deferred("bind_world", new_world, player, _current_world_path)
+	if farming_hud != null:
+		farming_hud.call_deferred("show_area_banner", WorldRegistryScript.get_display_name(_current_world_path))
 
 	if player != null:
 		if override_pos is Vector2:
@@ -122,7 +151,7 @@ func _on_pause_load() -> void:
 	await change_world(target_world, "", target_pos)
 
 
-func _is_any_modal_open() -> bool:
+func _is_any_modal_open_except_map() -> bool:
 	if message_box != null and message_box.is_open():
 		return true
 	if inventory_ui != null and inventory_ui.is_bag_open():
@@ -130,6 +159,18 @@ func _is_any_modal_open() -> bool:
 	if storage_ui != null and storage_ui.is_open():
 		return true
 	if shop_ui != null and shop_ui.is_open():
+		return true
+	if fishing_minigame != null and fishing_minigame.is_open():
+		return true
+	if pause_menu != null and pause_menu.is_open():
+		return true
+	return false
+
+
+func _is_any_modal_open() -> bool:
+	if _is_any_modal_open_except_map():
+		return true
+	if world_map_ui != null and world_map_ui.is_open():
 		return true
 	return false
 

@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/dungeon_world.gd" id="1_dungeon_script"]
+[ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
+[ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="3_door_portal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_v"]
+size = Vector2(16, 32)
+
+[node name="DungeonWorld" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_dungeon_script")
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("2_tileset")
+
+[node name="BoundaryLayer" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("2_tileset")
+
+[node name="ScenicPortal" type="Area2D" parent="."]
+position = Vector2(8, 112)
+script = ExtResource("3_door_portal")
+target_scene_path = "res://scenes/world/scenic_world.tscn"
+target_spawn_name = "FromDungeonSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScenicPortal"]
+shape = SubResource("RectangleShape2D_gate_v")
+
+[node name="FromScenicSpawn" type="Marker2D" parent="."]
+position = Vector2(40, 112)

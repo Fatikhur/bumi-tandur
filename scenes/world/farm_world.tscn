@@ -129,7 +129,7 @@ position = Vector2(120, 96)
 [node name="FarmPlot" parent="." instance=ExtResource("5_farm_plot")]
 
 [node name="FishingSpot" parent="." instance=ExtResource("8_fishing_spot")]
-position = Vector2(316, 224)
+position = Vector2(352, 232)
 
 [node name="VillagePortal" type="Area2D" parent="."]
 position = Vector2(440, 176)

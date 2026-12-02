@@ -1,24 +1,21 @@
 # Project Status — Bumi Tandur
 
 **Last Updated:** 2026-12-02  
-**Active Milestone:** Milestone 11 — Polish & Optimization (Completed — All Roadmap Milestones 0–11 Complete!)
+**Active Milestone:** Milestone F1 — World Map & Location Structure (Completed, awaiting User Approval)
 
 ---
 
 ## 1. Completed Milestones
-- **Milestone 0 — Project Audit & Foundation:** Selesai.
-- **Milestone 1 — Player Movement:** Selesai.
-- **Milestone 2 — World & Pixel Art Environment:** Selesai.
-- **Milestone 3 — Interaction System:** Selesai.
-- **Milestone 4 — Farming System:** Selesai (termasuk animasi aksi & partikel).
-- **Milestone 5 — Inventory & Item System:** Selesai (Hotbar + Tas 8x2 navigasi Panah).
-- **Milestone 6 — Time & Season System:** Selesai (jam, kalender, 4 musim, interior rumah).
-- **Milestone 7 — NPC & Dialogue:** Selesai (Desa Tandur + NPC wandering & jadwal).
-- **Milestone 8 — Economy & Shop:** Selesai (`EconomyManager` + `ShopUI` Pak Budi).
-- **Milestone 9 — Fishing System:** Selesai (`FishingSpot` + `Pancingan` + 3 jenis ikan).
-- **Milestone 10 — Save & Load:** Selesai (`SaveManager` JSON + `PauseMenu` `Esc` + Diary).
-- **Milestone 11 — Polish & Optimization:** Selesai (`AudioManager` BGM + 7 SFX, mute `[M]`, pixel-snap 2D, walk bobbing NPC, QA E2E).
+- **Baseline (Milestones 0 – 11):** Selesai.
+- **Milestone F0 — Existing Project Audit & Expansion Planning:** Selesai.
+- **Milestone F1 — World Map & Location Structure:** Selesai. `WorldRegistry`, `WorldMapUI` (tombol **V**), jalur utara `VillageWorld ↔ ScenicWorld ↔ DungeonWorld`, serta verifikasi save/load lintas area telah selesai dan lulus uji.
 
-## 2. Verification Summary
-- Seluruh unit test & E2E test (`FARMING_LOGIC_TEST_PASSED`, `INVENTORY_LOGIC_TEST_PASSED`, `TIME_SEASON_TEST_PASSED`, `HOUSE_FEATURES_TEST_PASSED`, `NPC_LOGIC_TEST_PASSED`, `VILLAGE_WORLD_TEST_PASSED`, `ECONOMY_LOGIC_TEST_PASSED`, `SHOP_UI_TEST_PASSED`, `FISHING_LOGIC_TEST_PASSED`, `SAVE_LOAD_TEST_PASSED`, `FULL_E2E_QA_PASSED`) lulus.
-- Seluruh scene utama (`main.tscn`, `farm_world.tscn`, `house_interior.tscn`, `village_world.tscn`) terverifikasi bersih tanpa error skrip.
+## 2. Implemented in Milestone F1
+- `scripts/world/world_registry.gd`: daftar 5 area terhubung (`Rumah Petani`, `Lahan Pertanian`, `Desa Tandur`, `Sungai & Air Terjun`, `Gua & Dungeon`).
+- `scenes/ui/world_map_ui.tscn` & `scripts/ui/world_map_ui.gd`: UI Peta Dunia yang menyorot lokasi aktif pemain.
+- `scenes/world/scenic_world.tscn` & `scripts/world/scenic_world.gd`: area alam stub dengan portal selatan (`VillageWorld`) & portal timur (`DungeonWorld`).
+- `scenes/world/dungeon_world.tscn` & `scripts/world/dungeon_world.gd`: area gua/dungeon stub dengan portal barat (`ScenicWorld`).
+- `scripts/world/village_world.gd`, `scenes/world/village_world.tscn`, `scripts/main/main.gd`, `scenes/main/main.tscn`, `project.godot`: gerbang utara desa, input `toggle_map` (**V**), dan sinkronisasi lokasi aktif.
+
+## 3. Next Steps
+1. Menunggu persetujuan User untuk masuk ke tahap **Planning Milestone F2 — Village & Market District**.

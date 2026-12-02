@@ -64,9 +64,15 @@ func _build_tiles() -> void:
 		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
 
-	# Perimeter fence & hedges (leave west gate open at x=0, y=10..11)
+	# North path to ScenicWorld
+	for y in range(0, 7):
+		ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(14, y), 0, Vector2i(2, 0))
+
+	# Perimeter fence & hedges (leave west gate x=0, y=10..11 and north gate x=13..14, y=0 open)
 	for x in range(width):
-		boundary_layer.set_cell(Vector2i(x, 0), 0, Vector2i(2, 1))
+		if x != 13 and x != 14:
+			boundary_layer.set_cell(Vector2i(x, 0), 0, Vector2i(2, 1))
 		boundary_layer.set_cell(Vector2i(x, height - 1), 0, Vector2i(1, 1))
 	for y in range(1, height - 1):
 		if y != 10 and y != 11:

@@ -66,3 +66,40 @@ Pengembangan dilakukan secara bertahap per milestone. Setiap milestone harus mel
 ## Milestone 11 — Polish & Optimization
 **Tujuan:** Meningkatkan kualitas permainan.
 - **Tugas:** Perbaikan animasi, sound effect, musik, perbaikan UI, optimasi performa, bugfix, playtesting.
+
+---
+
+# FANTASY EXPANSION ROADMAP (F0 – F10)
+
+## Milestone F0 — Existing Project Audit & Expansion Planning
+- **Tujuan:** Memahami kondisi project saat ini dan menyusun rencana integrasi ekspansi fantasi tanpa merusak sistem existing.
+
+## Milestone F1 — World Map & Location Structure
+- **Tujuan:** Menentukan hubungan antararea (Farm, Village, Market District, Plaza, Guild, Scenic Area, Cave Entrance) dan jalur transisi yang aman bagi `SaveManager`.
+
+## Milestone F2 — Village & Market District
+- **Tujuan:** Membangun layout desa, distrik pasar, plaza, bangunan, collision, NPC, dan toko berbasis `EconomyManager` + `ShopUI`.
+
+## Milestone F3 — Scenic Area: River & Waterfall
+- **Tujuan:** Membangun area sungai, air terjun, jembatan, jalur eksplorasi, dan spot memancing baru berbasis `FishingSpot`.
+
+## Milestone F4 — Adventurer Guild & Quest Board
+- **Tujuan:** Membangun gedung Guild, Guild NPC, Quest Board, struktur data Quest, accept quest, dan UI tracking.
+
+## Milestone F5 — Combat Foundation
+- **Tujuan:** Mengimplementasikan HP pemain, pedang, basic attack, animasi serangan, hit detection, damage, dan combat feedback.
+
+## Milestone F6 — Monster System
+- **Tujuan:** Membuat scene & data monster pertama, movement, detection, attack, HP, defeat state, dan loot drop ke `InventoryManager`.
+
+## Milestone F7 — Cave & Dungeon
+- **Tujuan:** Membuat pintu gua, scene dungeon, layout ruangan modular, encounter monster, loot, exit, dan progres dungeon.
+
+## Milestone F8 — Quest Integration
+- **Tujuan:** Menghubungkan quest dengan monster, item, dan dungeon (auto-tracking objective, validasi penyelesaian, distribusi reward satu kali).
+
+## Milestone F9 — Fantasy Tools & Equipment
+- **Tujuan:** Menambahkan fantasy pickaxe, mining, material, dan data senjata/equipment menggunakan `ItemData` & `InventoryManager` existing.
+
+## Milestone F10 — Save/Load Integration & World Polish
+- **Tujuan:** Memperbarui `SaveManager` untuk quest, dungeon, dan equipment, serta regression testing menyeluruh.

@@ -45,6 +45,21 @@ func play_action(action_name: String) -> void:
 		animated_sprite.play(anim_name)
 
 
+func start_continuous_action(action_name: String) -> void:
+	if animated_sprite == null:
+		return
+	var anim_name: String = "%s_%s" % [action_name, _get_direction_name(facing_direction)]
+	if animated_sprite.sprite_frames != null and animated_sprite.sprite_frames.has_animation(anim_name):
+		_is_performing_action = true
+		velocity = Vector2.ZERO
+		animated_sprite.play(anim_name)
+
+
+func stop_action() -> void:
+	_is_performing_action = false
+	_update_animation(false)
+
+
 func _physics_process(_delta: float) -> void:
 	if _is_performing_action:
 		velocity = Vector2.ZERO
@@ -102,17 +117,18 @@ func _register_action_animations() -> void:
 		return
 
 	var frames: SpriteFrames = animated_sprite.sprite_frames
-	var actions: Array[String] = ["hoe", "water", "harvest", "plant"]
+	var actions: Array[String] = ["hoe", "water", "harvest", "plant", "fish", "catch"]
 	var dirs: Array[String] = ["down", "up", "left", "right"]
 
 	for action_idx in range(actions.size()):
+		var is_looping: bool = (actions[action_idx] == "fish")
 		for dir_idx in range(dirs.size()):
 			var anim_name: String = "%s_%s" % [actions[action_idx], dirs[dir_idx]]
 			if frames.has_animation(anim_name):
 				continue
 			frames.add_animation(anim_name)
-			frames.set_animation_loop(anim_name, false)
-			frames.set_animation_speed(anim_name, 7.5)
+			frames.set_animation_loop(anim_name, is_looping)
+			frames.set_animation_speed(anim_name, 4.0 if is_looping else 7.5)
 			for f in range(2):
 				var atlas := AtlasTexture.new()
 				atlas.atlas = tex

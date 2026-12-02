@@ -29,107 +29,153 @@ corner_radius_bottom_left = 3
 [node name="FarmingHUD" type="CanvasLayer"]
 script = ExtResource("1_hud_script")
 
-[node name="TopRight" type="Control" parent="."]
+[node name="Root" type="Control" parent="."]
+texture_filter = 2
 layout_mode = 3
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -134.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = 78.0
-grow_horizontal = 0
-mouse_filter = 2
-
-[node name="WidgetPanel" type="PanelContainer" parent="TopRight"]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="TopLeftStack" type="VBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 176.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="WidgetPanel" type="PanelContainer" parent="Root/TopLeftStack"]
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
 
-[node name="Margin" type="MarginContainer" parent="TopRight/WidgetPanel"]
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WidgetPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 7
+theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 7
+theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 5
 
-[node name="VBox" type="VBoxContainer" parent="TopRight/WidgetPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 4
 
-[node name="DateLabel" type="Label" parent="TopRight/WidgetPanel/Margin/VBox"]
+[node name="TopRow" type="HBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WeatherBox" type="PanelContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_money")
+
+[node name="WeatherIcon" type="TextureRect" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/WeatherBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="DateCol" type="VBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="DateLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
 theme_override_font_sizes/font_size = 10
 text = "Spring • Hari 1"
-horizontal_alignment = 1
+horizontal_alignment = 2
 
-[node name="TimeLabel" type="Label" parent="TopRight/WidgetPanel/Margin/VBox"]
+[node name="TimeLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.34, 0.18, 0.08, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = "06:00 • Th 1"
-horizontal_alignment = 1
+horizontal_alignment = 2
 
-[node name="MoneyBox" type="PanelContainer" parent="TopRight/WidgetPanel/Margin/VBox"]
+[node name="MoneyBox" type="PanelContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_money")
 
-[node name="MoneyMargin" type="MarginContainer" parent="TopRight/WidgetPanel/Margin/VBox/MoneyBox"]
+[node name="MoneyMargin" type="MarginContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/MoneyBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 5
+theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 5
+theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 2
 
-[node name="MoneyLabel" type="Label" parent="TopRight/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin"]
+[node name="MoneyLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.14, 0.08, 1)
 theme_override_font_sizes/font_size = 11
 text = "G   100"
 horizontal_alignment = 2
 
-[node name="TopLeft" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 220.0
-offset_bottom = 52.0
-mouse_filter = 2
-
-[node name="Panel" type="PanelContainer" parent="TopLeft"]
-layout_mode = 0
-offset_right = 196.0
-offset_bottom = 38.0
+[node name="ToolPanel" type="PanelContainer" parent="Root/TopLeftStack"]
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
 
-[node name="Margin" type="MarginContainer" parent="TopLeft/Panel"]
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/ToolPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 7
+theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 7
+theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 4
 
-[node name="VBox" type="VBoxContainer" parent="TopLeft/Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeftStack/ToolPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 1
+theme_override_constants/separation = 2
 
-[node name="ToolLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
+[node name="ToolLabel" type="Label" parent="Root/TopLeftStack/ToolPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
 theme_override_font_sizes/font_size = 10
 text = "Dipilih: Cangkul"
+clip_text = true
 
-[node name="HarvestLabel" type="Label" parent="TopLeft/Panel/Margin/VBox"]
+[node name="HarvestLabel" type="Label" parent="Root/TopLeftStack/ToolPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.24, 0.42, 0.18, 1)
-theme_override_font_sizes/font_size = 9
-text = "[F] Pakai  [I] Tas  [Esc] Menu"
+theme_override_colors/font_color = Color(0.22, 0.42, 0.16, 1)
+theme_override_font_sizes/font_size = 8
+text = "[F] Pakai [I] Tas [V] Peta"
+clip_text = true
+
+[node name="AreaBanner" type="PanelContainer" parent="Root"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.0
+offset_top = 10.0
+offset_right = 84.0
+offset_bottom = 36.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
+
+[node name="Margin" type="MarginContainer" parent="Root/AreaBanner"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 3
+
+[node name="AreaLabel" type="Label" parent="Root/AreaBanner/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.14, 0.05, 1)
+theme_override_font_sizes/font_size = 11
+text = "Lahan Pertanian"
+horizontal_alignment = 1
+vertical_alignment = 1
