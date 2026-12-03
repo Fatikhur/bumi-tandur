@@ -78,7 +78,7 @@ func _build_map_nodes() -> void:
 		map_canvas.add_child(bg)
 
 	for loc in WorldRegistryScript.LOCATIONS:
-		if loc["id"] in ["cave_entrance", "guild"]:
+		if loc["id"] == "guild":
 			continue
 		var badge := PanelContainer.new()
 		var pos: Vector2 = loc.get("map_pos", Vector2(60, 60))
@@ -142,7 +142,7 @@ func _create_player_pin() -> Control:
 func _refresh() -> void:
 	var active_loc: Dictionary = WorldRegistryScript.get_location_by_scene(_current_scene_path)
 	var active_id: String = str(active_loc.get("id", "farm"))
-	var badge_active_id: String = "dungeon" if active_id == "cave_entrance" else ("guild_district" if active_id == "guild" else active_id)
+	var badge_active_id: String = "guild_district" if active_id == "guild" else active_id
 	current_loc_label.text = "Lokasi Saat Ini: %s" % str(active_loc.get("name", "Lahan Pertanian"))
 
 	for loc in WorldRegistryScript.LOCATIONS:

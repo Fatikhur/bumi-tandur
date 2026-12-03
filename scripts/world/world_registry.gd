@@ -68,14 +68,6 @@ const LOCATIONS: Array[Dictionary] = [
 		"map_pos": Vector2(180, 26),
 	},
 	{
-		"id": "cave_entrance",
-		"name": "Pintu Gua Tandur",
-		"subtitle": "Pelataran Gua",
-		"scene_path": "res://scenes/world/cave_entrance_world.tscn",
-		"grid_pos": Vector2(2, 0),
-		"map_pos": Vector2(298, 26),
-	},
-	{
 		"id": "dungeon",
 		"name": "Gua & Dungeon",
 		"subtitle": "Monster & Tambang",
