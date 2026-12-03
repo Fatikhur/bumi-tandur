@@ -52,7 +52,7 @@ func _is_weapon_selected() -> bool:
 	if item_id.is_empty():
 		return false
 	var data = inv.get_item_data(item_id)
-	return data != null and int(data.category) == ItemDataScript.Category.WEAPON
+	return data != null and (int(data.category) == ItemDataScript.Category.WEAPON or int(data.category) == ItemDataScript.Category.CONSUMABLE)
 
 
 func _get_target_world_pos() -> Vector2:

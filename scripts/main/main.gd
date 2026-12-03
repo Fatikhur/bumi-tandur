@@ -31,6 +31,7 @@ const WorldRegistryScript := preload("res://scripts/world/world_registry.gd")
 @onready var fade_rect: ColorRect = $TransitionLayer/FadeRect
 
 var _is_transitioning: bool = false
+var _is_loading_save: bool = false
 var _current_world_path: String = "res://scenes/world/farm_world.tscn"
 
 
@@ -127,6 +128,10 @@ func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", overri
 
 	var new_world: Node = packed.instantiate()
 	world_container.add_child(new_world)
+	if not _is_loading_save and _current_world_path == "res://scenes/world/dungeon_world.tscn" and scene_path != _current_world_path:
+		var sm_exit: Node = get_node_or_null("/root/SaveManager")
+		if sm_exit != null and sm_exit.has_method("reset_dungeon_encounters"):
+			sm_exit.reset_dungeon_encounters()
 	_current_world_path = scene_path
 	if world_map_ui != null:
 		world_map_ui.set_current_scene(_current_world_path)
@@ -158,7 +163,10 @@ func _on_pause_save() -> void:
 	var sm: Node = get_node_or_null("/root/SaveManager")
 	if sm == null or player == null or pause_menu == null:
 		return
-	var ok: bool = sm.save_game(_current_world_path, player.global_position)
+	var hp_val: int = 100
+	if player.get_combat() != null and player.get_combat().health != null:
+		hp_val = player.get_combat().health.current_hp
+	var ok: bool = sm.save_game(_current_world_path, player.global_position, hp_val)
 	pause_menu.set_status("Progres berhasil disimpan!" if ok else "Gagal menyimpan progres.")
 
 
@@ -171,7 +179,13 @@ func _on_pause_load() -> void:
 		return
 	var target_world: String = str(result.get("world_scene", "res://scenes/world/farm_world.tscn"))
 	var target_pos: Vector2 = result.get("player_position", Vector2(120, 104))
+	if player != null and player.get_combat() != null and player.get_combat().health != null:
+		var hc = player.get_combat().health
+		hc.current_hp = clampi(int(result.get("player_hp", hc.max_hp)), 1, hc.max_hp)
+		hc.health_changed.emit(hc.current_hp, hc.max_hp)
+	_is_loading_save = true
 	await change_world(target_world, "", target_pos)
+	_is_loading_save = false
 
 
 func _on_player_defeated() -> void:

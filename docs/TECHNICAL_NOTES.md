@@ -127,3 +127,11 @@ Prinsip utama: **memperluas sistem existing tanpa membuat duplikat**:
 
 ## 23. Quest Integration (Milestone F8)
 - **Full Loop:** Mengalahkan `Monster` memanggil `QuestManager.report_progress(DEFEAT, monster_id, 1)`, mengambil `LootDrop` memicu `InventoryManager.inventory_changed` untuk quest `COLLECT`, `FarmingHUD` menampilkan banner `Quest Selesai`, dan `Kapten Arya` mengingatkan pemain saat ada quest siap klaim (`has_claimable_quests()`).
+
+## 24. Fantasy Tools & Equipment (Milestone F9)
+- **Icon Texture Support:** `ItemData` menambahkan `icon_texture: Texture2D` (opsional) yang dirender langsung oleh `InventoryUI` & `ShopUI` (`EXPAND_IGNORE_SIZE` + `STRETCH_KEEP_ASPECT_CENTERED`) untuk aset dari `tiles/` sambil tetap kompatibel dengan atlas `items_placeholder.png`.
+- **MiningNode & Consumables:** `MiningNode` di `DungeonWorld` memvalidasi `fantasy_pickaxe` di `InventoryManager` untuk menambang `cave_crystal` & `magic_dust`. `Category.CONSUMABLE` (`health_potion`) ditangani oleh `PlayerCombat._try_use_consumable()` untuk memulihkan HP pemain.
+
+## 25. Save/Load v3 Integration (Milestone F10)
+- **SaveManager v3:** Memperluas `user://save_bumi_tandur.json` (`version = 3`) dengan `quests` (`QuestManager.export_state()`), `player_hp`, dan `dungeon.opened_chests` sambil tetap aman memuat save v2 lama via fallback default.
+- **Persistent Dungeon Chests:** `DungeonChest` membaca `SaveManager.is_chest_opened(chest_id)` pada `_ready()` dan memanggil `mark_chest_opened()` saat dibuka.

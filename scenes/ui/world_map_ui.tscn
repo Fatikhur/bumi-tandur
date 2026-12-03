@@ -40,7 +40,7 @@ mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
 visible = false
-custom_minimum_size = Vector2(348, 0)
+custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
@@ -78,12 +78,12 @@ theme_override_font_sizes/font_size = 10
 text = "Lokasi Saat Ini: Lahan Pertanian"
 
 [node name="MapBg" type="PanelContainer" parent="Center/Panel/Margin/VBox"]
-custom_minimum_size = Vector2(328, 128)
+custom_minimum_size = Vector2(360, 160)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_map_bg")
 
 [node name="MapCanvas" type="Control" parent="Center/Panel/Margin/VBox/MapBg"]
-custom_minimum_size = Vector2(328, 128)
+custom_minimum_size = Vector2(360, 160)
 layout_mode = 2
 
 [node name="RoutesHint" type="Label" parent="Center/Panel/Margin/VBox"]

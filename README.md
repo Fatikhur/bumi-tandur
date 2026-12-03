@@ -76,6 +76,7 @@
 res://
 ├── addons/         # Plugin Godot MCP (godot_ai, godot_omni)
 ├── assets/         # Aset visual pixel art (characters, environment, crops, farming, items, ui, audio)
+├── tiles/ & tilemap/ # Paket aset Pixel RPG Starter Pack (ikon alat, senjata, kristal, ramuan, dll.)
 ├── data/           # Resource data-driven (.tres): crops/, items/, monsters/, npc/, quests/, seasons/
 ├── docs/           # Dokumentasi desain & status pengembangan
 ├── scenes/         # Scene modular: main/, player/, world/, farming/, fishing/, monster/, npc/, ui/
@@ -118,18 +119,18 @@ res://
 
 ---
 
-## Fitur Fantasy Expansion (Milestone F1 – F7)
+## Fitur Fantasy Expansion (Milestone F1 – F10)
 
-### F1. Peta Dunia & Minimap Bundar
-- `WorldRegistry` & `WorldMapUI` (**V**) untuk melihat 5 lokasi terhubung (`Rumah Petani`, `Lahan Pertanian`, `Desa Tandur`, `Sungai & Air Terjun`, `Gua & Dungeon`).
-- `MinimapUI` bundar di kanan atas yang melacak posisi pemain & NPC secara real-time, serta banner nama area saat berpindah tempat.
+### F1. Peta Dunia Ilustrasi & Minimap Bundar
+- `WorldRegistry` & `WorldMapUI` (**V**) bergaya peta ilustrasi perkamen yang menampilkan seluruh 6 lokasi (`Rumah Petani`, `Lahan Pertanian`, `Desa Tandur`, `Balai Guild`, `Sungai & Air Terjun`, `Gua & Dungeon`) lengkap dengan pin wajah pemain yang menandai lokasi aktif.
+- `MinimapUI` bundar di kanan atas yang menampilkan bangunan, pepohonan, air mancur, jembatan, kristal gua, serta ikon wajah karakter & NPC secara real-time, ditambah banner nama area saat berpindah tempat.
 
 ### F2. Desa Tandur: Village Plaza & Market District
 - Perluasan `VillageWorld` (`38x24`) dengan **Village Plaza** (`PlazaFountain`, bangku, lampu jalan), **Market District** (`SeedStall`, `GeneralStall`, `BlacksmithStall`), dan area **Balai Guild**.
 - NPC baru: **Mbak Rina** (`Toko Umum`) dan **Mas Agung** (`Pandai Besi`), serta filter kategori toko opsional pada `ShopUI`.
 
 ### F3. Area Alam: Sungai & Air Terjun (`ScenicWorld`)
-- Aliran sungai penuh dengan jembatan kayu (`WoodenBridge`), `WaterfallCliff` beranimasi 2-frame + partikel kabut, dan `FishingSpot` di seluruh tepian kolam & sungai.
+- Aliran sungai penuh dengan jembatan kayu (`WoodenBridge`), `WaterfallCliff` beranimasi 2-frame + partikel kabut, dan `FishingSpot` di seluruh tepian kolam & sungai (mewajibkan memilih `Pancingan` di Hotbar).
 
 ### F4. Adventurer Guild & Quest Board
 - Interior `GuildInterior` lengkap dengan NPC Guild Master **Kapten Arya** dan `QuestBoard`.
@@ -143,11 +144,24 @@ res://
 - `MonsterData` & scene reusable `Monster` (AI Idle/Chase/Attack, mini HP bar) untuk **Slime Gua** dan **Kelelawar Gua**, lengkap dengan `LootDrop` material (`slime_gel`, `bat_wing`) ke `InventoryManager`.
 
 ### F7. Cave & Dungeon (`DungeonWorld`)
-- Area gua `36x24` dengan 3 ruangan modular (Ruang Masuk Aman, Aula Kristal, Ruang Harta), obor, kristal bercahaya, stalagmit, 5 encounter monster, dan `DungeonChest` untuk harta karun satu kali.
+- Area gua `36x24` dengan 3 ruangan modular (Ruang Masuk Aman, Aula Kristal, Ruang Harta), obor, kristal tambang, stalagmit, 5 encounter monster, dan `DungeonChest` untuk harta karun 1x sehari.
+
+### F8. Quest Integration
+- Integrasi penuh quest berburu monster (`quest_slime_hunt`, `quest_bat_hunt`) & kumpul material (`quest_slime_gel`) dengan `Monster` & `InventoryManager`, notifikasi banner `Quest Selesai`, serta pengingat klaim dari **Kapten Arya**.
+
+### F9. Fantasy Tools & Equipment
+- Dukungan `icon_texture` pada `ItemData` menggunakan aset *Pixel RPG Starter Pack* (`tiles/`) dan ikon `64x64` serasi untuk alat bertani, pancingan, penyiram, dan benih.
+- Peralatan & item baru: **Beliung Kristal** (`fantasy_pickaxe`), **Pedang Besi** (`iron_sword`, `35` dmg), **Kristal Gua** (`cave_crystal`), **Debu Sihir** (`magic_dust`), dan **Ramuan Merah** (`health_potion`, `+50 HP` dengan `[F]`).
+- Toko Pandai Besi **Mas Agung** aktif menjual alat & senjata, dan seluruh 6 kristal di `DungeonWorld` (`MiningNode`) dapat ditambang dengan `Beliung Kristal`.
+
+### F10. Save/Load Integration & World Polish
+- `SaveManager` v3 menyimpan & memuat `quests`, `player_hp`, `opened_chests`, `defeated_monsters`, dan `mined_nodes` secara *backward-compatible* dengan save v2.
+- Monster & kristal tambang di dungeon reset saat keluar dari `DungeonWorld`, sedangkan `DungeonChest` reset setiap ganti hari baru (`TimeManager.day_started`).
+- Seluruh test headless **Milestone F2 – F10** (`tests/test_milestone_f2.gd` s/d `f10.gd`) lulus tanpa error.
 
 ---
 
 ## Roadmap
 
 - **Baseline (Milestone 0 – Milestone 11):** Selesai.
-- **Fantasy Expansion (Milestone F0 – Milestone F7):** Selesai (`F8 – F10` dalam tahap lanjutan).
+- **Fantasy Expansion (Milestone F0 – Milestone F10):** Selesai (termasuk *Fantasy Tools & Equipment*, *World Map* ilustrasi, *Minimap* wajah & aset, serta *Save/Load* v3 terintegrasi).

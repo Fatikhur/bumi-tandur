@@ -1,24 +1,36 @@
 class_name WorldMapUI
 extends CanvasLayer
-## Displays the connected world map of Bumi Tandur and highlights the player's current area.
+## Displays the illustrated parchment world map of Bumi Tandur with a live player location pin.
 
 signal opened
 signal closed
 
 const WorldRegistryScript := preload("res://scripts/world/world_registry.gd")
+const MAP_ART_PATH: String = "res://assets/ui/world_map_art.png"
+const PLAYER_TEX_PATH: String = "res://assets/characters/player_placeholder.png"
 
 @onready var panel: PanelContainer = $Center/Panel
 @onready var current_loc_label: Label = $Center/Panel/Margin/VBox/CurrentLocLabel
-@onready var cards_container: Node = $Center/Panel/Margin/VBox/MapBg/MapCanvas
+@onready var map_canvas: Control = $Center/Panel/Margin/VBox/MapBg/MapCanvas
 
 var _current_scene_path: String = "res://scenes/world/farm_world.tscn"
-var _node_cards: Dictionary = {} # location_id -> PanelContainer
+var _node_badges: Dictionary = {} # location_id -> PanelContainer
+var _player_pin: Control
+var _pin_base_pos: Vector2 = Vector2.ZERO
+var _bob_time: float = 0.0
 
 
 func _ready() -> void:
 	layer = 12
 	panel.visible = false
 	_build_map_nodes()
+
+
+func _process(delta: float) -> void:
+	if not panel.visible or _player_pin == null:
+		return
+	_bob_time += delta * 4.5
+	_player_pin.position = _pin_base_pos + Vector2(0.0, -absf(sin(_bob_time)) * 3.0)
 
 
 func is_open() -> bool:
@@ -55,35 +67,74 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _build_map_nodes() -> void:
+	if ResourceLoader.exists(MAP_ART_PATH):
+		var bg := TextureRect.new()
+		bg.texture = load(MAP_ART_PATH) as Texture2D
+		bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		map_canvas.add_child(bg)
+
 	for loc in WorldRegistryScript.LOCATIONS:
-		var card := PanelContainer.new()
-		var gx: float = float(loc["grid_pos"].x)
-		var gy: float = float(loc["grid_pos"].y)
-		card.position = Vector2(gx * 108.0 + 6.0, gy * 58.0 + 6.0)
-		card.custom_minimum_size = Vector2(96, 46)
+		var badge := PanelContainer.new()
+		var pos: Vector2 = loc.get("map_pos", Vector2(60, 60))
+		badge.position = pos + Vector2(-42.0, 14.0)
+		badge.custom_minimum_size = Vector2(84, 16)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-		var vbox := VBoxContainer.new()
-		vbox.name = "CardVBox"
-		vbox.add_theme_constant_override("separation", 1)
-		vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-		card.add_child(vbox)
+		var lbl := Label.new()
+		lbl.name = "Title"
+		lbl.text = loc["name"]
+		lbl.add_theme_font_size_override("font_size", 8)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		badge.add_child(lbl)
 
-		var title := Label.new()
-		title.name = "Title"
-		title.text = loc["name"]
-		title.add_theme_font_size_override("font_size", 9)
-		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vbox.add_child(title)
+		map_canvas.add_child(badge)
+		_node_badges[loc["id"]] = badge
 
-		var sub := Label.new()
-		sub.name = "Sub"
-		sub.text = loc["subtitle"]
-		sub.add_theme_font_size_override("font_size", 7)
-		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vbox.add_child(sub)
+	_player_pin = _create_player_pin()
+	map_canvas.add_child(_player_pin)
 
-		cards_container.add_child(card)
-		_node_cards[loc["id"]] = card
+
+func _create_player_pin() -> Control:
+	var pin := PanelContainer.new()
+	pin.custom_minimum_size = Vector2(20, 20)
+	pin.size = Vector2(20, 20)
+	pin.z_index = 10
+	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(1.0, 0.96, 0.82, 1.0)
+	sb.border_width_left = 2
+	sb.border_width_top = 2
+	sb.border_width_right = 2
+	sb.border_width_bottom = 2
+	sb.border_color = Color(0.86, 0.18, 0.14, 1.0)
+	sb.corner_radius_top_left = 10
+	sb.corner_radius_top_right = 10
+	sb.corner_radius_bottom_right = 10
+	sb.corner_radius_bottom_left = 10
+	sb.content_margin_left = 2
+	sb.content_margin_top = 2
+	sb.content_margin_right = 2
+	sb.content_margin_bottom = 2
+	pin.add_theme_stylebox_override("panel", sb)
+
+	if ResourceLoader.exists(PLAYER_TEX_PATH):
+		var atlas := AtlasTexture.new()
+		atlas.atlas = load(PLAYER_TEX_PATH) as Texture2D
+		atlas.region = Rect2(16, 4, 32, 32)
+		var icon := TextureRect.new()
+		icon.texture = atlas
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pin.add_child(icon)
+
+	return pin
 
 
 func _refresh() -> void:
@@ -93,27 +144,33 @@ func _refresh() -> void:
 
 	for loc in WorldRegistryScript.LOCATIONS:
 		var id: String = loc["id"]
-		if not _node_cards.has(id):
+		if not _node_badges.has(id):
 			continue
-		var card: PanelContainer = _node_cards[id]
+		var badge: PanelContainer = _node_badges[id]
 		var is_active: bool = (id == active_id)
 
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color(0.76, 0.44, 0.16, 1.0) if is_active else Color(0.92, 0.81, 0.58, 0.92)
-		style.border_width_left = 2 if is_active else 1
-		style.border_width_top = 2 if is_active else 1
-		style.border_width_right = 2 if is_active else 1
-		style.border_width_bottom = 2 if is_active else 1
-		style.border_color = Color(0.86, 0.2, 0.14, 1.0) if is_active else Color(0.58, 0.36, 0.18, 0.9)
+		style.bg_color = Color(0.82, 0.24, 0.14, 0.96) if is_active else Color(0.96, 0.89, 0.72, 0.90)
+		style.border_width_left = 1
+		style.border_width_top = 1
+		style.border_width_right = 1
+		style.border_width_bottom = 1
+		style.border_color = Color(1.0, 0.86, 0.36, 1.0) if is_active else Color(0.56, 0.38, 0.18, 0.9)
 		style.corner_radius_top_left = 3
 		style.corner_radius_top_right = 3
 		style.corner_radius_bottom_right = 3
 		style.corner_radius_bottom_left = 3
-		card.add_theme_stylebox_override("panel", style)
+		style.content_margin_left = 4
+		style.content_margin_right = 4
+		style.content_margin_top = 1
+		style.content_margin_bottom = 1
+		badge.add_theme_stylebox_override("panel", style)
 
-		var title: Label = card.get_node("CardVBox/Title") as Label
-		var sub: Label = card.get_node("CardVBox/Sub") as Label
+		var title: Label = badge.get_node("Title") as Label
 		if title != null:
-			title.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86, 1.0) if is_active else Color(0.28, 0.14, 0.05, 1.0))
-		if sub != null:
-			sub.add_theme_color_override("font_color", Color(0.96, 0.9, 0.76, 0.95) if is_active else Color(0.42, 0.26, 0.12, 0.9))
+			title.add_theme_color_override("font_color", Color(1.0, 0.97, 0.88, 1.0) if is_active else Color(0.26, 0.14, 0.05, 1.0))
+
+		if is_active and _player_pin != null:
+			var map_pos: Vector2 = loc.get("map_pos", Vector2(60, 60))
+			_pin_base_pos = map_pos - Vector2(10.0, 14.0)
+			_player_pin.position = _pin_base_pos

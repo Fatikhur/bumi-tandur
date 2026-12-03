@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+[ext_resource type="Texture2D" path="res://tiles/magic_dust_01.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "magic_dust"
+item_name = "Debu Sihir"
+category = 4
+max_stack = 99
+buy_price = 0
+sell_price = 60
+crop_id = ""
+attack_damage = 0
+heal_amount = 0
+icon_index = 12
+icon_texture = ExtResource("2_icon")
+description = "Bubuk energi magis langka dari tambang kristal gua."

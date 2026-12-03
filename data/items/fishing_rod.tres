@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3]
+[gd_resource type="Resource" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+[ext_resource type="Texture2D" path="res://assets/items/fishing_rod_hd.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item_data")
@@ -12,4 +13,5 @@ buy_price = 50
 sell_price = 25
 crop_id = ""
 icon_index = 6
+icon_texture = ExtResource("2_icon")
 description = "Digunakan untuk memancing ikan di kolam."
