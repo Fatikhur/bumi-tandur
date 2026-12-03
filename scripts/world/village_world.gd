@@ -58,10 +58,19 @@ func _build_tiles() -> void:
 		ground_layer.set_cell(Vector2i(12, y), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
 
-	# Central Stone Plaza (x=7..18, y=6..13)
-	for y in range(6, 14):
-		for x in range(7, 19):
-			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 1))
+	# Circular Stone Plaza centered around the fountain (12.5, 9.5), radius ~5.8 tiles
+	var cx: float = 12.5
+	var cy: float = 9.5
+	for y in range(2, height - 2):
+		for x in range(4, width - 4):
+			var dx: float = float(x) - cx
+			var dy: float = float(y) - cy
+			var dist_sq: float = dx * dx + dy * dy
+			if dist_sq <= 33.5:
+				ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 1))
+			elif dist_sq <= 66.0 and x != 12 and x != 13 and y != 9 and y != 10:
+				if (x * 7 + y * 13) % 3 == 0:
+					ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(1, 0))
 
 	# Perimeter boundaries with 4 directional gates open (W: y=9..10, E: y=9..10, N: x=12..13, S: x=12..13)
 	for x in range(width):
@@ -82,4 +91,13 @@ func _apply_season_tint() -> void:
 	if s_data != null:
 		season_modulate.color = s_data.ambient_tint
 	if _petals != null:
-		_petals.emitting = (tm.get_current_season_id() == "Spring")
+		var season_id: String = tm.get_current_season_id()
+		_petals.emitting = true
+		if season_id == "Spring":
+			_petals.color = Color(0.98, 0.74, 0.86, 0.82)
+		elif season_id == "Autumn":
+			_petals.color = Color(0.95, 0.64, 0.34, 0.78)
+		elif season_id == "Winter":
+			_petals.color = Color(0.92, 0.96, 1.0, 0.80)
+		else:
+			_petals.color = Color(1.0, 0.96, 0.76, 0.65)

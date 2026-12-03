@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/village_world.gd" id="1_village_script"]
 [ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="6_npc_scene"]
 [ext_resource type="Resource" path="res://data/npc/bu_sari.tres" id="7_bu_sari"]
 [ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="8_village_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/plaza_garden_props.png" id="9_garden_props"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(12, 8)
@@ -20,6 +21,15 @@ size = Vector2(36, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bench"]
 size = Vector2(28, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench_v"]
+size = Vector2(10, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_planter"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flowerbed"]
+size = Vector2(28, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lantern"]
 size = Vector2(8, 6)
@@ -74,7 +84,7 @@ position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_interact")
 
 [node name="PlazaBench_1" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(148, 120)
+position = Vector2(160, 108)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaBench_1"]
 texture = ExtResource("8_village_props")
@@ -87,7 +97,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bench")
 
 [node name="PlazaBench_2" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(268, 120)
+position = Vector2(256, 108)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaBench_2"]
 texture = ExtResource("8_village_props")
@@ -100,7 +110,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bench")
 
 [node name="PlazaBench_3" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(148, 204)
+position = Vector2(160, 218)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaBench_3"]
 texture = ExtResource("8_village_props")
@@ -113,7 +123,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bench")
 
 [node name="PlazaBench_4" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(268, 204)
+position = Vector2(256, 218)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaBench_4"]
 texture = ExtResource("8_village_props")
@@ -125,8 +135,60 @@ region_rect = Rect2(48, 40, 32, 16)
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bench")
 
+[node name="GardenBench_West" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(84, 112)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GardenBench_West"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(104, 0, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GardenBench_West"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_bench_v")
+
+[node name="GardenBench_East" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(332, 112)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GardenBench_East"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(104, 0, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GardenBench_East"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_bench_v")
+
+[node name="GardenBench_SW" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(88, 224)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GardenBench_SW"]
+texture = ExtResource("8_village_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(48, 40, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GardenBench_SW"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="GardenBench_SE" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(328, 224)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GardenBench_SE"]
+texture = ExtResource("8_village_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(48, 40, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GardenBench_SE"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
 [node name="Lantern_1" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(176, 108)
+position = Vector2(182, 86)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_1"]
 texture = ExtResource("8_village_props")
@@ -139,7 +201,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_lantern")
 
 [node name="Lantern_2" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(240, 108)
+position = Vector2(234, 86)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_2"]
 texture = ExtResource("8_village_props")
@@ -152,7 +214,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_lantern")
 
 [node name="Lantern_3" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(176, 212)
+position = Vector2(182, 238)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_3"]
 texture = ExtResource("8_village_props")
@@ -165,7 +227,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_lantern")
 
 [node name="Lantern_4" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(240, 212)
+position = Vector2(234, 238)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Lantern_4"]
 texture = ExtResource("8_village_props")
@@ -177,8 +239,220 @@ region_rect = Rect2(80, 40, 16, 32)
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_lantern")
 
+[node name="FlowerPlanter_W1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(118, 134)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerPlanter_W1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerPlanter_W1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_planter")
+
+[node name="FlowerPlanter_W2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(118, 188)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerPlanter_W2"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerPlanter_W2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_planter")
+
+[node name="FlowerPlanter_E1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(298, 134)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerPlanter_E1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerPlanter_E1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_planter")
+
+[node name="FlowerPlanter_E2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(298, 188)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerPlanter_E2"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerPlanter_E2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_planter")
+
+[node name="FlowerBed_NW1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(132, 84)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_NW1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_NW1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBed_NE1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(284, 84)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_NE1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_NE1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBed_SW1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(132, 240)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_SW1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_SW1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBed_SE1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(284, 240)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_SE1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_SE1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBed_W1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(56, 134)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_W1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_W1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBed_W2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(56, 192)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_W2"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_W2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBed_E1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(360, 134)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_E1"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_E1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBed_E2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(360, 192)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/FlowerBed_E2"]
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -5)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/FlowerBed_E2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_flowerbed")
+
+[node name="FlowerBush_NW" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(106, 104)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
+[node name="FlowerBush_NE" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(310, 104)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
+[node name="FlowerBush_SW" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(106, 214)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
+[node name="FlowerBush_SE" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(310, 214)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
+[node name="FlowerBush_N1" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(166, 56)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
+[node name="FlowerBush_N2" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(250, 56)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
+[node name="FlowerBush_S1" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(166, 270)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
+[node name="FlowerBush_S2" type="Sprite2D" parent="BuildingsAndProps"]
+position = Vector2(250, 270)
+texture = ExtResource("9_garden_props")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(80, 0, 24, 24)
+
 [node name="VillageSign" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(104, 136)
+position = Vector2(92, 136)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/VillageSign"]
 texture = ExtResource("8_village_props")
