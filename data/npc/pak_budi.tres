@@ -15,11 +15,11 @@ dialogues_afternoon = Array[String](["Siang yang cerah! Jangan lupa cek apakah t
 dialogues_evening = Array[String](["Hari sudah mulai gelap. Jangan lupa beristirahat dan menulis Diary di dalam rumahmu!"])
 schedule = Array[Dictionary]([{
 "hour": 6,
-"position": Vector2(176, 288)
+"position": Vector2(128, 192)
 }, {
 "hour": 12,
-"position": Vector2(192, 288)
+"position": Vector2(140, 188)
 }, {
 "hour": 18,
-"position": Vector2(288, 136)
+"position": Vector2(128, 176)
 }])

@@ -1,0 +1,235 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/cave_entrance_world.gd" id="1_cave_script"]
+[ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
+[ext_resource type="Texture2D" path="res://assets/environment/cave_entrance.png" id="3_cave_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/tree_placeholder.png" id="4_tree_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/scenic_props.png" id="5_scenic_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="6_village_props"]
+[ext_resource type="Script" path="res://scripts/world/signpost.gd" id="7_signpost"]
+[ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="8_door_portal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cave_flank"]
+size = Vector2(52, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cave_top"]
+size = Vector2(44, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(22, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lantern"]
+size = Vector2(8, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sign"]
+size = Vector2(18, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cave_portal"]
+size = Vector2(24, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_west_portal"]
+size = Vector2(16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_south_portal"]
+size = Vector2(32, 16)
+
+[node name="CaveEntranceWorld" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_cave_script")
+
+[node name="SeasonModulate" type="CanvasModulate" parent="."]
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("2_tileset")
+
+[node name="BoundaryLayer" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("2_tileset")
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CaveMound" type="StaticBody2D" parent="Props"]
+position = Vector2(192, 118)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CaveMound"]
+texture = ExtResource("3_cave_tex")
+offset = Vector2(0, -40)
+
+[node name="CollisionLeft" type="CollisionShape2D" parent="Props/CaveMound"]
+position = Vector2(-42, -16)
+shape = SubResource("RectangleShape2D_cave_flank")
+
+[node name="CollisionRight" type="CollisionShape2D" parent="Props/CaveMound"]
+position = Vector2(42, -16)
+shape = SubResource("RectangleShape2D_cave_flank")
+
+[node name="CollisionTop" type="CollisionShape2D" parent="Props/CaveMound"]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_cave_top")
+
+[node name="Lantern_1" type="StaticBody2D" parent="Props"]
+position = Vector2(152, 148)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Lantern_1"]
+texture = ExtResource("6_village_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(80, 40, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Lantern_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_lantern")
+
+[node name="Lantern_2" type="StaticBody2D" parent="Props"]
+position = Vector2(232, 148)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Lantern_2"]
+texture = ExtResource("6_village_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(80, 40, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Lantern_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_lantern")
+
+[node name="CaveSign" type="StaticBody2D" parent="Props"]
+position = Vector2(136, 168)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CaveSign"]
+texture = ExtResource("6_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CaveSign"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Interactable" type="Area2D" parent="Props/CaveSign"]
+script = ExtResource("7_signpost")
+title_text = "Pintu Gua Tandur"
+message_text = "Masuklah ke mulut gua untuk menjelajahi Dungeon. Siapkan Pedang, Beliung Kristal, dan Ramuan Merah!"
+prompt_text = "Baca Papan Gua"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CaveSign/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Rock_1" type="StaticBody2D" parent="Props"]
+position = Vector2(96, 120)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Rock_1"]
+texture = ExtResource("5_scenic_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Rock_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Rock_2" type="StaticBody2D" parent="Props"]
+position = Vector2(296, 136)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Rock_2"]
+texture = ExtResource("5_scenic_props")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(160, 32, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Rock_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Tree_1" type="StaticBody2D" parent="Props"]
+position = Vector2(64, 88)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_1"]
+texture = ExtResource("4_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_2" type="StaticBody2D" parent="Props"]
+position = Vector2(320, 88)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_2"]
+texture = ExtResource("4_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_3" type="StaticBody2D" parent="Props"]
+position = Vector2(88, 240)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_3"]
+texture = ExtResource("4_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_3"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_4" type="StaticBody2D" parent="Props"]
+position = Vector2(288, 232)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Tree_4"]
+texture = ExtResource("4_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Tree_4"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="DungeonPortal" type="Area2D" parent="."]
+position = Vector2(192, 106)
+script = ExtResource("8_door_portal")
+target_scene_path = "res://scenes/world/dungeon_world.tscn"
+target_spawn_name = "FromScenicSpawn"
+auto_trigger = true
+prompt_text = "Masuk Gua & Dungeon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DungeonPortal"]
+shape = SubResource("RectangleShape2D_cave_portal")
+
+[node name="FromDungeonSpawn" type="Marker2D" parent="."]
+position = Vector2(192, 138)
+
+[node name="ScenicPortal" type="Area2D" parent="."]
+position = Vector2(8, 192)
+script = ExtResource("8_door_portal")
+target_scene_path = "res://scenes/world/scenic_world.tscn"
+target_spawn_name = "FromDungeonSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScenicPortal"]
+shape = SubResource("RectangleShape2D_west_portal")
+
+[node name="FromScenicSpawn" type="Marker2D" parent="."]
+position = Vector2(40, 192)
+
+[node name="GuildDistrictPortal" type="Area2D" parent="."]
+position = Vector2(192, 280)
+script = ExtResource("8_door_portal")
+target_scene_path = "res://scenes/world/guild_district_world.tscn"
+target_spawn_name = "FromCaveSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuildDistrictPortal"]
+shape = SubResource("RectangleShape2D_south_portal")
+
+[node name="FromGuildDistrictSpawn" type="Marker2D" parent="."]
+position = Vector2(192, 248)

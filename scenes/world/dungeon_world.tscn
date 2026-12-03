@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/dungeon_world.gd" id="1_dungeon_script"]
 [ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
@@ -13,6 +13,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_v"]
 size = Vector2(16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_h"]
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_small"]
 size = Vector2(14, 10)
@@ -42,7 +45,7 @@ tile_set = ExtResource("2_tileset")
 y_sort_enabled = true
 
 [node name="Torch_1" type="StaticBody2D" parent="Props"]
-position = Vector2(56, 152)
+position = Vector2(56, 184)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Torch_1"]
 texture = ExtResource("7_dungeon_props")
@@ -55,7 +58,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_prop_small")
 
 [node name="Torch_2" type="StaticBody2D" parent="Props"]
-position = Vector2(144, 152)
+position = Vector2(168, 184)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Torch_2"]
 texture = ExtResource("7_dungeon_props")
@@ -68,7 +71,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_prop_small")
 
 [node name="Torch_3" type="StaticBody2D" parent="Props"]
-position = Vector2(368, 152)
+position = Vector2(440, 184)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Torch_3"]
 texture = ExtResource("7_dungeon_props")
@@ -80,17 +83,21 @@ region_rect = Rect2(0, 0, 24, 32)
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_prop_small")
 
-[node name="Mining_4" parent="Props" instance=ExtResource("10_mining_node")]
-position = Vector2(208, 72)
+[node name="Torch_4" type="StaticBody2D" parent="Props"]
+position = Vector2(136, 368)
 
-[node name="Mining_5" parent="Props" instance=ExtResource("10_mining_node")]
-position = Vector2(336, 288)
+[node name="Sprite2D" type="Sprite2D" parent="Props/Torch_4"]
+texture = ExtResource("7_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
 
-[node name="Mining_6" parent="Props" instance=ExtResource("10_mining_node")]
-position = Vector2(512, 184)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Torch_4"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_prop_small")
 
 [node name="Stalagmite_1" type="StaticBody2D" parent="Props"]
-position = Vector2(272, 96)
+position = Vector2(320, 104)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Stalagmite_1"]
 texture = ExtResource("7_dungeon_props")
@@ -103,7 +110,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_stalagmite")
 
 [node name="Stalagmite_2" type="StaticBody2D" parent="Props"]
-position = Vector2(240, 280)
+position = Vector2(288, 344)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Stalagmite_2"]
 texture = ExtResource("7_dungeon_props")
@@ -116,7 +123,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_stalagmite")
 
 [node name="CaveSign" type="StaticBody2D" parent="Props"]
-position = Vector2(96, 128)
+position = Vector2(128, 160)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/CaveSign"]
 texture = ExtResource("7_dungeon_props")
@@ -131,7 +138,7 @@ shape = SubResource("RectangleShape2D_prop_small")
 [node name="Interactable" type="Area2D" parent="Props/CaveSign"]
 script = ExtResource("9_signpost")
 title_text = "Prasasti Gua Tandur"
-message_text = "Aula Masuk aman dari monster. Di balik gerbang timur terdapat Aula Kristal dan Ruang Harta Karun. Siapkan Pedang Kayu [Space]!"
+message_text = "Barat: Sungai & Air Terjun | Selatan: Distrik Guild | Timur: Aula Kristal & Ruang Harta Karun. Siapkan Pedang & Beliung Kristal!"
 prompt_text = "Baca Prasasti"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CaveSign/Interactable"]
@@ -139,7 +146,7 @@ position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_interact")
 
 [node name="Chest_1" parent="Props" instance=ExtResource("8_chest_scene")]
-position = Vector2(512, 112)
+position = Vector2(632, 128)
 
 [node name="Interactable" parent="Props/Chest_1" index="2"]
 chest_id = "dungeon_chest_1"
@@ -148,7 +155,7 @@ reward_item_id = "corn_seed"
 reward_item_count = 3
 
 [node name="Chest_2" parent="Props" instance=ExtResource("8_chest_scene")]
-position = Vector2(512, 264)
+position = Vector2(632, 320)
 
 [node name="Interactable" parent="Props/Chest_2" index="2"]
 chest_id = "dungeon_chest_2"
@@ -157,39 +164,48 @@ reward_item_id = "slime_gel"
 reward_item_count = 2
 
 [node name="Mining_1" parent="Props" instance=ExtResource("10_mining_node")]
-position = Vector2(208, 256)
+position = Vector2(248, 328)
 
 [node name="Mining_2" parent="Props" instance=ExtResource("10_mining_node")]
-position = Vector2(336, 96)
+position = Vector2(408, 104)
 
 [node name="Mining_3" parent="Props" instance=ExtResource("10_mining_node")]
-position = Vector2(464, 104)
+position = Vector2(560, 112)
+
+[node name="Mining_4" parent="Props" instance=ExtResource("10_mining_node")]
+position = Vector2(248, 88)
+
+[node name="Mining_5" parent="Props" instance=ExtResource("10_mining_node")]
+position = Vector2(416, 352)
+
+[node name="Mining_6" parent="Props" instance=ExtResource("10_mining_node")]
+position = Vector2(624, 224)
 
 [node name="Monsters" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="Slime_1" parent="Monsters" instance=ExtResource("4_monster_scene")]
-position = Vector2(224, 128)
+position = Vector2(272, 160)
 monster_data = ExtResource("5_slime_data")
 
 [node name="Slime_2" parent="Monsters" instance=ExtResource("4_monster_scene")]
-position = Vector2(288, 248)
+position = Vector2(352, 296)
 monster_data = ExtResource("5_slime_data")
 
 [node name="Bat_1" parent="Monsters" instance=ExtResource("4_monster_scene")]
-position = Vector2(320, 144)
+position = Vector2(392, 176)
 monster_data = ExtResource("6_bat_data")
 
 [node name="Slime_3" parent="Monsters" instance=ExtResource("4_monster_scene")]
-position = Vector2(448, 136)
+position = Vector2(544, 168)
 monster_data = ExtResource("5_slime_data")
 
 [node name="Bat_2" parent="Monsters" instance=ExtResource("4_monster_scene")]
-position = Vector2(464, 240)
+position = Vector2(560, 288)
 monster_data = ExtResource("6_bat_data")
 
 [node name="ScenicPortal" type="Area2D" parent="."]
-position = Vector2(8, 192)
+position = Vector2(8, 224)
 script = ExtResource("3_door_portal")
 target_scene_path = "res://scenes/world/scenic_world.tscn"
 target_spawn_name = "FromDungeonSpawn"
@@ -199,7 +215,20 @@ auto_trigger = true
 shape = SubResource("RectangleShape2D_gate_v")
 
 [node name="FromScenicSpawn" type="Marker2D" parent="."]
-position = Vector2(40, 192)
+position = Vector2(40, 224)
+
+[node name="GuildDistrictPortal" type="Area2D" parent="."]
+position = Vector2(96, 440)
+script = ExtResource("3_door_portal")
+target_scene_path = "res://scenes/world/guild_district_world.tscn"
+target_spawn_name = "FromCaveSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuildDistrictPortal"]
+shape = SubResource("RectangleShape2D_gate_h")
+
+[node name="FromGuildDistrictSpawn" type="Marker2D" parent="."]
+position = Vector2(96, 408)
 
 [editable path="Props/Chest_1"]
 [editable path="Props/Chest_2"]

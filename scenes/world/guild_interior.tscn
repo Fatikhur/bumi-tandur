@@ -76,7 +76,7 @@ wander_radius = 10.0
 [node name="ExitDoor" type="Area2D" parent="."]
 position = Vector2(128, 152)
 script = ExtResource("6_door_portal")
-target_scene_path = "res://scenes/world/village_world.tscn"
+target_scene_path = "res://scenes/world/guild_district_world.tscn"
 target_spawn_name = "FromGuildSpawn"
 auto_trigger = true
 prompt_text = "Keluar ke Desa"

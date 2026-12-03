@@ -30,47 +30,45 @@ func _run_tests() -> void:
 		quit(1)
 		return
 
-	# 1. Verify expanded tilemap size (38x24)
+	# 1. Verify Plaza (VillageWorld) size (26x20) & fountain + BuSari
 	var ground: TileMapLayer = world.get_node_or_null("GroundLayer")
-	if ground == null or ground.get_used_rect().size != Vector2i(38, 24):
-		push_error("Unexpected GroundLayer size: %s" % str(ground.get_used_rect().size if ground else null))
+	if ground == null or ground.get_used_rect().size != Vector2i(26, 20):
+		push_error("Unexpected Plaza GroundLayer size: %s" % str(ground.get_used_rect().size if ground else null))
 		quit(1)
 		return
 
-	# 2. Verify Plaza, Market District, and Guild Hall props
-	var required_props := [
-		"BuildingsAndProps/PlazaFountain",
-		"BuildingsAndProps/SeedStall",
-		"BuildingsAndProps/GeneralStall",
-		"BuildingsAndProps/BlacksmithStall",
-		"BuildingsAndProps/GuildHall",
-		"BuildingsAndProps/GuildBoard",
-		"BuildingsAndProps/PakBudi",
-		"BuildingsAndProps/BuSari",
-		"BuildingsAndProps/MbakRina",
-		"BuildingsAndProps/MasAgung",
-		"FarmPortal",
-		"ScenicPortal",
-		"FromFarmSpawn",
-		"FromScenicSpawn",
-	]
-	for p in required_props:
+	for p in ["BuildingsAndProps/PlazaFountain", "BuildingsAndProps/BuSari", "FarmPortal", "ScenicPortal", "ResidentialPortal", "GuildDistrictPortal"]:
 		if world.get_node_or_null(p) == null:
-			push_error("Missing node in VillageWorld: %s" % p)
+			push_error("Missing node in VillageWorld Plaza: %s" % p)
 			quit(1)
 			return
 
-	# 3. Verify MinimapUI tracks all 4 NPCs
+	# 2. Verify ResidentialWorld & MarketWorld (with PakBudi, MbakRina, MasAgung)
+	await main.change_world("res://scenes/world/residential_world.tscn", "FromPlazaSpawn")
+	await process_frame
+	if main.get_node_or_null("WorldContainer/ResidentialWorld") == null:
+		push_error("ResidentialWorld failed to load")
+		quit(1)
+		return
+
+	await main.change_world("res://scenes/world/market_world.tscn", "FromResidentialSpawn")
+	await process_frame
+	var market: Node = main.get_node_or_null("WorldContainer/MarketWorld")
+	if market == null:
+		push_error("MarketWorld failed to load")
+		quit(1)
+		return
+
 	var minimap: Node = main.get_node_or_null("MinimapUI")
-	if minimap == null or minimap._npc_dots.size() != 4:
-		push_error("MinimapUI expected 4 NPC dots, got %d" % (minimap._npc_dots.size() if minimap else -1))
+	if minimap == null or minimap._npc_dots.size() != 3:
+		push_error("MinimapUI expected 3 merchant NPC dots in MarketWorld, got %d" % (minimap._npc_dots.size() if minimap else -1))
 		quit(1)
 		return
 
 	# 4. Verify Pak Budi shop (category filter = [1] Seeds) & Mbak Rina shop (all)
 	var player: Node2D = main.get_node_or_null("Player")
-	var pak_budi: Node = world.get_node("BuildingsAndProps/PakBudi")
-	var mbak_rina: Node = world.get_node("BuildingsAndProps/MbakRina")
+	var pak_budi: Node = market.get_node("BuildingsAndProps/PakBudi")
+	var mbak_rina: Node = market.get_node("BuildingsAndProps/MbakRina")
 	var shop_ui: Node = get_first_node_in_group("shop_ui")
 	if shop_ui == null:
 		push_error("ShopUI not found")
