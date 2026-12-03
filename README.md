@@ -150,4 +150,4 @@ res://
 ## Roadmap
 
 - **Baseline (Milestone 0 – Milestone 11):** Selesai.
-- **Fantasy Expansion (Milestone F0 – Milestone F7):** Selesai (`F8 – F10` dalam tahap lanjutan).
+- **Fantasy Expansion (Milestone F0 – Milestone F10):** Selesai (termasuk *Fantasy Tools & Equipment*, *World Map* ilustrasi, *Minimap* wajah & aset, serta *Save/Load* v3 terintegrasi).

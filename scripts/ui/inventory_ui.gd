@@ -148,6 +148,7 @@ func _create_slot_panel(slot_idx: int, key_hint: String, is_hotbar: bool) -> Pan
 
 	var icon := TextureRect.new()
 	icon.name = "Icon"
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -233,7 +234,9 @@ func _update_slot_visual(panel: PanelContainer, slot_data: Dictionary, inv: Node
 		return
 
 	var item_data = inv.get_item_data(item_id)
-	if item_data != null and _items_tex != null:
+	if item_data != null and item_data.icon_texture != null:
+		icon.texture = item_data.icon_texture
+	elif item_data != null and _items_tex != null:
 		var atlas := AtlasTexture.new()
 		atlas.atlas = _items_tex
 		atlas.region = Rect2(item_data.icon_index * ICON_SIZE, 0, ICON_SIZE, ICON_SIZE)

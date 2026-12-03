@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_props.png" id="1_dungeon_props"]
+[ext_resource type="Script" path="res://scripts/world/mining_node.gd" id="2_mining_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mine_body"]
+size = Vector2(18, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mine_interact"]
+radius = 16.0
+
+[node name="MiningNode" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_dungeon_props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_mine_body")
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("2_mining_script")
+prompt_text = "Tambang Kristal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_mine_interact")

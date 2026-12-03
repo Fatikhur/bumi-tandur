@@ -7,28 +7,79 @@ signal game_loaded
 
 const SAVE_PATH: String = "user://save_bumi_tandur.json"
 
+var opened_chests: Array[String] = []
+var defeated_monsters: Array[String] = []
+var mined_nodes: Array[String] = []
+
+
+func _ready() -> void:
+	var tm: Node = get_node_or_null("/root/TimeManager")
+	if tm != null and tm.has_signal("day_started"):
+		tm.day_started.connect(func(_d: int, _s: String, _y: int) -> void: opened_chests.clear())
+
+
+func reset_dungeon_encounters() -> void:
+	defeated_monsters.clear()
+	mined_nodes.clear()
+
 
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
 
 
+func is_chest_opened(chest_id: String) -> bool:
+	return not chest_id.is_empty() and opened_chests.has(chest_id)
+
+
+func mark_chest_opened(chest_id: String) -> void:
+	if not chest_id.is_empty() and not opened_chests.has(chest_id):
+		opened_chests.append(chest_id)
+
+
+func is_monster_defeated(monster_key: String) -> bool:
+	return not monster_key.is_empty() and defeated_monsters.has(monster_key)
+
+
+func mark_monster_defeated(monster_key: String) -> void:
+	if not monster_key.is_empty() and not defeated_monsters.has(monster_key):
+		defeated_monsters.append(monster_key)
+
+
+func is_node_mined(node_key: String) -> bool:
+	return not node_key.is_empty() and mined_nodes.has(node_key)
+
+
+func mark_node_mined(node_key: String) -> void:
+	if not node_key.is_empty() and not mined_nodes.has(node_key):
+		mined_nodes.append(node_key)
+
+
 func save_game(
 	current_world_path: String = "res://scenes/world/farm_world.tscn",
-	player_pos: Vector2 = Vector2(120, 104)
+	player_pos: Vector2 = Vector2(120, 104),
+	player_hp: int = 100
 ) -> bool:
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	var inv: Node = get_node_or_null("/root/InventoryManager")
 	var fm: Node = get_node_or_null("/root/FarmingManager")
 	var econ: Node = get_node_or_null("/root/EconomyManager")
+	var qm: Node = get_node_or_null("/root/QuestManager")
 
 	var data: Dictionary = {
-		"version": 2,
+		"version": 3,
 		"world_scene": current_world_path,
 		"player_position": {"x": player_pos.x, "y": player_pos.y},
+		"player_hp": maxi(1, player_hp),
 		"money": econ.money if econ != null else 100,
 		"time": {},
 		"inventory": {},
 		"farming": {},
+		"quests": qm.export_state() if qm != null and qm.has_method("export_state") else {},
+		"dungeon": {
+			"opened_chests": opened_chests.duplicate(),
+			"defeated_monsters": defeated_monsters.duplicate(),
+			"mined_nodes": mined_nodes.duplicate(),
+		},
 	}
 
 	if tm != null:
@@ -132,14 +183,41 @@ func load_game() -> Dictionary:
 					}
 			fm.plots_refreshed.emit()
 
+	# 5. Restore QuestManager (backward-compatible with v2 saves)
+	var qm: Node = get_node_or_null("/root/QuestManager")
+	if qm != null and qm.has_method("import_state"):
+		var q_data: Dictionary = data.get("quests", {}) if data.get("quests") is Dictionary else {}
+		qm.import_state(q_data)
+
+	# 6. Restore Dungeon opened chests, defeated monsters, and mined nodes
+	opened_chests.clear()
+	defeated_monsters.clear()
+	mined_nodes.clear()
+	if data.has("dungeon") and data["dungeon"] is Dictionary:
+		var d_data: Dictionary = data["dungeon"]
+		var raw_chests = d_data.get("opened_chests", [])
+		if raw_chests is Array:
+			for cid in raw_chests:
+				mark_chest_opened(str(cid))
+		var raw_monsters = d_data.get("defeated_monsters", [])
+		if raw_monsters is Array:
+			for mid in raw_monsters:
+				mark_monster_defeated(str(mid))
+		var raw_nodes = d_data.get("mined_nodes", [])
+		if raw_nodes is Array:
+			for nid in raw_nodes:
+				mark_node_mined(str(nid))
+
 	var world_scene: String = str(data.get("world_scene", "res://scenes/world/farm_world.tscn"))
 	var pos_dict: Dictionary = data.get("player_position", {"x": 120.0, "y": 104.0})
 	var player_pos := Vector2(float(pos_dict.get("x", 120.0)), float(pos_dict.get("y", 104.0)))
+	var player_hp: int = maxi(1, int(data.get("player_hp", 100)))
 
 	game_loaded.emit()
 	return {
 		"world_scene": world_scene,
 		"player_position": player_pos,
+		"player_hp": player_hp,
 	}
 
 

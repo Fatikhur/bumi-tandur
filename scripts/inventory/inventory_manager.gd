@@ -40,6 +40,11 @@ func _register_default_items() -> void:
 		"res://data/items/wooden_sword.tres",
 		"res://data/items/slime_gel.tres",
 		"res://data/items/bat_wing.tres",
+		"res://data/items/fantasy_pickaxe.tres",
+		"res://data/items/iron_sword.tres",
+		"res://data/items/cave_crystal.tres",
+		"res://data/items/magic_dust.tres",
+		"res://data/items/health_potion.tres",
 	]
 	for path in paths:
 		var res: Resource = load(path)
@@ -63,6 +68,7 @@ func _give_starter_items() -> void:
 	add_item("corn_seed", 3)
 	add_item("fishing_rod", 1)
 	add_item("wooden_sword", 1)
+	add_item("health_potion", 2)
 
 
 func get_item_data(item_id: String) -> ItemDataScript:

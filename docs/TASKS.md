@@ -162,7 +162,13 @@
 - [x] Uji headless integrasi Quest + Monster + Loot + Reward (`MILESTONE_F8_TEST_PASSED`) — *Completed*
 
 ## Milestone F9 — Fantasy Tools & Equipment
-- [ ] Not Started
+- [x] Tambahkan `Category.CONSUMABLE`, `heal_amount`, dan `icon_texture` pada `ItemData` serta dukungan render di `InventoryUI` & `ShopUI` — *Completed*
+- [x] Buat item fantasi memakai aset `tiles/` (`fantasy_pickaxe`, `iron_sword`, `cave_crystal`, `magic_dust`, `health_potion`, serta ikon `wooden_sword`) dan daftarkan di `InventoryManager` — *Completed*
+- [x] Aktifkan toko Pandai Besi `Mas Agung` (`is_merchant = true`, `shop_categories = [0, 5]`) & dukungan `CONSUMABLE` di `PlayerCombat` — *Completed*
+- [x] Buat `MiningNode` (`scenes/world/mining_node.tscn`, `scripts/world/mining_node.gd`) & pasang 3 node tambang di `DungeonWorld` — *Completed*
+- [x] Uji headless Fantasy Tools, Shop, Mining, & Potion (`MILESTONE_F9_TEST_PASSED`) — *Completed*
 
 ## Milestone F10 — Save/Load Integration & World Polish
-- [ ] Not Started
+- [x] Perbarui `SaveManager` (`version` 2 → 3) untuk menyimpan & memuat `quests`, `player_hp`, dan `dungeon.opened_chests` secara backward-compatible — *Completed*
+- [x] Hubungkan `DungeonChest` & `Main` (`_on_pause_save` / `_on_pause_load`) untuk sinkronisasi HP & peti dungeon — *Completed*
+- [x] Jalankan regression test menyeluruh `F2–F10` (`MILESTONE_F2_TEST_PASSED` s/d `MILESTONE_F10_TEST_PASSED`) — *Completed*

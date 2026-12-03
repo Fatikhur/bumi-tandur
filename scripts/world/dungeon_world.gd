@@ -66,14 +66,22 @@ func _build_tiles() -> void:
 func _connect_monsters() -> void:
 	if monsters_node == null:
 		return
+	var sm: Node = get_node_or_null("/root/SaveManager")
 	_remaining_monsters = 0
 	for child in monsters_node.get_children():
 		if child.has_signal("monster_defeated"):
+			var m_key: String = str(child.name)
+			if sm != null and sm.has_method("is_monster_defeated") and sm.is_monster_defeated(m_key):
+				child.queue_free()
+				continue
 			_remaining_monsters += 1
-			child.monster_defeated.connect(_on_monster_defeated)
+			child.monster_defeated.connect(func(_mid: String) -> void: _on_monster_defeated(m_key))
 
 
-func _on_monster_defeated(_monster_id: String) -> void:
+func _on_monster_defeated(monster_key: String) -> void:
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if sm != null and sm.has_method("mark_monster_defeated"):
+		sm.mark_monster_defeated(monster_key)
 	_remaining_monsters = maxi(0, _remaining_monsters - 1)
 	if _remaining_monsters == 0 and not _cleared_announced:
 		_cleared_announced = true
