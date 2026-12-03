@@ -151,7 +151,7 @@ static func apply(world: Node2D, ground_layer: TileMapLayer, boundary_layer: Til
 				and pos.y > safe_min_y
 				and pos.y < safe_max_y
 			)
-			if not inside_safe and not _near_open_gate(pos, open_gates):
+			if not inside_safe and not _near_open_gate(pos, open_gates, min_x, max_x, min_y, max_y):
 				var sp := Sprite2D.new()
 				var dist_out: float = _distance_outside_rect(pos, safe_min_x, safe_max_x, safe_min_y, safe_max_y)
 				var pick: int = h % 10
@@ -228,11 +228,21 @@ static func _is_walkable_gate(ground_layer: TileMapLayer, boundary_layer: TileMa
 	return ground_layer.get_cell_source_id(cell) != -1
 
 
-static func _near_open_gate(pos: Vector2, open_gates: Array[Vector2i]) -> bool:
+static func _near_open_gate(pos: Vector2, open_gates: Array[Vector2i], min_x: int, max_x: int, min_y: int, max_y: int) -> bool:
 	for gate in open_gates:
 		var gx: float = float(gate.x * TILE_SIZE + TILE_SIZE * 0.5)
 		var gy: float = float(gate.y * TILE_SIZE + TILE_SIZE * 0.5)
+		# Keep immediate gate opening clear
 		if absf(pos.x - gx) < 28.0 and absf(pos.y - gy) < 24.0:
+			return true
+		# Keep full outward road corridor clear beyond the map edge so roads never look blocked!
+		if gate.x == max_x and pos.x >= gx - 16.0 and absf(pos.y - gy) < 28.0:
+			return true
+		if gate.x == min_x and pos.x <= gx + 16.0 and absf(pos.y - gy) < 28.0:
+			return true
+		if gate.y == min_y and pos.y <= gy + 16.0 and absf(pos.x - gx) < 28.0:
+			return true
+		if gate.y == max_y and pos.y >= gy - 16.0 and absf(pos.x - gx) < 28.0:
 			return true
 	return false
 
