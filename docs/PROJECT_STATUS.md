@@ -1,7 +1,7 @@
 # Project Status — Bumi Tandur
 
-**Last Updated:** 2026-12-02  
-**Active Milestone:** Milestone F7 — Cave & Dungeon (Completed, awaiting User Approval)
+**Last Updated:** 2026-12-03  
+**Active Milestone:** Milestone F8 — Quest Integration (Completed, awaiting User Approval)
 
 ---
 
@@ -15,10 +15,11 @@
 - **Milestone F5 — Combat Foundation:** Selesai. Komponen modular `HealthComponent`, `Hitbox`, `Hurtbox`, `PlayerCombat` (serangan pedang 4-arah, knockback, i-frame, floating damage), `wooden_sword`, HP bar di `FarmingHUD`, serta respawn aman ke rumah saat kalah telah selesai dan lulus uji.
 - **Milestone F6 — Monster System:** Selesai. `MonsterData`, scene reusable `Monster` (AI Idle/Chase/Attack, mini HP bar, knockback), `LootDrop` ke `InventoryManager`, `slime_hijau` & `kelelawar_gua`, serta encounter awal di `DungeonWorld` telah selesai dan lulus uji.
 - **Milestone F7 — Cave & Dungeon:** Selesai. `DungeonWorld` (`36x24`) memiliki 3 ruangan modular (Aula Masuk Aman, Aula Kristal, Ruang Harta), obor/kristal/stalagmit, 2 `DungeonChest`, 5 encounter monster, dan sinyal `dungeon_cleared`.
+- **Milestone F8 — Quest Integration:** Selesai. Quest berburu monster (`quest_slime_hunt`, `quest_bat_hunt`) & kumpul material (`quest_slime_gel`) terhubung otomatis ke `Monster` & `InventoryManager`, disertai banner notifikasi selesai di `FarmingHUD` & pengingat klaim pada `Kapten Arya`.
 
-## 2. Implemented in Milestone F7
-- `scenes/world/dungeon_world.tscn`, `scripts/world/dungeon_world.gd`: layout dungeon 3-ruangan modular dengan `CaveAmbient`, prasasti, 5 monster encounter, dan pelacakan `dungeon_cleared`.
-- `scenes/world/dungeon_chest.tscn`, `scripts/world/dungeon_chest.gd`, `assets/environment/dungeon_props.png`: peti harta karun satu kali ke `EconomyManager` & `InventoryManager`, serta dekorasi gua.
+## 2. Implemented in Milestone F8
+- `data/quests/quest_slime_hunt.tres`, `data/quests/quest_slime_gel.tres`, `data/quests/quest_bat_hunt.tres`, `scripts/quest/quest_manager.gd`: quest monster/loot dengan auto-tracking `DEFEAT` & `COLLECT` dan `has_claimable_quests()`.
+- `scripts/ui/farming_hud.gd`, `scripts/npc/npc.gd`: banner `Quest Selesai: <Judul>!` pada `FarmingHUD` dan dialog pengingat klaim pada `Kapten Arya`.
 
 ## 3. Next Steps
-1. Menunggu persetujuan User untuk masuk ke tahap **Planning Milestone F8 — Quest Integration**.
+1. Menunggu persetujuan User untuk masuk ke tahap **Planning Milestone F9 — Fantasy Tools & Equipment**.

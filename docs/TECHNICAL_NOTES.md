@@ -124,3 +124,6 @@ Prinsip utama: **memperluas sistem existing tanpa membuat duplikat**:
 ## 22. Cave & Dungeon Architecture (Milestone F7)
 - **3-Room Modular Layout (`36x24`):** `DungeonWorld` membagi area menjadi Ruang Masuk Aman (barat), Aula Kristal (tengah), dan Ruang Harta (timur) yang terhubung koridor 2-tile, dengan `CaveAmbient` (`CanvasModulate`), obor, kristal, stalagmit, dan sinyal `dungeon_cleared` saat semua monster kalah.
 - **DungeonChest:** `scripts/world/dungeon_chest.gd` mewarisi `Interactable` dan memberikan reward satu kali melalui `EconomyManager` & `InventoryManager`.
+
+## 23. Quest Integration (Milestone F8)
+- **Full Loop:** Mengalahkan `Monster` memanggil `QuestManager.report_progress(DEFEAT, monster_id, 1)`, mengambil `LootDrop` memicu `InventoryManager.inventory_changed` untuk quest `COLLECT`, `FarmingHUD` menampilkan banner `Quest Selesai`, dan `Kapten Arya` mengingatkan pemain saat ada quest siap klaim (`has_claimable_quests()`).

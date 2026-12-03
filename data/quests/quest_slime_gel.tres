@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_quest_data"]
+
+[resource]
+script = ExtResource("1_quest_data")
+quest_id = "quest_slime_gel"
+title = "Riset Gel Slime"
+description = "Kumpulkan 2 Gel Slime yang dijatuhkan Slime Gua untuk bahan penelitian Guild."
+quest_type = 4
+target_id = "slime_gel"
+target_count = 2
+reward_gold = 85
+reward_item_id = "corn_seed"
+reward_item_count = 3

@@ -127,7 +127,11 @@ func talk_to(interactor: Node) -> void:
 			npc_talked.emit(data)
 			return
 
-	var lines: Array[String] = _get_dialogue_for_current_time(data)
+	var lines: Array[String] = _get_dialogue_for_current_time(data).duplicate()
+	if data.npc_id == "kapten_arya":
+		var qm: Node = get_node_or_null("/root/QuestManager")
+		if qm != null and qm.has_method("has_claimable_quests") and qm.has_claimable_quests():
+			lines.insert(0, "Kerja bagus, petualang! Ada hadiah quest yang sudah siap kamu klaim di Papan Quest [Q].")
 	var msg_box := get_tree().get_first_node_in_group("message_box")
 	if msg_box is MessageBoxScript:
 		var speaker: String = "%s (%s)" % [data.npc_name, data.role]

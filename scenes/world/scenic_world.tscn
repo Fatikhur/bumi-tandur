@@ -31,16 +31,16 @@ size = Vector2(18, 8)
 radius = 14.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_pool"]
-size = Vector2(184, 120)
+size = Vector2(168, 104)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_west"]
-size = Vector2(96, 72)
+size = Vector2(96, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_mid"]
-size = Vector2(68, 72)
+size = Vector2(64, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fish_spot_east"]
-size = Vector2(160, 72)
+size = Vector2(160, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_h"]
 size = Vector2(32, 16)

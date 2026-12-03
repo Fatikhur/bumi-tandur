@@ -51,6 +51,8 @@ func _ready() -> void:
 	var qm: Node = get_node_or_null("/root/QuestManager")
 	if qm != null and qm.has_signal("quest_updated"):
 		qm.quest_updated.connect(func(_qid: String) -> void: _refresh_quest_tracker())
+		if qm.has_signal("quest_completed"):
+			qm.quest_completed.connect(_on_quest_completed)
 		_refresh_quest_tracker()
 	_refresh_money()
 
@@ -183,3 +185,12 @@ func _refresh_quest_tracker() -> void:
 		quest_list_vbox.add_child(lbl)
 
 	quest_tracker_panel.visible = (active_count > 0)
+
+
+func _on_quest_completed(quest_id: String) -> void:
+	var qm: Node = get_node_or_null("/root/QuestManager")
+	if qm == null:
+		return
+	var q = qm.get_quest_data(quest_id)
+	if q != null:
+		show_area_banner("Quest Selesai: %s!" % q.title)

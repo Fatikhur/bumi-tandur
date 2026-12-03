@@ -15,6 +15,9 @@ const DEFAULT_QUEST_PATHS: Array[String] = [
 	"res://data/quests/quest_turnip_harvest.tres",
 	"res://data/quests/quest_river_fish.tres",
 	"res://data/quests/quest_scenic_explore.tres",
+	"res://data/quests/quest_slime_hunt.tres",
+	"res://data/quests/quest_slime_gel.tres",
+	"res://data/quests/quest_bat_hunt.tres",
 ]
 
 signal quest_updated(quest_id: String)
@@ -84,6 +87,13 @@ func get_progress(quest_id: String) -> int:
 	if not _states.has(quest_id):
 		return 0
 	return int(_states[quest_id].get("progress", 0))
+
+
+func has_claimable_quests() -> bool:
+	for qid in _quest_order:
+		if get_status(qid) == Status.COMPLETED:
+			return true
+	return false
 
 
 func accept_quest(quest_id: String) -> bool:

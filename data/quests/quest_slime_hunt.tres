@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_quest_data"]
+
+[resource]
+script = ExtResource("1_quest_data")
+quest_id = "quest_slime_hunt"
+title = "Basmi Slime Gua"
+description = "Kalahkan 3 Slime Gua di dalam Gua & Dungeon untuk mengamankan jalur timur."
+quest_type = 3
+target_id = "slime_hijau"
+target_count = 3
+reward_gold = 100
+reward_item_id = ""
+reward_item_count = 0

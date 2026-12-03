@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_data.gd" id="1_quest_data"]
+
+[resource]
+script = ExtResource("1_quest_data")
+quest_id = "quest_bat_hunt"
+title = "Patroli Kelelawar Gua"
+description = "Kalahkan 2 Kelelawar Gua di Aula Kristal dan Ruang Harta."
+quest_type = 3
+target_id = "kelelawar_gua"
+target_count = 2
+reward_gold = 120
+reward_item_id = ""
+reward_item_count = 0

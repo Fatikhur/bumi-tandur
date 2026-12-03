@@ -157,7 +157,9 @@
 - [x] Uji headless Cave & Dungeon (`MILESTONE_F7_TEST_PASSED`) — *Completed*
 
 ## Milestone F8 — Quest Integration
-- [ ] Not Started
+- [x] Tambahkan quest fantasi baru (`quest_slime_hunt.tres`, `quest_slime_gel.tres`, `quest_bat_hunt.tres`) untuk integrasi monster & dungeon — *Completed*
+- [x] Perbarui `QuestManager` (`DEFAULT_QUEST_PATHS` & `has_claimable_quests()`), notifikasi banner `Quest Selesai` di `FarmingHUD`, dan respons `Kapten Arya` di `NPC` — *Completed*
+- [x] Uji headless integrasi Quest + Monster + Loot + Reward (`MILESTONE_F8_TEST_PASSED`) — *Completed*
 
 ## Milestone F9 — Fantasy Tools & Equipment
 - [ ] Not Started

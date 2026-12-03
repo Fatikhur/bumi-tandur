@@ -56,9 +56,12 @@ func _start_fishing(interactor: Node) -> void:
 		interactor.set_physics_process(false)
 
 	if bobber != null and interactor is Node2D:
-		var target_pos: Vector2 = (interactor as Node2D).global_position + cast_dir * 20.0
-		target_pos.x = clampf(target_pos.x, water_rect.position.x, water_rect.end.x)
-		target_pos.y = clampf(target_pos.y, water_rect.position.y, water_rect.end.y)
+		var p_pos: Vector2 = (interactor as Node2D).global_position
+		var dist_cast: float = 30.0 if cast_dir == Vector2.UP else 22.0
+		var target_pos: Vector2 = p_pos + cast_dir * dist_cast
+		target_pos.x = clampf(target_pos.x, water_rect.position.x + 2.0, water_rect.end.x - 2.0)
+		target_pos.y = clampf(target_pos.y, water_rect.position.y + 2.0, water_rect.end.y - 4.0)
+		bobber.z_index = -1
 		bobber.global_position = target_pos - Vector2(2.0, 2.0)
 		bobber.visible = true
 
@@ -123,7 +126,14 @@ func _start_fishing(interactor: Node) -> void:
 func _face_toward_water(interactor: Node) -> Vector2:
 	if not (interactor is Node2D):
 		return Vector2.RIGHT
-	var diff: Vector2 = global_position - (interactor as Node2D).global_position
+	var p_pos: Vector2 = (interactor as Node2D).global_position
+	var closest := Vector2(
+		clampf(p_pos.x, water_rect.position.x, water_rect.end.x),
+		clampf(p_pos.y, water_rect.position.y, water_rect.end.y)
+	)
+	var diff: Vector2 = closest - p_pos
+	if diff.length() < 0.5:
+		diff = global_position - p_pos
 	var dir: Vector2
 	if absf(diff.x) >= absf(diff.y):
 		dir = Vector2.RIGHT if diff.x >= 0.0 else Vector2.LEFT
