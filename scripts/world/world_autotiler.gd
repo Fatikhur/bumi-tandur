@@ -14,6 +14,7 @@ const ATLAS_GRASS_D := Vector2i(6, 0)
 const ATLAS_WATER_LILY := Vector2i(7, 0)
 const ATLAS_WATER_A := Vector2i(0, 1)
 const ATLAS_FENCE := Vector2i(1, 1)
+const ATLAS_COBBLE := Vector2i(3, 1)
 const ATLAS_WATER_CALM := Vector2i(4, 1)
 const ATLAS_WATER_FLOWER := Vector2i(5, 1)
 
@@ -35,6 +36,10 @@ static func _is_farm_soil_coord(coord: Vector2i) -> bool:
 	return coord == ATLAS_FARM_SOIL or coord.y == 8 or coord.y == 9
 
 
+static func _is_cobble_coord(coord: Vector2i) -> bool:
+	return coord == ATLAS_COBBLE or coord.y == 10 or coord.y == 11 or coord.y == 12
+
+
 static func _is_water_coord(coord: Vector2i) -> bool:
 	return (
 		coord == ATLAS_WATER_A
@@ -54,6 +59,7 @@ static func _process_ground(layer: TileMapLayer) -> void:
 	var cells: Array[Vector2i] = layer.get_used_cells()
 	var dirt_set: Dictionary = {}
 	var farm_set: Dictionary = {}
+	var cobble_set: Dictionary = {}
 	var grass_cells: Array[Vector2i] = []
 
 	for cell in cells:
@@ -62,6 +68,8 @@ static func _process_ground(layer: TileMapLayer) -> void:
 			dirt_set[cell] = true
 		elif _is_farm_soil_coord(coord):
 			farm_set[cell] = true
+		elif _is_cobble_coord(coord):
+			cobble_set[cell] = true
 		elif coord == ATLAS_GRASS_A:
 			grass_cells.append(cell)
 
@@ -78,6 +86,7 @@ static func _process_ground(layer: TileMapLayer) -> void:
 	var used_rect: Rect2i = layer.get_used_rect()
 
 	# 2. Apply 4-bit cardinal auto-tile transitions to dirt paths
+	# Treat adjacent cobblestone as connected so roads flow cleanly into stone plazas.
 	for raw_cell in dirt_set.keys():
 		var cell: Vector2i = raw_cell
 		var mask: int = 0
@@ -85,13 +94,13 @@ static func _process_ground(layer: TileMapLayer) -> void:
 		var e: Vector2i = cell + Vector2i(1, 0)
 		var s: Vector2i = cell + Vector2i(0, 1)
 		var w: Vector2i = cell + Vector2i(-1, 0)
-		if dirt_set.has(n) or not used_rect.has_point(n):
+		if dirt_set.has(n) or cobble_set.has(n) or not used_rect.has_point(n):
 			mask |= 1
-		if dirt_set.has(e) or not used_rect.has_point(e):
+		if dirt_set.has(e) or cobble_set.has(e) or not used_rect.has_point(e):
 			mask |= 2
-		if dirt_set.has(s) or not used_rect.has_point(s):
+		if dirt_set.has(s) or cobble_set.has(s) or not used_rect.has_point(s):
 			mask |= 4
-		if dirt_set.has(w) or not used_rect.has_point(w):
+		if dirt_set.has(w) or cobble_set.has(w) or not used_rect.has_point(w):
 			mask |= 8
 		var atlas: Vector2i = Vector2i(mask % 8, 2 + (mask >> 3))
 		layer.set_cell(cell, 0, atlas)
@@ -109,6 +118,48 @@ static func _process_ground(layer: TileMapLayer) -> void:
 		if farm_set.has(cell + Vector2i(-1, 0)):
 			mask |= 8
 		var atlas: Vector2i = Vector2i(mask % 8, 8 + (mask >> 3))
+		layer.set_cell(cell, 0, atlas)
+
+	# 4. Apply 4-bit cardinal auto-tile transitions to medieval cobblestone plazas
+	# Use Row 12 organic Dirt<->Cobblestone transition tiles where cobblestone meets dirt!
+	for raw_cell in cobble_set.keys():
+		var cell: Vector2i = raw_cell
+		var n: Vector2i = cell + Vector2i(0, -1)
+		var e: Vector2i = cell + Vector2i(1, 0)
+		var s: Vector2i = cell + Vector2i(0, 1)
+		var w: Vector2i = cell + Vector2i(-1, 0)
+		var n_dirt: bool = dirt_set.has(n)
+		var e_dirt: bool = dirt_set.has(e)
+		var s_dirt: bool = dirt_set.has(s)
+		var w_dirt: bool = dirt_set.has(w)
+		var n_grass: bool = used_rect.has_point(n) and not cobble_set.has(n) and not n_dirt
+		var s_grass: bool = used_rect.has_point(s) and not cobble_set.has(s) and not s_dirt
+
+		if w_dirt:
+			var col: int = 4 if n_grass else (5 if s_grass else 0)
+			layer.set_cell(cell, 0, Vector2i(col, 12))
+			continue
+		if e_dirt:
+			var col: int = 6 if n_grass else (7 if s_grass else 1)
+			layer.set_cell(cell, 0, Vector2i(col, 12))
+			continue
+		if n_dirt:
+			layer.set_cell(cell, 0, Vector2i(2, 12))
+			continue
+		if s_dirt:
+			layer.set_cell(cell, 0, Vector2i(3, 12))
+			continue
+
+		var mask: int = 0
+		if cobble_set.has(n) or not used_rect.has_point(n):
+			mask |= 1
+		if cobble_set.has(e) or not used_rect.has_point(e):
+			mask |= 2
+		if cobble_set.has(s) or not used_rect.has_point(s):
+			mask |= 4
+		if cobble_set.has(w) or not used_rect.has_point(w):
+			mask |= 8
+		var atlas: Vector2i = Vector2i(mask % 8, 10 + (mask >> 3))
 		layer.set_cell(cell, 0, atlas)
 
 
