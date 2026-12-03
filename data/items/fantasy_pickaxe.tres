@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+[ext_resource type="Texture2D" path="res://tiles/pickaxe_01.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item_data")
+item_id = "fantasy_pickaxe"
+item_name = "Beliung Kristal"
+category = 0
+max_stack = 1
+buy_price = 50
+sell_price = 20
+crop_id = ""
+attack_damage = 0
+heal_amount = 0
+icon_index = 0
+icon_texture = ExtResource("2_icon")
+description = "Beliung penambang untuk menambang Kristal Gua dan Debu Sihir di dalam Dungeon."

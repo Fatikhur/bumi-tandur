@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3]
+[gd_resource type="Resource" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item_data"]
+[ext_resource type="Texture2D" path="res://assets/items/corn_seed_hd.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item_data")
@@ -12,4 +13,5 @@ buy_price = 25
 sell_price = 12
 crop_id = "corn"
 icon_index = 3
+icon_texture = ExtResource("2_icon")
 description = "Tumbuh dalam 4 hari di musim Summer atau Autumn."

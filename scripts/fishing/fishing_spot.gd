@@ -37,10 +37,16 @@ func can_interact(interactor: Node) -> bool:
 
 func _on_interact(interactor: Node) -> void:
 	var inv: Node = get_node_or_null("/root/InventoryManager")
+	var selected_id: String = str(inv.get_selected_hotbar_item().get("item_id", "")) if inv != null else ""
 	if inv == null or not inv.has_item("fishing_rod", 1):
 		var msg := _get_message_box()
 		if msg != null:
 			msg.show_message("Memancing", "Kamu membutuhkan Pancingan untuk memancing di sini.")
+		return
+	if selected_id != "fishing_rod":
+		var msg := _get_message_box()
+		if msg != null:
+			msg.show_message("Memancing", "Pilih Pancingan di Hotbar terlebih dahulu sebelum memancing!")
 		return
 
 	_start_fishing(interactor)

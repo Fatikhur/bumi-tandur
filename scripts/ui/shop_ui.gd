@@ -133,9 +133,9 @@ func _refresh() -> void:
 			var owned: int = inv.get_item_count(item_id)
 			var cat_ok: bool = _allowed_categories.is_empty() or _allowed_categories.has(int(data.category))
 			if _mode == Mode.BUY and data.buy_price > 0 and cat_ok:
-				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.buy_price, "owned": owned, "icon": data.icon_index})
+				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.buy_price, "owned": owned, "icon": data.icon_index, "icon_tex": data.icon_texture})
 			elif _mode == Mode.SELL and data.sell_price > 0 and owned > 0:
-				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.sell_price, "owned": owned, "icon": data.icon_index})
+				_entries.append({"item_id": item_id, "name": data.item_name, "price": data.sell_price, "owned": owned, "icon": data.icon_index, "icon_tex": data.icon_texture})
 
 	if _entries.is_empty():
 		_selected_index = 0
@@ -202,10 +202,13 @@ func _create_entry_row(idx: int, entry: Dictionary, selected: bool) -> PanelCont
 
 	var icon := TextureRect.new()
 	icon.custom_minimum_size = Vector2(18, 18)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if _items_tex != null:
+	if entry.get("icon_tex", null) != null:
+		icon.texture = entry["icon_tex"] as Texture2D
+	elif _items_tex != null:
 		var atlas := AtlasTexture.new()
 		atlas.atlas = _items_tex
 		atlas.region = Rect2(int(entry["icon"]) * ICON_SIZE, 0, ICON_SIZE, ICON_SIZE)

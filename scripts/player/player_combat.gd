@@ -60,6 +60,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("use_tool") and _is_weapon_selected():
 		if try_attack():
 			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("use_tool") and _try_use_consumable():
+		get_viewport().set_input_as_handled()
 
 
 func _is_weapon_selected() -> bool:
@@ -151,6 +153,28 @@ func heal_full() -> void:
 	_knockback_vel = Vector2.ZERO
 	if health != null:
 		health.reset_full()
+
+
+func _try_use_consumable() -> bool:
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if inv == null or health == null:
+		return false
+	var slot: Dictionary = inv.get_selected_hotbar_item()
+	var item_id: String = str(slot.get("item_id", ""))
+	if item_id.is_empty():
+		return false
+	var data = inv.get_item_data(item_id)
+	if data == null or int(data.category) != ItemDataScript.Category.CONSUMABLE:
+		return false
+	if data.heal_amount <= 0 or health.current_hp >= health.max_hp:
+		return false
+	if not inv.remove_item(item_id, 1):
+		return false
+	health.heal(int(data.heal_amount))
+	var am: Node = get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.play_sfx("coin")
+	return true
 
 
 func _spawn_damage_popup(world_pos: Vector2, amount: int, col: Color) -> void:

@@ -16,6 +16,9 @@ var is_opened: bool = false
 
 func _ready() -> void:
 	super._ready()
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if sm != null and sm.has_method("is_chest_opened") and sm.is_chest_opened(chest_id):
+		is_opened = true
 	_update_visual()
 
 
@@ -43,6 +46,9 @@ func _on_interact(_interactor: Node) -> void:
 	if is_opened:
 		return
 	set_opened(true)
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if sm != null and sm.has_method("mark_chest_opened"):
+		sm.mark_chest_opened(chest_id)
 
 	var parts: Array[String] = []
 	var econ: Node = get_node_or_null("/root/EconomyManager")
