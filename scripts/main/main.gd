@@ -78,6 +78,8 @@ func _ready() -> void:
 		quest_board_ui.closed.connect(_update_player_lock)
 	if minimap_ui != null and world_container.get_child_count() > 0:
 		minimap_ui.call_deferred("bind_world", world_container.get_child(0), player, _current_world_path)
+	if world_container.get_child_count() > 0:
+		call_deferred("_apply_camera_limits", world_container.get_child(0))
 	if farming_hud != null:
 		farming_hud.call_deferred("show_area_banner", WorldRegistryScript.get_display_name(_current_world_path))
 	var qm: Node = get_node_or_null("/root/QuestManager")
@@ -154,6 +156,7 @@ func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", overri
 		world_map_ui.set_current_scene(_current_world_path)
 	if minimap_ui != null:
 		minimap_ui.bind_world(new_world, player, _current_world_path)
+	_apply_camera_limits(new_world)
 	if farming_hud != null:
 		farming_hud.call_deferred("show_area_banner", WorldRegistryScript.get_display_name(_current_world_path))
 	var qm: Node = get_node_or_null("/root/QuestManager")
@@ -180,6 +183,27 @@ func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", overri
 
 	_is_transitioning = false
 	_update_player_lock()
+
+
+func _apply_camera_limits(world: Node) -> void:
+	if player == null:
+		return
+	var cam: Camera2D = player.get_node_or_null("Camera2D") as Camera2D
+	if cam == null:
+		return
+
+	if world != null and world.has_meta("camera_bounds"):
+		var bounds: Rect2i = world.get_meta("camera_bounds") as Rect2i
+		cam.limit_left = bounds.position.x
+		cam.limit_top = bounds.position.y
+		cam.limit_right = bounds.position.x + bounds.size.x
+		cam.limit_bottom = bounds.position.y + bounds.size.y
+	else:
+		# Reset limits for small indoor rooms (HouseInterior, GuildInterior, Dungeon)
+		cam.limit_left = -10000000
+		cam.limit_top = -10000000
+		cam.limit_right = 10000000
+		cam.limit_bottom = 10000000
 
 
 func _on_pause_save() -> void:

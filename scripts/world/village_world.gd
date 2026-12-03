@@ -2,6 +2,7 @@ extends Node2D
 ## Dedicated Village Plaza (Alun-Alun Desa) connecting Farm (W), Scenic (N), Residential (S), and Guild District (E).
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
+const ForestBorder := preload("res://scripts/world/forest_border.gd")
 
 @onready var ground_layer: TileMapLayer = $GroundLayer
 @onready var boundary_layer: TileMapLayer = $BoundaryLayer
@@ -13,6 +14,7 @@ var _petals: CPUParticles2D
 func _ready() -> void:
 	_build_tiles()
 	WorldAutoTiler.apply(ground_layer, boundary_layer)
+	ForestBorder.apply(self, ground_layer, boundary_layer)
 	_setup_petals()
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
