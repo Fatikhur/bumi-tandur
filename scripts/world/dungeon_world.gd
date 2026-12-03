@@ -1,5 +1,5 @@
 extends Node2D
-## 3-Room Modular Cave & Dungeon (Entrance Hall, Crystal Cavern, Treasure Chamber).
+## Spacious 44x28 3-Room Modular Cave & Dungeon with West exit (ScenicWorld) and South exit (GuildDistrictWorld).
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 const MessageBoxScript := preload("res://scripts/ui/message_box.gd")
@@ -21,46 +21,51 @@ func _ready() -> void:
 
 
 func _build_tiles() -> void:
-	var w: int = 36
-	var h: int = 24
+	var w: int = 44
+	var h: int = 28
 
 	for y in range(h):
 		for x in range(w):
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 1))
 
-	# Main stone-dirt corridor connecting Entrance -> Crystal Cavern -> Treasure Chamber
-	for x in range(0, 33):
-		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(x, 12), 0, Vector2i(2, 0))
+	# Main West-to-East corridor (x=0..40, y=13..14)
+	for x in range(0, 41):
+		ground_layer.set_cell(Vector2i(x, 13), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(x, 14), 0, Vector2i(2, 0))
 
-	# Outer perimeter (leave west entrance x=0, y=11..12 open)
+	# South branch corridor in Entrance Hall to GuildDistrictWorld (x=5..6, y=14..27)
+	for y in range(14, h):
+		ground_layer.set_cell(Vector2i(5, y), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(6, y), 0, Vector2i(2, 0))
+
+	# Outer perimeter (leave West gate x=0, y=13..14 and South gate x=5..6, y=27 open)
 	for x in range(w):
 		boundary_layer.set_cell(Vector2i(x, 0), 0, Vector2i(2, 1))
-		boundary_layer.set_cell(Vector2i(x, h - 1), 0, Vector2i(2, 1))
+		if x != 5 and x != 6:
+			boundary_layer.set_cell(Vector2i(x, h - 1), 0, Vector2i(2, 1))
 	for y in range(1, h - 1):
-		if y != 11 and y != 12:
+		if y != 13 and y != 14:
 			boundary_layer.set_cell(Vector2i(0, y), 0, Vector2i(2, 1))
 		boundary_layer.set_cell(Vector2i(w - 1, y), 0, Vector2i(2, 1))
 
-	# Room 1 top/bottom framing walls (x=1..9, y=1..5 and y=18..22)
-	for x in range(1, 10):
+	# Room 1 top framing wall (x=1..11, y=5)
+	for x in range(1, 12):
 		boundary_layer.set_cell(Vector2i(x, 5), 0, Vector2i(2, 1))
-		boundary_layer.set_cell(Vector2i(x, 18), 0, Vector2i(2, 1))
 
-	# Wall between Room 1 (Entrance) and Room 2 (Crystal Cavern) at x=10, doorway y=11..12
+	# Wall between Room 1 (Entrance) and Room 2 (Crystal Cavern) at x=12, doorway y=13..14
 	for y in range(1, h - 1):
-		if y != 11 and y != 12:
-			boundary_layer.set_cell(Vector2i(10, y), 0, Vector2i(2, 1))
+		if y != 13 and y != 14:
+			boundary_layer.set_cell(Vector2i(12, y), 0, Vector2i(2, 1))
 
-	# Wall between Room 2 (Crystal Cavern) and Room 3 (Treasure Chamber) at x=24, doorway y=11..12
+	# Wall between Room 2 (Crystal Cavern) and Room 3 (Treasure Chamber) at x=29, doorway y=13..14
 	for y in range(1, h - 1):
-		if y != 11 and y != 12:
-			boundary_layer.set_cell(Vector2i(24, y), 0, Vector2i(2, 1))
+		if y != 13 and y != 14:
+			boundary_layer.set_cell(Vector2i(29, y), 0, Vector2i(2, 1))
 
-	# Room 3 top/bottom framing walls (x=25..34, y=3 and y=20)
-	for x in range(25, 35):
+	# Room 3 top/bottom framing walls (x=30..42, y=3 and y=24)
+	for x in range(30, 43):
 		boundary_layer.set_cell(Vector2i(x, 3), 0, Vector2i(2, 1))
-		boundary_layer.set_cell(Vector2i(x, 20), 0, Vector2i(2, 1))
+		boundary_layer.set_cell(Vector2i(x, 24), 0, Vector2i(2, 1))
 
 
 func _connect_monsters() -> void:

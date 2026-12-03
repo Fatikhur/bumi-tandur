@@ -33,14 +33,14 @@ func _run_tests() -> void:
 		quit(1)
 		return
 
-	# 2. Verify 36x24 tilemap & doorways
+	# 2. Verify 44x28 tilemap & doorways
 	var ground: TileMapLayer = dungeon.get_node_or_null("GroundLayer")
 	var boundary: TileMapLayer = dungeon.get_node_or_null("BoundaryLayer")
-	if ground == null or ground.get_used_rect().size != Vector2i(36, 24):
+	if ground == null or ground.get_used_rect().size != Vector2i(44, 28):
 		push_error("Unexpected DungeonWorld size: %s" % str(ground.get_used_rect().size if ground else null))
 		quit(1)
 		return
-	if boundary.get_cell_source_id(Vector2i(10, 11)) != -1 or boundary.get_cell_source_id(Vector2i(24, 11)) != -1:
+	if boundary.get_cell_source_id(Vector2i(12, 13)) != -1 or boundary.get_cell_source_id(Vector2i(29, 13)) != -1:
 		push_error("Doorways between rooms are blocked!")
 		quit(1)
 		return

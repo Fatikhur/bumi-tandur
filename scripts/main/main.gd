@@ -37,6 +37,9 @@ var _current_world_path: String = "res://scenes/world/farm_world.tscn"
 
 func _ready() -> void:
 	add_to_group("world_host")
+	if fade_rect != null:
+		fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		fade_rect.color = Color(0.0, 0.0, 0.0, 0.0)
 	if player != null and interaction_prompt != null:
 		interaction_prompt.bind_interactor(player.get_interactor())
 	if player != null and farming_hud != null:
@@ -114,18 +117,32 @@ func _unhandled_input(event: InputEvent) -> void:
 func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", override_pos: Variant = null) -> void:
 	if _is_transitioning or scene_path.is_empty():
 		return
-	var packed: PackedScene = load(scene_path) as PackedScene
-	if packed == null:
+	if not ResourceLoader.exists(scene_path):
 		return
 
 	_is_transitioning = true
 	_update_player_lock()
+	if player != null:
+		player.velocity = Vector2.ZERO
+		if player.has_method("stop_action"):
+			player.stop_action()
 
 	var tween_out: Tween = create_tween()
-	tween_out.tween_property(fade_rect, "color:a", 1.0, 0.15)
+	tween_out.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween_out.tween_property(fade_rect, "color:a", 1.0, 0.18)
 	await tween_out.finished
 
+	var packed: PackedScene = load(scene_path) as PackedScene
+	if packed == null:
+		var tween_cancel: Tween = create_tween()
+		tween_cancel.tween_property(fade_rect, "color:a", 0.0, 0.15)
+		await tween_cancel.finished
+		_is_transitioning = false
+		_update_player_lock()
+		return
+
 	for child in world_container.get_children():
+		world_container.remove_child(child)
 		child.queue_free()
 
 	var new_world: Node = packed.instantiate()
@@ -138,8 +155,8 @@ func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", overri
 	if world_map_ui != null:
 		world_map_ui.set_current_scene(_current_world_path)
 	if minimap_ui != null:
-		minimap_ui.call_deferred("bind_world", new_world, player, _current_world_path)
-	call_deferred("_apply_camera_limits", new_world)
+		minimap_ui.bind_world(new_world, player, _current_world_path)
+	_apply_camera_limits(new_world)
 	if farming_hud != null:
 		farming_hud.call_deferred("show_area_banner", WorldRegistryScript.get_display_name(_current_world_path))
 	var qm: Node = get_node_or_null("/root/QuestManager")
@@ -153,9 +170,15 @@ func change_world(scene_path: String, spawn_name: String = "PlayerSpawn", overri
 			var spawn_node: Node = new_world.get_node_or_null(spawn_name)
 			if spawn_node is Node2D:
 				player.global_position = (spawn_node as Node2D).global_position
+		var cam: Camera2D = player.get_node_or_null("Camera2D") as Camera2D
+		if cam != null:
+			cam.reset_smoothing()
+
+	await get_tree().process_frame
 
 	var tween_in: Tween = create_tween()
-	tween_in.tween_property(fade_rect, "color:a", 0.0, 0.15)
+	tween_in.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween_in.tween_property(fade_rect, "color:a", 0.0, 0.22)
 	await tween_in.finished
 
 	_is_transitioning = false

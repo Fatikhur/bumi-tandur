@@ -1,0 +1,299 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/guild_district_world.gd" id="1_guild_dist_script"]
+[ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
+[ext_resource type="Texture2D" path="res://assets/environment/house_placeholder.png" id="3_house_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/guild_props.png" id="4_guild_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="5_village_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/tree_placeholder.png" id="6_tree_tex"]
+[ext_resource type="Script" path="res://scripts/world/signpost.gd" id="7_signpost"]
+[ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="8_door_portal"]
+[ext_resource type="Script" path="res://scripts/combat/training_dummy.gd" id="9_dummy_script"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="10_health_script"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="11_hurtbox_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_house"]
+size = Vector2(48, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
+size = Vector2(14, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dummy_hurt"]
+radius = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rack"]
+size = Vector2(26, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_small"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sign"]
+size = Vector2(18, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(12, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_v"]
+size = Vector2(16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_h"]
+size = Vector2(32, 16)
+
+[node name="GuildDistrictWorld" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_guild_dist_script")
+
+[node name="SeasonModulate" type="CanvasModulate" parent="."]
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("2_tileset")
+
+[node name="BoundaryLayer" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("2_tileset")
+
+[node name="BuildingsAndProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="GuildHall" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(136, 104)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildHall"]
+modulate = Color(0.84, 0.88, 0.98, 1)
+texture = ExtResource("3_house_tex")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildHall"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_house")
+
+[node name="GuildBanner_1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(96, 112)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBanner_1"]
+texture = ExtResource("4_guild_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBanner_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="GuildBanner_2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(176, 112)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBanner_2"]
+texture = ExtResource("4_guild_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(24, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBanner_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="GuildBoard" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(96, 144)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBoard"]
+texture = ExtResource("5_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBoard"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Interactable" type="Area2D" parent="BuildingsAndProps/GuildBoard"]
+script = ExtResource("7_signpost")
+title_text = "Distrik Guild Petualang"
+message_text = "Masuk ke Balai Guild untuk menemui Kapten Arya & Papan Quest! Utara: Pintu Gua & Dungeon | Barat: Alun-Alun | Selatan: Distrik Pasar."
+prompt_text = "Baca Papan Guild"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBoard/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="WeaponRack" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(328, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/WeaponRack"]
+texture = ExtResource("4_guild_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(48, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/WeaponRack"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_rack")
+
+[node name="TrainingSign" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(276, 100)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/TrainingSign"]
+texture = ExtResource("5_village_props")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(96, 40, 24, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/TrainingSign"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_sign")
+
+[node name="Interactable" type="Area2D" parent="BuildingsAndProps/TrainingSign"]
+script = ExtResource("7_signpost")
+title_text = "Arena Latihan Petualang"
+message_text = "Latih tebasan pedangmu ([Space] atau [F] saat Pedang dipilih) pada boneka latihan sebelum menghadapi monster di Gua!"
+prompt_text = "Baca Papan Latihan"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/TrainingSign/Interactable"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Dummy_1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(304, 152)
+script = ExtResource("9_dummy_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Dummy_1"]
+texture = ExtResource("4_guild_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Dummy_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="HealthComponent" type="Node" parent="BuildingsAndProps/Dummy_1"]
+script = ExtResource("10_health_script")
+max_hp = 999
+
+[node name="Hurtbox" type="Area2D" parent="BuildingsAndProps/Dummy_1" node_paths=PackedStringArray("health_component")]
+position = Vector2(0, -8)
+script = ExtResource("11_hurtbox_script")
+team = "enemy"
+invulnerability_duration = 0.2
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Dummy_1/Hurtbox"]
+shape = SubResource("CircleShape2D_dummy_hurt")
+
+[node name="Dummy_2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(360, 192)
+script = ExtResource("9_dummy_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Dummy_2"]
+texture = ExtResource("4_guild_props")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Dummy_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="HealthComponent" type="Node" parent="BuildingsAndProps/Dummy_2"]
+script = ExtResource("10_health_script")
+max_hp = 999
+
+[node name="Hurtbox" type="Area2D" parent="BuildingsAndProps/Dummy_2" node_paths=PackedStringArray("health_component")]
+position = Vector2(0, -8)
+script = ExtResource("11_hurtbox_script")
+team = "enemy"
+invulnerability_duration = 0.2
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Dummy_2/Hurtbox"]
+shape = SubResource("CircleShape2D_dummy_hurt")
+
+[node name="Tree_1" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(56, 72)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_1"]
+texture = ExtResource("6_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Tree_1"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_2" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(64, 248)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_2"]
+texture = ExtResource("6_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Tree_2"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="Tree_3" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(392, 264)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_3"]
+texture = ExtResource("6_tree_tex")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/Tree_3"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="GuildPortal" type="Area2D" parent="."]
+position = Vector2(136, 112)
+script = ExtResource("8_door_portal")
+target_scene_path = "res://scenes/world/guild_interior.tscn"
+target_spawn_name = "FromVillageSpawn"
+auto_trigger = false
+prompt_text = "Masuk Balai Guild"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuildPortal"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="FromGuildSpawn" type="Marker2D" parent="."]
+position = Vector2(136, 132)
+
+[node name="PlazaPortal" type="Area2D" parent="."]
+position = Vector2(8, 160)
+script = ExtResource("8_door_portal")
+target_scene_path = "res://scenes/world/village_world.tscn"
+target_spawn_name = "FromGuildDistrictSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlazaPortal"]
+shape = SubResource("RectangleShape2D_gate_v")
+
+[node name="FromPlazaSpawn" type="Marker2D" parent="."]
+position = Vector2(40, 160)
+
+[node name="MarketPortal" type="Area2D" parent="."]
+position = Vector2(224, 312)
+script = ExtResource("8_door_portal")
+target_scene_path = "res://scenes/world/market_world.tscn"
+target_spawn_name = "FromGuildDistrictSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MarketPortal"]
+shape = SubResource("RectangleShape2D_gate_h")
+
+[node name="FromMarketSpawn" type="Marker2D" parent="."]
+position = Vector2(224, 280)
+
+[node name="CavePortal" type="Area2D" parent="."]
+position = Vector2(224, 8)
+script = ExtResource("8_door_portal")
+target_scene_path = "res://scenes/world/dungeon_world.tscn"
+target_spawn_name = "FromGuildDistrictSpawn"
+auto_trigger = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CavePortal"]
+shape = SubResource("RectangleShape2D_gate_h")
+
+[node name="FromCaveSpawn" type="Marker2D" parent="."]
+position = Vector2(224, 40)

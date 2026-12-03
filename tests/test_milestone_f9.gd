@@ -34,11 +34,11 @@ func _run_tests() -> void:
 			quit(1)
 			return
 
-	# 1. Verify Mas Agung Blacksmith Shop in VillageWorld
-	await main.change_world("res://scenes/world/village_world.tscn", "FromFarmSpawn")
+	# 1. Verify Mas Agung Blacksmith Shop in MarketWorld
+	await main.change_world("res://scenes/world/market_world.tscn", "FromResidentialSpawn")
 	await process_frame
-	var village: Node = main.get_node("WorldContainer/VillageWorld")
-	var mas_agung: Node = village.get_node("BuildingsAndProps/MasAgung")
+	var market: Node = main.get_node("WorldContainer/MarketWorld")
+	var mas_agung: Node = market.get_node("BuildingsAndProps/MasAgung")
 	var player: Node2D = main.get_node("Player")
 	var shop_ui: Node = get_first_node_in_group("shop_ui")
 	mas_agung.talk_to(player)

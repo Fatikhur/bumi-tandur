@@ -20,12 +20,12 @@ func _run_tests() -> void:
 	await process_frame
 	await process_frame
 
-	# 1. Verify VillageWorld has GuildPortal & FromGuildSpawn
-	await main.change_world("res://scenes/world/village_world.tscn", "FromFarmSpawn")
+	# 1. Verify GuildDistrictWorld has GuildPortal, FromGuildSpawn, and TrainingDummy
+	await main.change_world("res://scenes/world/guild_district_world.tscn", "FromPlazaSpawn")
 	await process_frame
-	var village: Node = main.get_node_or_null("WorldContainer/VillageWorld")
-	if village == null or village.get_node_or_null("GuildPortal") == null or village.get_node_or_null("FromGuildSpawn") == null:
-		push_error("VillageWorld missing GuildPortal or FromGuildSpawn")
+	var guild_dist: Node = main.get_node_or_null("WorldContainer/GuildDistrictWorld")
+	if guild_dist == null or guild_dist.get_node_or_null("GuildPortal") == null or guild_dist.get_node_or_null("FromGuildSpawn") == null:
+		push_error("GuildDistrictWorld missing GuildPortal or FromGuildSpawn")
 		quit(1)
 		return
 

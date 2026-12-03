@@ -1,6 +1,6 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://jc4xvtvptoet"]
 
-[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main_script"]
+[ext_resource type="Script" uid="uid://cqbpwoluxwlmt" path="res://scripts/main/main.gd" id="1_main_script"]
 [ext_resource type="PackedScene" path="res://scenes/world/farm_world.tscn" id="2_farm_world"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ui/interaction_prompt.tscn" id="4_prompt_scene"]
@@ -15,44 +15,44 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/minimap_ui.tscn" id="13_minimap_ui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/quest_board_ui.tscn" id="14_quest_board_ui"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=974147196]
 y_sort_enabled = true
 script = ExtResource("1_main_script")
 
-[node name="WorldContainer" type="Node2D" parent="."]
+[node name="WorldContainer" type="Node2D" parent="." unique_id=839532797]
 y_sort_enabled = true
 
-[node name="FarmWorld" parent="WorldContainer" instance=ExtResource("2_farm_world")]
+[node name="FarmWorld" parent="WorldContainer" unique_id=825291599 instance=ExtResource("2_farm_world")]
 
-[node name="Player" parent="." instance=ExtResource("3_player_scene")]
+[node name="Player" parent="." unique_id=544006016 instance=ExtResource("3_player_scene")]
 position = Vector2(120, 104)
 
-[node name="InteractionPrompt" parent="." instance=ExtResource("4_prompt_scene")]
+[node name="InteractionPrompt" parent="." unique_id=647644962 instance=ExtResource("4_prompt_scene")]
 
-[node name="MessageBox" parent="." instance=ExtResource("5_msg_box_scene")]
+[node name="MessageBox" parent="." unique_id=977601701 instance=ExtResource("5_msg_box_scene")]
 
-[node name="FarmingHUD" parent="." instance=ExtResource("6_farming_hud")]
+[node name="FarmingHUD" parent="." unique_id=590400552 instance=ExtResource("6_farming_hud")]
 
-[node name="InventoryUI" parent="." instance=ExtResource("7_inventory_ui")]
+[node name="InventoryUI" parent="." unique_id=2031121115 instance=ExtResource("7_inventory_ui")]
 
-[node name="StorageUI" parent="." instance=ExtResource("8_storage_ui")]
+[node name="StorageUI" parent="." unique_id=933128526 instance=ExtResource("8_storage_ui")]
 
-[node name="ShopUI" parent="." instance=ExtResource("9_shop_ui")]
+[node name="ShopUI" parent="." unique_id=1063300317 instance=ExtResource("9_shop_ui")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("10_pause_menu")]
+[node name="PauseMenu" parent="." unique_id=1156631128 instance=ExtResource("10_pause_menu")]
 
-[node name="FishingMinigame" parent="." instance=ExtResource("11_fishing_minigame")]
+[node name="FishingMinigame" parent="." unique_id=1286915839 instance=ExtResource("11_fishing_minigame")]
 
-[node name="WorldMapUI" parent="." instance=ExtResource("12_world_map_ui")]
+[node name="WorldMapUI" parent="." unique_id=138120145 instance=ExtResource("12_world_map_ui")]
 
-[node name="MinimapUI" parent="." instance=ExtResource("13_minimap_ui")]
+[node name="MinimapUI" parent="." unique_id=2058395645 instance=ExtResource("13_minimap_ui")]
 
-[node name="QuestBoardUI" parent="." instance=ExtResource("14_quest_board_ui")]
+[node name="QuestBoardUI" parent="." unique_id=1240460901 instance=ExtResource("14_quest_board_ui")]
 
-[node name="TransitionLayer" type="CanvasLayer" parent="."]
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2089818934]
 layer = 20
 
-[node name="FadeRect" type="ColorRect" parent="TransitionLayer"]
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer" unique_id=1933346536]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
