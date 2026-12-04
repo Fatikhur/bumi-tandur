@@ -26,25 +26,39 @@ func _build_tiles() -> void:
 			var is_flower: bool = ((x * 3 + y * 11) % 11 == 0)
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(1, 0) if is_flower else Vector2i(0, 0))
 
-	# West road from Plaza (x=0..15, y=9..10)
+	# West road from Plaza (x=0..15, varied width y=9..10)
 	for x in range(0, 16):
 		ground_layer.set_cell(Vector2i(x, 9), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+		if x <= 3 or x >= 12:
+			ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(2, 8), 0, Vector2i(2, 0))
 
-	# North-South road (Market S <-> Guild <-> Cave Entrance N): x=13..14
+	# North-South road (Market S <-> Guild <-> Cave Entrance N): x=13..14 with organic bends
 	for y in range(0, h):
 		ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(14, y), 0, Vector2i(2, 0))
+		if y != 3 and y != 16:
+			ground_layer.set_cell(Vector2i(14, y), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(12, 2), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(15, 17), 0, Vector2i(2, 0))
 
 	# Stone Courtyard in front of Guild Hall (x=5..12, y=6..12)
 	for y in range(6, 13):
 		for x in range(5, 13):
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 1))
 
-	# Training Field dirt arena (x=16..24, y=5..14)
+	# Organic worn Training Field arena (rounded corners + broken side patches)
 	for y in range(5, 15):
 		for x in range(16, 25):
+			if (x == 16 or x == 24) and (y == 5 or y == 14):
+				continue
+			if x == 24 and (y == 6 or y == 13):
+				continue
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(2, 0))
+	for p in [Vector2i(25, 8), Vector2i(25, 11), Vector2i(18, 16), Vector2i(22, 4)]:
+		ground_layer.set_cell(p, 0, Vector2i(2, 0))
+
+	# NE Earthen Cliff Overlook + Wooden Stairs
+	WorldAutoTiler.place_cliff_terrace(ground_layer, Rect2i(19, 1, 7, 3), [22], true, true, true)
 
 	# Perimeter boundaries (leave W y=9..10, N x=13..14, S x=13..14 open)
 	for x in range(w):

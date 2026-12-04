@@ -50,15 +50,32 @@ func _build_tiles() -> void:
 			var is_flower: bool = ((x * 5 + y * 11) % 9 == 0)
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(1, 0) if is_flower else Vector2i(0, 0))
 
-	# West road (Farm) & East road (Guild District): y=9..10
+	# West road (Farm) & East road (Guild District): varied width & organic broken patches
 	for x in range(0, width):
 		ground_layer.set_cell(Vector2i(x, 9), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+		if x <= 4 or x >= 21 or (x >= 7 and x <= 18):
+			ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(2, 8), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(3, 8), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(22, 11), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(23, 11), 0, Vector2i(2, 0))
 
-	# North road (Scenic) & South road (Residential Village): x=12..13
+	# North road (Scenic) & South road (Residential Village): x=12..13 with subtle width variance
 	for y in range(0, height):
 		ground_layer.set_cell(Vector2i(12, y), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
+		if y != 3 and y != 16:
+			ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(11, 2), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(14, 17), 0, Vector2i(2, 0))
+
+	# Scattered broken cream stepping patches in corner meadows
+	for p in [
+		Vector2i(4, 3), Vector2i(5, 4),
+		Vector2i(21, 3), Vector2i(20, 4),
+		Vector2i(4, 16), Vector2i(6, 15),
+		Vector2i(21, 16), Vector2i(19, 15),
+	]:
+		ground_layer.set_cell(p, 0, Vector2i(2, 0))
 
 	# Circular Stone Plaza centered around the fountain (12.5, 9.5), radius ~5.8 tiles
 	var cx: float = 12.5

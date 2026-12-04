@@ -26,25 +26,40 @@ func _build_tiles() -> void:
 			var is_flower: bool = ((x * 7 + y * 5) % 10 == 0)
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(1, 0) if is_flower else Vector2i(0, 0))
 
-	# North path from Plaza (x=12..13, y=0..11)
-	for y in range(0, 12):
+	# North path from Plaza (x=12..13, y=0..10) with asymmetric widening
+	for y in range(0, 11):
 		ground_layer.set_cell(Vector2i(12, y), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
+		if y != 4:
+			ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(11, 6), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(11, 7), 0, Vector2i(2, 0))
 
-	# Main residential street going east to Market (x=6..25, y=9..10)
+	# Main residential street going east to Market (x=6..25, varied width y=8..11)
 	for x in range(6, w):
 		ground_layer.set_cell(Vector2i(x, 9), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+		if x <= 14 or x >= 17:
+			ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+	for x in range(14, 18):
+		ground_layer.set_cell(Vector2i(x, 8), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(21, 11), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(22, 11), 0, Vector2i(2, 0))
 
-	# House garden paths
+	# House garden paths & broken stepping-stone trails
 	for y in range(6, 10):
 		ground_layer.set_cell(Vector2i(6, y), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(7, y), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(18, y), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(19, y), 0, Vector2i(2, 0))
-	for y in range(10, 14):
-		ground_layer.set_cell(Vector2i(6, y), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(7, y), 0, Vector2i(2, 0))
+	# Broken path toward House 3 & Bench
+	ground_layer.set_cell(Vector2i(6, 11), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(7, 11), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(7, 13), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(15, 11), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(16, 12), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(3, 11), 0, Vector2i(2, 0))
+
+	# SW Earthen Terrace + Stairs (clear of Tree_1 and VillagerHouse_3)
+	WorldAutoTiler.place_cliff_terrace(ground_layer, Rect2i(1, 12, 4, 4), [2], true, true, true)
 
 	# Perimeter boundaries (leave N gate x=12..13, y=0 and E gate x=25, y=9..10 open)
 	for x in range(w):
