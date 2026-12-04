@@ -185,14 +185,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
 theme_override_font_sizes/font_size = 10
 text = "Dipilih: Cangkul"
-clip_text = true
+autowrap_mode = 3
 
 [node name="HarvestLabel" type="Label" parent="Root/TopLeftStack/ToolPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22, 0.42, 0.16, 1)
 theme_override_font_sizes/font_size = 8
 text = "[F] Pakai [I] Tas [V] Peta"
-clip_text = true
+autowrap_mode = 3
 
 [node name="QuestTrackerPanel" type="PanelContainer" parent="Root/TopLeftStack"]
 visible = false

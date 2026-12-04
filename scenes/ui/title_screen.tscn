@@ -1,0 +1,314 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_bg.png" id="2_title_bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/MedievalSharp.ttf" id="3_medieval_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/CinzelDecorative-Bold.ttf" id="4_cinzel_dec"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cinzel.ttf" id="5_cinzel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.08, 0.07, 0.06, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.61, 0.32, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_btn"]
+bg_color = Color(0.24, 0.18, 0.1, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.68, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_title_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(320, 180)
+emitting = true
+amount = 26
+lifetime = 6.5
+
+[node name="TitleBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 98.0
+offset_bottom = 186.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="TitleBox"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.12, 0.92)
+theme_override_colors/font_outline_color = Color(0.08, 0.15, 0.28, 0.98)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = ExtResource("3_medieval_font")
+theme_override_font_sizes/font_size = 46
+text = "Bumi Tandur"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="TitleBox"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.81, 0.54, 0.92)
+theme_override_colors/font_shadow_color = Color(0.04, 0.03, 0.02, 0.9)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 0.85)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_cinzel_dec")
+theme_override_font_sizes/font_size = 9
+text = "FANTASY  FARMING  RPG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionGlow" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 0
+offset_left = 200.0
+offset_top = 200.0
+offset_right = 440.0
+offset_bottom = 224.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MenuVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 198.0
+offset_right = 110.0
+offset_bottom = 326.0
+grow_horizontal = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="NewGameButton" type="Button" parent="MenuVBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.16, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Mulai Baru"
+flat = true
+
+[node name="ContinueButton" type="Button" parent="MenuVBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 0.98, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.16, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Lanjutkan"
+flat = true
+
+[node name="ControlsButton" type="Button" parent="MenuVBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 0.98, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.16, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Kontrol"
+flat = true
+
+[node name="AudioButton" type="Button" parent="MenuVBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 0.98, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.16, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Suara: Aktif"
+flat = true
+
+[node name="QuitButton" type="Button" parent="MenuVBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 0.98, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.16, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Keluar"
+flat = true
+
+[node name="FooterLabel" type="Label" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.86, 0.84, 0.78, 0.82)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 8
+text = "© 2026 BUMI TANDUR  •  FANTASY FARMING RPG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.03, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="ControlsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ControlsOverlay/CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="Margin" type="MarginContainer" parent="ControlsOverlay/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="ControlsOverlay/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="ControlsOverlay/CenterContainer/Panel/Margin/VBox"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.56, 1)
+theme_override_fonts/font = ExtResource("4_cinzel_dec")
+theme_override_font_sizes/font_size = 14
+text = "Panduan Kontrol"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="ControlsOverlay/CenterContainer/Panel/Margin/VBox"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.90, 0.84, 0.95)
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 9
+text = "WASD / Panah  :  Bergerak
+E / Spasi  :  Interaksi & Serang (Pedang)
+F  :  Gunakan Alat / Tanam / Siram
+1 - 6  :  Pilih Slot Hotbar
+I / Tab  :  Buka Tas & Inventaris
+V  :  Peta Dunia    |    Q  :  Jurnal Quest
+M  :  Bisukan Suara    |    Esc  :  Menu Jeda"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="ControlsOverlay/CenterContainer/Panel/Margin/VBox"]
+texture_filter = 2
+custom_minimum_size = Vector2(110, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.98, 0.92, 0.74, 1)
+theme_override_fonts/font = ExtResource("5_cinzel")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_close_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_close_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_close_btn")
+text = "Tutup"
+
+[node name="FadeRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
