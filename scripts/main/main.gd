@@ -67,8 +67,9 @@ func _ready() -> void:
 		pause_menu.load_requested.connect(_on_pause_load)
 
 		var sm: Node = get_node_or_null("/root/SaveManager")
-		if sm != null and sm.has_save():
-			pause_menu.open("Save ditemukan! Pilih Muat Save atau Lanjutkan.")
+		if sm != null and "pending_load_on_start" in sm and bool(sm.pending_load_on_start):
+			sm.pending_load_on_start = false
+			call_deferred("_on_pause_load")
 	if world_map_ui != null:
 		world_map_ui.opened.connect(_update_player_lock)
 		world_map_ui.closed.connect(_update_player_lock)
