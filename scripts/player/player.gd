@@ -12,6 +12,8 @@ const ACTION_TEX_PATH: String = "res://assets/characters/player_actions_placehol
 
 var facing_direction: Vector2 = Vector2.DOWN
 var _is_performing_action: bool = false
+var _hp_fill: ColorRect
+const HP_BAR_W: float = 20.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interactor: Interactor = $Interactor
@@ -22,8 +24,52 @@ var _is_performing_action: bool = false
 func _ready() -> void:
 	add_to_group("player")
 	_register_action_animations()
+	_setup_overhead_hp_bar()
 	if animated_sprite != null:
 		animated_sprite.animation_finished.connect(_on_animation_finished)
+
+
+func _setup_overhead_hp_bar() -> void:
+	# Slim MOBA-style overhead HP bar (22x4 px total) floating cleanly above the Player's head
+	var bar_root := Node2D.new()
+	bar_root.name = "OverheadHPBar"
+	bar_root.position = Vector2(-HP_BAR_W * 0.5 - 1.0, -30.0)
+	bar_root.z_index = 25
+
+	var bg := ColorRect.new()
+	bg.size = Vector2(HP_BAR_W + 2.0, 4.0)
+	bg.color = Color(0.10, 0.08, 0.08, 0.82)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar_root.add_child(bg)
+
+	_hp_fill = ColorRect.new()
+	_hp_fill.position = Vector2(1.0, 1.0)
+	_hp_fill.size = Vector2(HP_BAR_W, 2.0)
+	_hp_fill.color = Color(0.28, 0.86, 0.34, 1.0)
+	_hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar_root.add_child(_hp_fill)
+
+	add_child(bar_root)
+
+	if player_combat != null and player_combat.health != null:
+		var hc = player_combat.health
+		if hc.has_signal("health_changed"):
+			hc.health_changed.connect(_on_overhead_hp_changed)
+		if "current_hp" in hc and "max_hp" in hc:
+			_on_overhead_hp_changed(hc.current_hp, hc.max_hp)
+
+
+func _on_overhead_hp_changed(current: int, max_val: int) -> void:
+	if _hp_fill == null or max_val <= 0:
+		return
+	var ratio: float = clampf(float(current) / float(max_val), 0.0, 1.0)
+	_hp_fill.size.x = roundf(HP_BAR_W * ratio)
+	if ratio > 0.5:
+		_hp_fill.color = Color(0.28, 0.86, 0.34, 1.0)
+	elif ratio > 0.25:
+		_hp_fill.color = Color(0.95, 0.74, 0.18, 1.0)
+	else:
+		_hp_fill.color = Color(0.92, 0.22, 0.20, 1.0)
 
 
 func get_interactor() -> Interactor:

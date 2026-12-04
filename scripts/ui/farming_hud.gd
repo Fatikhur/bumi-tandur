@@ -5,18 +5,16 @@ extends CanvasLayer
 const PlayerFarmingScript := preload("res://scripts/player/player_farming.gd")
 const WEATHER_TEX_PATH: String = "res://assets/ui/weather_icons.png"
 
-@onready var weather_icon: TextureRect = $Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/WeatherBox/WeatherIcon
-@onready var date_label: Label = $Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol/DateLabel
-@onready var time_label: Label = $Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol/TimeLabel
-@onready var money_label: Label = $Root/TopLeftStack/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin/MoneyLabel
-@onready var hp_label: Label = $Root/TopLeftStack/WidgetPanel/Margin/VBox/HPRow/HPLabel
-@onready var hp_bar: ProgressBar = $Root/TopLeftStack/WidgetPanel/Margin/VBox/HPRow/HPBar
-@onready var tool_label: Label = $Root/TopLeftStack/ToolPanel/Margin/VBox/ToolLabel
-@onready var harvest_label: Label = $Root/TopLeftStack/ToolPanel/Margin/VBox/HarvestLabel
+@onready var weather_icon: TextureRect = $Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/WeatherBox/WeatherIcon
+@onready var date_label: Label = $Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/DateCol/DateLabel
+@onready var time_label: Label = $Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/DateCol/TimeLabel
+@onready var money_label: Label = $Root/TopRightStack/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin/MoneyLabel
+@onready var tool_label: Label = $Root/BottomToolStrip/Margin/HBox/ToolLabel
+@onready var harvest_label: Label = $Root/BottomToolStrip/Margin/HBox/HarvestLabel
 @onready var area_banner: PanelContainer = $Root/AreaBanner
 @onready var area_label: Label = $Root/AreaBanner/Margin/AreaLabel
-@onready var quest_tracker_panel: PanelContainer = $Root/TopLeftStack/QuestTrackerPanel
-@onready var quest_list_vbox: VBoxContainer = $Root/TopLeftStack/QuestTrackerPanel/Margin/VBox/ListVBox
+@onready var quest_tracker_panel: PanelContainer = $Root/TopRightStack/QuestTrackerPanel
+@onready var quest_list_vbox: VBoxContainer = $Root/TopRightStack/QuestTrackerPanel/Margin/VBox/ListVBox
 
 var _weather_tex: Texture2D
 var _banner_tween: Tween
@@ -57,28 +55,16 @@ func _ready() -> void:
 	_refresh_money()
 
 	_refresh_selected_item()
-	harvest_label.text = "[F] Pakai [I] Tas [V] Peta"
+	harvest_label.text = "[F] Pakai • [I] Tas • [V] Peta"
 
 
 func bind_farming(_player_farming: PlayerFarmingScript) -> void:
 	_refresh_selected_item()
 
 
-func bind_health(health_comp: Node) -> void:
-	if health_comp == null:
-		return
-	if health_comp.has_signal("health_changed"):
-		health_comp.health_changed.connect(_on_player_health_changed)
-	if "current_hp" in health_comp and "max_hp" in health_comp:
-		_on_player_health_changed(health_comp.current_hp, health_comp.max_hp)
-
-
-func _on_player_health_changed(current: int, max_val: int) -> void:
-	if hp_label != null:
-		hp_label.text = "HP %d/%d" % [current, max_val]
-	if hp_bar != null:
-		hp_bar.max_value = max_val
-		hp_bar.value = current
+func bind_health(_health_comp: Node) -> void:
+	# HP bar is now displayed cleanly as a slim MOBA-style bar above the Player's head!
+	pass
 
 
 func show_area_banner(area_name: String) -> void:
@@ -100,11 +86,11 @@ func _refresh_selected_item() -> void:
 		return
 	var item = inv.get_selected_item()
 	if item == null:
-		tool_label.text = "Slot %d: (Kosong)" % (inv.selected_hotbar_index + 1)
+		tool_label.text = "Slot %d" % (inv.selected_hotbar_index + 1)
 	else:
 		var slot_data: Dictionary = inv.get_selected_slot()
 		var qty: int = slot_data["quantity"]
-		tool_label.text = "Dipilih: %s (x%d)" % [item.item_name, qty] if qty > 1 else "Dipilih: %s" % item.item_name
+		tool_label.text = "%s (x%d)" % [item.item_name, qty] if qty > 1 else item.item_name
 
 
 func _refresh_weather() -> void:
@@ -120,7 +106,7 @@ func _refresh_weather() -> void:
 func _refresh_money() -> void:
 	var econ: Node = get_node_or_null("/root/EconomyManager")
 	if econ != null and money_label != null:
-		money_label.text = "G   %d" % econ.money
+		money_label.text = "G %d" % econ.money
 
 
 func _on_time_or_date_changed(_hour: int, _minute: int) -> void:
@@ -138,7 +124,7 @@ func _refresh_date_time() -> void:
 		return
 	var s_data = tm.get_current_season_data()
 	var s_name: String = s_data.display_name if s_data != null else "Spring"
-	date_label.text = "%s • Hari %d" % [s_name, tm.current_day]
+	date_label.text = "%s • Hr %d" % [s_name, tm.current_day]
 	time_label.text = "%s • Th %d" % [tm.get_formatted_time(), tm.current_year]
 
 
@@ -146,12 +132,12 @@ func _on_crop_harvested(crop_data: Resource) -> void:
 	var crop_name: String = "Tanaman"
 	if crop_data != null and "crop_name" in crop_data:
 		crop_name = crop_data.crop_name
-	harvest_label.add_theme_color_override("font_color", Color(0.2, 0.45, 0.16, 1))
+	harvest_label.add_theme_color_override("font_color", Color(0.56, 0.96, 0.56, 1))
 	harvest_label.text = "Panen: +1 %s" % crop_name
 
 
 func _on_action_rejected(reason: String) -> void:
-	harvest_label.add_theme_color_override("font_color", Color(0.72, 0.16, 0.12, 1))
+	harvest_label.add_theme_color_override("font_color", Color(1.0, 0.56, 0.50, 1))
 	harvest_label.text = reason
 
 
