@@ -191,13 +191,22 @@ func _build_terrain_texture(world_node: Node, scene_path: String) -> void:
 				elif base_atlas == Vector2i(0, 0) or base_atlas == Vector2i(3, 0):
 					col = Color(0.66, 0.48, 0.3, 1.0)
 			else:
-				if base_atlas == Vector2i(0, 1):
+				col = Color(0.28, 0.56, 0.24, 1.0)
+				if base_atlas in [Vector2i(0, 1), Vector2i(4, 1), Vector2i(5, 1), Vector2i(6, 1), Vector2i(7, 0), Vector2i(5, 20), Vector2i(3, 23), Vector2i(4, 23), Vector2i(5, 23)] or base_atlas.y in [4, 5]:
 					col = Color(0.24, 0.56, 0.82, 1.0)
-				elif base_atlas == Vector2i(2, 0) or base_atlas == Vector2i(3, 0):
-					col = Color(0.76, 0.56, 0.32, 1.0)
-				elif base_atlas == Vector2i(3, 1):
+				elif base_atlas in [Vector2i(2, 0), Vector2i(7, 1), Vector2i(0, 23)] or base_atlas.y in [2, 3] or (base_atlas.y >= 13 and base_atlas.y <= 18):
+					col = Color(0.54, 0.42, 0.31, 1.0)
+				elif base_atlas == Vector2i(3, 0) or base_atlas.y in [8, 9]:
+					col = Color(0.45, 0.32, 0.22, 1.0)
+				elif base_atlas == Vector2i(3, 1) or base_atlas.y in [10, 11, 12]:
 					col = Color(0.58, 0.56, 0.54, 1.0)
-				elif base_atlas == Vector2i(1, 0):
+				elif base_atlas.y == 19 or base_atlas.y == 20:
+					col = Color(0.32, 0.36, 0.40, 1.0)
+				elif base_atlas in [Vector2i(1, 22), Vector2i(2, 22), Vector2i(3, 22)]:
+					col = Color(0.65, 0.45, 0.25, 1.0)
+				elif base_atlas.y == 21 or base_atlas.y == 22:
+					col = Color(0.41, 0.30, 0.20, 1.0)
+				elif base_atlas in [Vector2i(1, 0), Vector2i(1, 23), Vector2i(2, 23)]:
 					col = Color(0.32, 0.62, 0.26, 1.0)
 				if is_wall:
 					col = Color(0.22, 0.28, 0.22, 1.0) if ("dungeon" in scene_path) else Color(0.20, 0.36, 0.16, 1.0)

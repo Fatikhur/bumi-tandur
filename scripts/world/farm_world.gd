@@ -15,7 +15,7 @@ var _petals: CPUParticles2D
 
 
 func _ready() -> void:
-	_open_village_gate()
+	_sculpt_farm_landscape()
 	WorldAutoTiler.apply(ground_layer, boundary_layer)
 	ForestBorder.apply(self, ground_layer, boundary_layer)
 	_setup_village_gate_visual()
@@ -45,15 +45,62 @@ func _setup_petals() -> void:
 	add_child(_petals)
 
 
-func _open_village_gate() -> void:
+func _sculpt_farm_landscape() -> void:
 	if boundary_layer != null:
 		boundary_layer.erase_cell(Vector2i(27, 10))
 		boundary_layer.erase_cell(Vector2i(27, 11))
-	if ground_layer != null:
-		ground_layer.set_cell(Vector2i(26, 10), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(26, 11), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(27, 10), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(27, 11), 0, Vector2i(2, 0))
+	if ground_layer == null:
+		return
+
+	# Clear old straight road tiles back to clean meadow grass before sculpting organic cream paths
+	for y in range(6, 12):
+		for x in range(7, 28):
+			if x >= 10 and x <= 15 and y >= 6 and y <= 9:
+				continue # Keep FarmPlot soil
+			var is_flower: bool = ((x * 5 + y * 7) % 13 == 0)
+			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(1, 0) if is_flower else Vector2i(0, 0))
+
+	# Porch & house path (wider by door, narrowing & weaving gently past FarmPlot)
+	for x in range(6, 9):
+		ground_layer.set_cell(Vector2i(x, 6), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(x, 7), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(7, 8), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(8, 8), 0, Vector2i(2, 0))
+	for x in range(6, 9):
+		ground_layer.set_cell(Vector2i(x, 9), 0, Vector2i(2, 0))
+	for x in range(7, 15):
+		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+		if x <= 12:
+			ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
+	# Gentle dip and varied width heading east toward VillagePortal
+	for x in range(15, 19):
+		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
+		if x <= 17:
+			ground_layer.set_cell(Vector2i(x, 12), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(16, 10), 0, Vector2i(2, 0))
+	for x in range(18, 22):
+		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(19, 11), 0, Vector2i(2, 0))
+	# Broken 1-tile stepping gap near x=22 before widening at gate x=23..27
+	for x in range(23, 28):
+		ground_layer.set_cell(Vector2i(x, 10), 0, Vector2i(2, 0))
+		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(22, 11), 0, Vector2i(2, 0))
+
+	# Detached / broken cream stepping patches (jalan terputus) toward pond & cliffs
+	var patches: Array[Vector2i] = [
+		Vector2i(17, 14), Vector2i(18, 14),
+		Vector2i(12, 13), Vector2i(13, 13),
+		Vector2i(5, 11), Vector2i(4, 12),
+		Vector2i(15, 4), Vector2i(20, 4), Vector2i(21, 4),
+		Vector2i(4, 5),
+	]
+	for p in patches:
+		ground_layer.set_cell(p, 0, Vector2i(2, 0))
+
+	# Elevated Earthen Cliff Terraces + Wooden Stairs (kontur daratan bertingkat)
+	WorldAutoTiler.place_cliff_terrace(ground_layer, Rect2i(17, 1, 9, 3), [20, 21], true, true, true)
+	WorldAutoTiler.place_cliff_terrace(ground_layer, Rect2i(2, 13, 6, 4), [4], true, true, true)
 
 
 func _setup_village_gate_visual() -> void:

@@ -10,6 +10,13 @@ const SAVE_PATH: String = "user://save_bumi_tandur.json"
 var opened_chests: Array[String] = []
 var defeated_monsters: Array[String] = []
 var mined_nodes: Array[String] = []
+var pending_load_on_start: bool = false
+
+
+func reset_for_new_game() -> void:
+	opened_chests.clear()
+	defeated_monsters.clear()
+	mined_nodes.clear()
 
 
 func _ready() -> void:

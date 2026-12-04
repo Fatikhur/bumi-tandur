@@ -20,6 +20,7 @@ func _ready() -> void:
 	_build_tiles()
 	WorldAutoTiler.apply(ground_layer, boundary_layer)
 	ForestBorder.apply(self, ground_layer, boundary_layer)
+	_extend_river_beyond_border()
 	_setup_area_gates()
 	_setup_mist()
 	var tm: Node = get_node_or_null("/root/TimeManager")
@@ -29,14 +30,8 @@ func _ready() -> void:
 
 
 func _setup_area_gates() -> void:
-	if ground_layer != null:
-		for y in range(22, 26):
-			ground_layer.set_cell(Vector2i(15, y), 0, Vector2i(2, 0))
-			ground_layer.set_cell(Vector2i(16, y), 0, Vector2i(2, 0))
-		WorldAutoTiler.apply(ground_layer, null)
-
 	_add_gate("VillageGate", Vector2(256, 330), "res://assets/environment/village_gate_h.png", true, false)
-	_add_cave_entrance("DungeonGate", Vector2(516, 76), "res://assets/environment/dungeon_cave_east.png", CaveEntranceScript.MouthDirection.EAST_MOUTH)
+	_add_cave_entrance("DungeonGate", Vector2(516, 60), "res://assets/environment/dungeon_cave_east.png", CaveEntranceScript.MouthDirection.EAST_MOUTH)
 
 
 func _add_cave_entrance(cave_name: String, pos: Vector2, tex_path: String, dir: CaveEntranceScript.MouthDirection) -> void:
@@ -115,30 +110,67 @@ func _build_tiles() -> void:
 		for x in range(9, 13):
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 1))
 
-	# Wooden bridge crossing over river (x=20..21, y=7..9) -> walkable dirt under bridge sprite
-	for y in range(7, 10):
+	# Wooden bridge crossing over river & north rocky bank (x=20..21, y=6..9) -> walkable cream path under bridge sprite
+	for y in range(6, 10):
 		ground_layer.set_cell(Vector2i(20, y), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(21, y), 0, Vector2i(2, 0))
 
-	# South road from VillageWorld (x=15..16, y=11..21)
-	for y in range(11, h):
+	# South road from VillageWorld (x=15..16, y=18..21) meandering organically toward bridge
+	for y in range(18, h):
 		ground_layer.set_cell(Vector2i(15, y), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(16, y), 0, Vector2i(2, 0))
-
-	# Riverside path to waterfall fishing spot & bridge
-	for x in range(9, 23):
-		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
+	for y in range(15, 18):
+		for x in range(14, 17):
+			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(2, 0))
+	# Weave northeast toward bridge with varying width
+	for x in range(15, 18):
+		ground_layer.set_cell(Vector2i(x, 14), 0, Vector2i(2, 0))
+	for x in range(16, 20):
+		ground_layer.set_cell(Vector2i(x, 13), 0, Vector2i(2, 0))
+	for x in range(17, 22):
 		ground_layer.set_cell(Vector2i(x, 12), 0, Vector2i(2, 0))
-	for y in range(10, 12):
-		ground_layer.set_cell(Vector2i(20, y), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(21, y), 0, Vector2i(2, 0))
+	for x in range(19, 22):
+		ground_layer.set_cell(Vector2i(x, 11), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(20, 10), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(21, 10), 0, Vector2i(2, 0))
 
-	# North bank path from bridge east to DungeonWorld (x=20..31, y=5..6)
-	for x in range(20, w):
+	# Broken / stepping-stone trail west toward ScenicBench & waterfall pool (jalan terputus)
+	ground_layer.set_cell(Vector2i(13, 13), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(12, 12), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(11, 12), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(9, 12), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(8, 12), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(7, 13), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(10, 15), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(18, 16), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(23, 12), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(24, 13), 0, Vector2i(2, 0))
+
+	# North bank path from bridge (y=5) meandering east to DungeonWorld (x=20..31, y=4..5)
+	ground_layer.set_cell(Vector2i(20, 5), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(21, 5), 0, Vector2i(2, 0))
+	for x in range(20, 23):
+		ground_layer.set_cell(Vector2i(x, 4), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(22, 5), 0, Vector2i(2, 0))
+	for x in range(23, 27):
+		ground_layer.set_cell(Vector2i(x, 4), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(25, 5), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(26, 5), 0, Vector2i(2, 0))
+	for x in range(28, w):
+		ground_layer.set_cell(Vector2i(x, 4), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(x, 5), 0, Vector2i(2, 0))
-		ground_layer.set_cell(Vector2i(x, 6), 0, Vector2i(2, 0))
+	# Broken cream stepping patches on north bank & below stairs
+	ground_layer.set_cell(Vector2i(18, 4), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(20, 3), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(21, 3), 0, Vector2i(2, 0))
+	ground_layer.set_cell(Vector2i(3, 3), 0, Vector2i(2, 0))
 
-	# Perimeter boundaries (leave waterfall top x=9..12 y=0, south gate x=15..16 y=21, east gate x=31 y=5..6, and river y=7..9 open)
+	# Elevated Earthen Terraces + Wooden Stairs (kontur daratan bertingkat)
+	WorldAutoTiler.place_cliff_terrace(ground_layer, Rect2i(1, 0, 6, 3), [5], false, true, true)
+	WorldAutoTiler.place_cliff_terrace(ground_layer, Rect2i(17, 0, 10, 3), [20, 21], false, true, true)
+	WorldAutoTiler.place_cliff_terrace(ground_layer, Rect2i(23, 16, 7, 4), [26], true, true, true)
+
+	# Perimeter boundaries (leave waterfall top x=9..12 y=0, south gate x=15..16 y=21, east gate x=31 y=4..5, and river y=7..9 open)
 	for x in range(w):
 		if x < 9 or x > 12:
 			boundary_layer.set_cell(Vector2i(x, 0), 0, Vector2i(2, 1))
@@ -147,8 +179,17 @@ func _build_tiles() -> void:
 	for y in range(1, h - 1):
 		if y < 7 or y > 9:
 			boundary_layer.set_cell(Vector2i(0, y), 0, Vector2i(2, 1))
-		if (y != 5 and y != 6) and (y < 7 or y > 9):
+		if (y != 4 and y != 5) and (y < 7 or y > 9):
 			boundary_layer.set_cell(Vector2i(w - 1, y), 0, Vector2i(2, 1))
+
+
+func _extend_river_beyond_border() -> void:
+	for x in [-5, -4, -3, -2, -1, 32, 33, 34, 35, 36]:
+		ground_layer.set_cell(Vector2i(x, 6), 0, WorldAutoTiler.ATLAS_BANK_N)
+		ground_layer.set_cell(Vector2i(x, 7), 0, WorldAutoTiler.ATLAS_WATER_A)
+		ground_layer.set_cell(Vector2i(x, 8), 0, WorldAutoTiler.ATLAS_WATER_CALM)
+		ground_layer.set_cell(Vector2i(x, 9), 0, WorldAutoTiler.ATLAS_WATER_A)
+		ground_layer.set_cell(Vector2i(x, 10), 0, WorldAutoTiler.ATLAS_BANK_S)
 
 
 func _apply_season_tint() -> void:
