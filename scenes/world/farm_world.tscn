@@ -99,7 +99,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_fapkj")
 
 [node name="Tree_3" type="StaticBody2D" parent="BuildingsAndProps" unique_id=388087540]
-position = Vector2(368, 64)
+position = Vector2(368, 44)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_3" unique_id=23097053]
 texture = ExtResource("3_tree_tex")

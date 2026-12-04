@@ -13,7 +13,7 @@
 size = Vector2(64, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge_rail"]
-size = Vector2(4, 48)
+size = Vector2(4, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
 size = Vector2(22, 12)
@@ -64,10 +64,10 @@ tile_set = ExtResource("2_tileset")
 
 [node name="WoodenBridge" type="Sprite2D" parent="."]
 z_index = -2
-position = Vector2(336, 136)
+position = Vector2(336, 128)
 texture = ExtResource("4_scenic_props")
 region_enabled = true
-region_rect = Rect2(128, 0, 32, 48)
+region_rect = Rect2(128, 0, 32, 64)
 
 [node name="BridgeRailLeft" type="StaticBody2D" parent="WoodenBridge"]
 position = Vector2(-15, 0)
@@ -134,7 +134,7 @@ position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_interact")
 
 [node name="CaveSign" type="StaticBody2D" parent="Props"]
-position = Vector2(456, 72)
+position = Vector2(456, 56)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/CaveSign"]
 texture = ExtResource("6_village_props")
@@ -183,7 +183,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_rock")
 
 [node name="Tree_1" type="StaticBody2D" parent="Props"]
-position = Vector2(64, 96)
+position = Vector2(48, 84)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Tree_1"]
 texture = ExtResource("5_tree_tex")
@@ -216,7 +216,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_tree")
 
 [node name="Tree_4" type="StaticBody2D" parent="Props"]
-position = Vector2(360, 56)
+position = Vector2(368, 48)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Tree_4"]
 texture = ExtResource("5_tree_tex")
@@ -269,7 +269,7 @@ auto_trigger = true
 shape = SubResource("RectangleShape2D_gate_h")
 
 [node name="DungeonPortal" type="Area2D" parent="."]
-position = Vector2(504, 96)
+position = Vector2(504, 80)
 script = ExtResource("3_door_portal")
 target_scene_path = "res://scenes/world/dungeon_world.tscn"
 target_spawn_name = "FromScenicSpawn"
@@ -282,7 +282,7 @@ shape = SubResource("RectangleShape2D_gate_v")
 position = Vector2(256, 312)
 
 [node name="FromDungeonSpawn" type="Marker2D" parent="."]
-position = Vector2(472, 96)
+position = Vector2(472, 80)
 
 [editable path="RiverFishingSpot"]
 [editable path="WestRiverFishingSpot"]
