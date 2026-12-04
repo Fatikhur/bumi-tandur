@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/village_world.gd" id="1_village_script"]
 [ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/npc/bu_sari.tres" id="7_bu_sari"]
 [ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="8_village_props"]
 [ext_resource type="Texture2D" path="res://assets/environment/plaza_garden_props.png" id="9_garden_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/plaza_fountain.png" id="10_fountain_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(12, 8)
@@ -37,6 +38,9 @@ size = Vector2(8, 6)
 [sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
 radius = 14.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_fountain_interact"]
+radius = 48.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_v"]
 size = Vector2(16, 32)
 
@@ -64,14 +68,12 @@ y_sort_enabled = true
 position = Vector2(208, 160)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/PlazaFountain"]
-texture = ExtResource("8_village_props")
+texture_filter = 1
+texture = ExtResource("10_fountain_tex")
 offset = Vector2(0, -14)
-region_enabled = true
-region_rect = Rect2(0, 0, 48, 48)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/PlazaFountain"]
-position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_fountain")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BuildingsAndProps/PlazaFountain"]
+polygon = PackedVector2Array(-42, -10, -34, -24, -18, -32, 18, -32, 34, -24, 42, -10, 42, 8, 32, 22, 14, 30, -14, 30, -32, 22, -42, 8)
 
 [node name="Interactable" type="Area2D" parent="BuildingsAndProps/PlazaFountain"]
 script = ExtResource("4_signpost")
@@ -81,7 +83,7 @@ prompt_text = "Periksa Air Mancur"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/PlazaFountain/Interactable"]
 position = Vector2(0, -2)
-shape = SubResource("CircleShape2D_interact")
+shape = SubResource("CircleShape2D_fountain_interact")
 
 [node name="PlazaBench_1" type="StaticBody2D" parent="BuildingsAndProps"]
 position = Vector2(160, 108)
@@ -519,7 +521,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_tree")
 
 [node name="BuSari" parent="BuildingsAndProps" instance=ExtResource("6_npc_scene")]
-position = Vector2(160, 160)
+position = Vector2(148, 160)
 npc_data = ExtResource("7_bu_sari")
 wander_radius = 24.0
 
