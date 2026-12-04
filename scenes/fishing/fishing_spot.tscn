@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/fishing/fishing_spot.gd" id="1_fishing_spot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pond_shore"]
-size = Vector2(82, 66)
+size = Vector2(128, 98)
 
 [node name="FishingSpot" type="Area2D"]
 script = ExtResource("1_fishing_spot")
