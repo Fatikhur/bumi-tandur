@@ -5,6 +5,7 @@ extends RefCounted
 ## mixed sunlit oaks, evergreen pines, and mossy limestone boulders outside the
 ## playable area — never covering houses, signs, or gameplay components!
 
+const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 const PROPS_TEX_PATH: String = "res://assets/environment/forest_props.png"
 const TREE_TEX_PATH: String = "res://assets/environment/tree_placeholder.png"
 const TILE_SIZE: int = 16
@@ -65,7 +66,7 @@ static func apply(world: Node2D, ground_layer: TileMapLayer, boundary_layer: Til
 
 	world.add_child(collision_body)
 
-	# 3. Extend lush meadow grass ground 5 tiles outward on all 4 sides (zero grey void!)
+	# 3. Extend lush meadow grass AND open gate roads 5 tiles outward on all 4 sides (zero grey void & seamless roads!)
 	for y in range(min_y - PAD_TILES, max_y + PAD_TILES + 1):
 		for x in range(min_x - PAD_TILES, max_x + PAD_TILES + 1):
 			if x >= min_x and x <= max_x and y >= min_y and y <= max_y:
@@ -73,6 +74,28 @@ static func apply(world: Node2D, ground_layer: TileMapLayer, boundary_layer: Til
 			var h: int = posmod(x * 11 + y * 17, 12)
 			var grass_atlas: Vector2i = Vector2i(1, 0) if h == 0 else (Vector2i(5, 0) if h in [2, 7] else (Vector2i(4, 0) if h < 6 else Vector2i(0, 0)))
 			ground_layer.set_cell(Vector2i(x, y), 0, grass_atlas)
+
+	var extended_dirt: bool = false
+	for gate in open_gates:
+		var gcoord: Vector2i = ground_layer.get_cell_atlas_coords(gate)
+		if not WorldAutoTiler._is_dirt_coord(gcoord):
+			continue
+		extended_dirt = true
+		if gate.x == min_x:
+			for step in range(1, PAD_TILES + 1):
+				ground_layer.set_cell(Vector2i(min_x - step, gate.y), 0, Vector2i(2, 0))
+		elif gate.x == max_x:
+			for step in range(1, PAD_TILES + 1):
+				ground_layer.set_cell(Vector2i(max_x + step, gate.y), 0, Vector2i(2, 0))
+		if gate.y == min_y:
+			for step in range(1, PAD_TILES + 1):
+				ground_layer.set_cell(Vector2i(gate.x, min_y - step), 0, Vector2i(2, 0))
+		elif gate.y == max_y:
+			for step in range(1, PAD_TILES + 1):
+				ground_layer.set_cell(Vector2i(gate.x, max_y + step), 0, Vector2i(2, 0))
+
+	if extended_dirt:
+		WorldAutoTiler.autotile_dirt_cells(ground_layer)
 
 	# 4. Load diverse woodland props (0=Sunlit Oak, 1=Pine, 2=Mossy Boulders, 3=Wildflowers)
 	var props_tex: Texture2D = load(PROPS_TEX_PATH) as Texture2D
@@ -151,7 +174,7 @@ static func apply(world: Node2D, ground_layer: TileMapLayer, boundary_layer: Til
 				and pos.y > safe_min_y
 				and pos.y < safe_max_y
 			)
-			if not inside_safe and not _near_open_gate(pos, open_gates):
+			if not inside_safe and not _near_open_gate(pos, open_gates, base_rect):
 				var sp := Sprite2D.new()
 				var dist_out: float = _distance_outside_rect(pos, safe_min_x, safe_max_x, safe_min_y, safe_max_y)
 				var pick: int = h % 10
@@ -228,11 +251,23 @@ static func _is_walkable_gate(ground_layer: TileMapLayer, boundary_layer: TileMa
 	return ground_layer.get_cell_source_id(cell) != -1
 
 
-static func _near_open_gate(pos: Vector2, open_gates: Array[Vector2i]) -> bool:
+static func _near_open_gate(pos: Vector2, open_gates: Array[Vector2i], base_rect: Rect2i) -> bool:
+	var min_x: int = base_rect.position.x
+	var max_x: int = base_rect.position.x + base_rect.size.x - 1
+	var min_y: int = base_rect.position.y
+	var max_y: int = base_rect.position.y + base_rect.size.y - 1
 	for gate in open_gates:
 		var gx: float = float(gate.x * TILE_SIZE + TILE_SIZE * 0.5)
 		var gy: float = float(gate.y * TILE_SIZE + TILE_SIZE * 0.5)
 		if absf(pos.x - gx) < 28.0 and absf(pos.y - gy) < 24.0:
+			return true
+		if gate.x == min_x and pos.x <= gx and absf(pos.y - gy) < 22.0:
+			return true
+		if gate.x == max_x and pos.x >= gx and absf(pos.y - gy) < 22.0:
+			return true
+		if gate.y == min_y and pos.y <= gy and absf(pos.x - gx) < 22.0:
+			return true
+		if gate.y == max_y and pos.y >= gy and absf(pos.x - gx) < 22.0:
 			return true
 	return false
 

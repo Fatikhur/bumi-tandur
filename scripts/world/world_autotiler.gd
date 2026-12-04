@@ -237,45 +237,23 @@ static func _is_grass_coord(coord: Vector2i) -> bool:
 	)
 
 
-static func _process_ground(layer: TileMapLayer) -> void:
-	var cells: Array[Vector2i] = layer.get_used_cells()
+static func autotile_dirt_cells(layer: TileMapLayer) -> void:
+	if layer == null:
+		return
 	var dirt_set: Dictionary = {}
-	var farm_set: Dictionary = {}
 	var cobble_set: Dictionary = {}
-	var grass_cells: Array[Vector2i] = []
-
-	for cell in cells:
+	for cell in layer.get_used_cells():
 		var coord: Vector2i = layer.get_cell_atlas_coords(cell)
 		if _is_dirt_coord(coord):
 			dirt_set[cell] = true
-		elif _is_farm_soil_coord(coord):
-			farm_set[cell] = true
 		elif _is_cobble_coord(coord):
 			cobble_set[cell] = true
-		elif coord == ATLAS_GRASS_A:
-			grass_cells.append(cell)
-		elif coord == ATLAS_FLOWER:
-			# Vary wildflower styles across the meadow
-			var fh: int = posmod(cell.x * 5 + cell.y * 13, 3)
-			if fh == 1:
-				layer.set_cell(cell, 0, ATLAS_FLOWER_GOLD)
-			elif fh == 2:
-				layer.set_cell(cell, 0, ATLAS_FLOWER_DAISY)
+	if not dirt_set.is_empty():
+		_apply_dirt_blob(layer, dirt_set, cobble_set)
 
-	# 1. Vary plain grass into calm meadow variants (tufts, tall grass clumps, clover)
-	for cell in grass_cells:
-		var h: int = posmod(cell.x * 11 + cell.y * 17 + cell.x * cell.y * 3, 18)
-		if h == 0 or h == 11:
-			layer.set_cell(cell, 0, ATLAS_TALL_GRASS)
-		elif h == 2 or h == 7 or h == 14:
-			layer.set_cell(cell, 0, ATLAS_GRASS_B)
-		elif h == 4:
-			layer.set_cell(cell, 0, ATLAS_GRASS_D)
 
+static func _apply_dirt_blob(layer: TileMapLayer, dirt_set: Dictionary, cobble_set: Dictionary) -> void:
 	var used_rect: Rect2i = layer.get_used_rect()
-
-	# 2. Apply 47-tile blob auto-tile transitions to Cream Dirt paths!
-	# Treat adjacent cobblestone and map-edge gates as connected for smooth rounded junctions.
 	for raw_cell in dirt_set.keys():
 		var cell: Vector2i = raw_cell
 		var n: Vector2i = cell + Vector2i(0, -1)
@@ -315,6 +293,47 @@ static func _process_ground(layer: TileMapLayer) -> void:
 		else:
 			var atlas: Vector2i = CREAM_BLOB_MAP.get(mask, ATLAS_DIRT)
 			layer.set_cell(cell, 0, atlas)
+
+
+static func _process_ground(layer: TileMapLayer) -> void:
+	var cells: Array[Vector2i] = layer.get_used_cells()
+	var dirt_set: Dictionary = {}
+	var farm_set: Dictionary = {}
+	var cobble_set: Dictionary = {}
+	var grass_cells: Array[Vector2i] = []
+
+	for cell in cells:
+		var coord: Vector2i = layer.get_cell_atlas_coords(cell)
+		if _is_dirt_coord(coord):
+			dirt_set[cell] = true
+		elif _is_farm_soil_coord(coord):
+			farm_set[cell] = true
+		elif _is_cobble_coord(coord):
+			cobble_set[cell] = true
+		elif coord == ATLAS_GRASS_A:
+			grass_cells.append(cell)
+		elif coord == ATLAS_FLOWER:
+			# Vary wildflower styles across the meadow
+			var fh: int = posmod(cell.x * 5 + cell.y * 13, 3)
+			if fh == 1:
+				layer.set_cell(cell, 0, ATLAS_FLOWER_GOLD)
+			elif fh == 2:
+				layer.set_cell(cell, 0, ATLAS_FLOWER_DAISY)
+
+	# 1. Vary plain grass into calm meadow variants (tufts, tall grass clumps, clover)
+	for cell in grass_cells:
+		var h: int = posmod(cell.x * 11 + cell.y * 17 + cell.x * cell.y * 3, 18)
+		if h == 0 or h == 11:
+			layer.set_cell(cell, 0, ATLAS_TALL_GRASS)
+		elif h == 2 or h == 7 or h == 14:
+			layer.set_cell(cell, 0, ATLAS_GRASS_B)
+		elif h == 4:
+			layer.set_cell(cell, 0, ATLAS_GRASS_D)
+
+	var used_rect: Rect2i = layer.get_used_rect()
+
+	# 2. Apply 47-tile blob auto-tile transitions to Cream/Dirt paths!
+	_apply_dirt_blob(layer, dirt_set, cobble_set)
 
 	# 3. Apply 4-bit cardinal auto-tile transitions to fertile farmable soil area
 	for raw_cell in farm_set.keys():

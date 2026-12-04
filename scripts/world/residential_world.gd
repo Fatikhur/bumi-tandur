@@ -2,6 +2,7 @@ extends Node2D
 ## Residential Village area (Perumahan Desa) south of Plaza and west of Market District.
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
+const ForestBorder := preload("res://scripts/world/forest_border.gd")
 
 @onready var ground_layer: TileMapLayer = $GroundLayer
 @onready var boundary_layer: TileMapLayer = $BoundaryLayer
@@ -11,6 +12,7 @@ const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 func _ready() -> void:
 	_build_tiles()
 	WorldAutoTiler.apply(ground_layer, boundary_layer)
+	ForestBorder.apply(self, ground_layer, boundary_layer)
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.season_changed.connect(func(_s: String) -> void: _apply_season_tint())
