@@ -25,7 +25,7 @@ y_sort_enabled = true
 [node name="FarmWorld" parent="WorldContainer" unique_id=825291599 instance=ExtResource("2_farm_world")]
 
 [node name="Player" parent="." unique_id=544006016 instance=ExtResource("3_player_scene")]
-position = Vector2(120, 104)
+position = Vector2(136, 136)
 
 [node name="InteractionPrompt" parent="." unique_id=647644962 instance=ExtResource("4_prompt_scene")]
 
