@@ -1,7 +1,7 @@
 extends Sprite2D
 ## Displays a 32x32 prop slice from interior_props.png safely.
 
-const PROPS_TEX_PATH: String = "res://assets/environment/interior_props.png"
+const PROPS_TEX_PATH: String = "res://assets/environment/farm/interior_props.png"
 
 @export var prop_index: int = 0
 

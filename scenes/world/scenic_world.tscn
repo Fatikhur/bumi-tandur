@@ -1,11 +1,11 @@
 [gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/scenic_world.gd" id="1_scenic_script"]
-[ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
+[ext_resource type="TileSet" path="res://assets/environment/shared/world_tileset.tres" id="2_tileset"]
 [ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="3_door_portal"]
-[ext_resource type="Texture2D" path="res://assets/environment/scenic_props.png" id="4_scenic_props"]
-[ext_resource type="Texture2D" path="res://assets/environment/tree_placeholder.png" id="5_tree_tex"]
-[ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="6_village_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/scenic/scenic_props.png" id="4_scenic_props"]
+[ext_resource type="Texture2D" path="res://assets/environment/shared/tree_placeholder.png" id="5_tree_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/village/village_props.png" id="6_village_props"]
 [ext_resource type="Script" path="res://scripts/world/signpost.gd" id="7_signpost"]
 [ext_resource type="PackedScene" path="res://scenes/fishing/fishing_spot.tscn" id="8_fishing_spot"]
 

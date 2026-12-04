@@ -3,7 +3,7 @@ extends Sprite2D
 ## Displays a named fantasy prop slice from guild_interior_props.png using
 ## static region definitions for clean, reusable scene composition.
 
-const PROPS_TEX_PATH: String = "res://assets/environment/guild_interior_props.png"
+const PROPS_TEX_PATH: String = "res://assets/environment/guild/guild_interior_props.png"
 
 const PROP_REGIONS: Dictionary = {
 	&"reception_counter": Rect2(0, 0, 64, 36),

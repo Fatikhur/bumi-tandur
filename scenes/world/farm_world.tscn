@@ -1,8 +1,8 @@
 [gd_scene load_steps=15 format=4]
 
-[ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="1_tileset"]
-[ext_resource type="Texture2D" path="res://assets/environment/house_placeholder.png" id="2_house_tex"]
-[ext_resource type="Texture2D" path="res://assets/environment/tree_placeholder.png" id="3_tree_tex"]
+[ext_resource type="TileSet" path="res://assets/environment/shared/world_tileset.tres" id="1_tileset"]
+[ext_resource type="Texture2D" path="res://assets/environment/farm/house_placeholder.png" id="2_house_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/shared/tree_placeholder.png" id="3_tree_tex"]
 [ext_resource type="Script" path="res://scripts/world/signpost.gd" id="4_signpost_script"]
 [ext_resource type="PackedScene" path="res://scenes/farming/farm_plot.tscn" id="5_farm_plot"]
 [ext_resource type="Script" path="res://scripts/world/farm_world.gd" id="6_farm_world_script"]
