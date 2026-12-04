@@ -181,7 +181,13 @@ func _build_terrain_texture(world_node: Node, scene_path: String) -> void:
 				if is_wall:
 					col = Color(0.32, 0.22, 0.14, 1.0)
 				elif base_atlas == Vector2i(2, 0):
-					col = Color(0.72, 0.34, 0.28, 1.0)
+					col = Color(0.72, 0.24, 0.24, 1.0)
+				elif base_atlas == Vector2i(2, 1):
+					col = Color(0.20, 0.34, 0.62, 1.0)
+				elif base_atlas == Vector2i(0, 1):
+					col = Color(0.56, 0.58, 0.66, 1.0)
+				elif base_atlas == Vector2i(3, 1):
+					col = Color(0.74, 0.54, 0.32, 1.0)
 				elif base_atlas == Vector2i(0, 0) or base_atlas == Vector2i(3, 0):
 					col = Color(0.66, 0.48, 0.3, 1.0)
 			else:
@@ -212,7 +218,11 @@ func _draw_world_props(node: Node, img: Image, used: Rect2i) -> void:
 			var gx: int = int(round((pos.x / float(TILE_SIZE) - float(used.position.x)) * float(SUB)))
 			var gy: int = int(round((pos.y / float(TILE_SIZE) - float(used.position.y)) * float(SUB)))
 
-			if "house" in n_name or "guildhall" in n_name or n_name == "farmhouse":
+			if "guildhall" in n_name:
+				_fill_rect(img, gx - 12, gy - 14, 24, 8, Color(0.22, 0.36, 0.68, 1.0)) # grand royal-blue roof
+				_fill_rect(img, gx - 10, gy - 12, 20, 2, Color(0.94, 0.76, 0.24, 1.0)) # gold ridge trim
+				_fill_rect(img, gx - 12, gy - 6, 24, 6, Color(0.76, 0.78, 0.84, 1.0)) # stone hall wall
+			elif "house" in n_name or n_name == "farmhouse":
 				_fill_rect(img, gx - 6, gy - 8, 12, 5, Color(0.82, 0.28, 0.20, 1.0)) # roof
 				_fill_rect(img, gx - 6, gy - 3, 12, 4, Color(0.92, 0.84, 0.68, 1.0)) # wall
 			elif "stall" in n_name:

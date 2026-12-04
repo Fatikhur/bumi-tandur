@@ -72,10 +72,9 @@ func _setup_village_gate_visual() -> void:
 	gate.sprite_scale = Vector2(1.0, 1.0)
 	if ResourceLoader.exists(VILLAGE_GATE_TEX_PATH):
 		gate.gate_texture = load(VILLAGE_GATE_TEX_PATH) as Texture2D
-	gate.destination_title = "→ Alun-Alun Desa"
-	gate.destination_subtitle = "Pasar, Plaza & Warga"
-	gate.detect_radius = 96.0
-	gate.label_offset = Vector2(-10, -68)
+	gate.show_floating_label = false
+	gate.destination_title = ""
+	gate.destination_subtitle = ""
 	add_child(gate)
 
 

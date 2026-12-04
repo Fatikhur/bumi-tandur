@@ -15,5 +15,5 @@ dialogues_afternoon = Array[String](["Petualang sejati tidak hanya pandai bertar
 dialogues_evening = Array[String](["Gua di balik Air Terjun menyimpan banyak misteri. Bersiaplah sebelum masuk ke sana!"])
 schedule = Array[Dictionary]([{
 "hour": 0,
-"position": Vector2(112, 72)
+"position": Vector2(224, 68)
 }])

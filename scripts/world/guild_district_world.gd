@@ -2,6 +2,8 @@ extends Node2D
 ## Adventurer Guild District & Training Field connecting Plaza (W), Market (S), Cave Entrance (N), and GuildInterior.
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
+const AreaGateScript := preload("res://scripts/world/area_gate.gd")
+const CaveEntranceScript := preload("res://scripts/world/cave_entrance.gd")
 
 @onready var ground_layer: TileMapLayer = $GroundLayer
 @onready var boundary_layer: TileMapLayer = $BoundaryLayer
@@ -11,10 +13,43 @@ const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 func _ready() -> void:
 	_build_tiles()
 	WorldAutoTiler.apply(ground_layer, boundary_layer)
+	_setup_area_gates()
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.season_changed.connect(func(_s: String) -> void: _apply_season_tint())
 		_apply_season_tint()
+
+
+func _setup_area_gates() -> void:
+	_add_gate("PlazaGate", Vector2(20, 160), "res://assets/environment/village_gate.png", false, true)
+	_add_gate("MarketGate", Vector2(224, 298), "res://assets/environment/market_gate_h.png", true, false)
+	_add_cave_entrance("DungeonGate", Vector2(224, 4), "res://assets/environment/dungeon_cave_north.png", CaveEntranceScript.MouthDirection.NORTH_MOUTH)
+
+
+func _add_cave_entrance(cave_name: String, pos: Vector2, tex_path: String, dir: CaveEntranceScript.MouthDirection) -> void:
+	if get_node_or_null(cave_name) != null:
+		return
+	var cave: CaveEntranceScript = CaveEntranceScript.new()
+	cave.name = cave_name
+	cave.position = pos
+	cave.mouth_direction = dir
+	if ResourceLoader.exists(tex_path):
+		cave.cave_texture = load(tex_path) as Texture2D
+	add_child(cave)
+
+
+func _add_gate(gate_name: String, pos: Vector2, tex_path: String, horiz: bool, flipped: bool) -> void:
+	if get_node_or_null(gate_name) != null:
+		return
+	var gate := AreaGateScript.new()
+	gate.name = gate_name
+	gate.position = pos
+	gate.is_horizontal = horiz
+	gate.flip_h = flipped
+	gate.show_floating_label = false
+	if ResourceLoader.exists(tex_path):
+		gate.gate_texture = load(tex_path) as Texture2D
+	add_child(gate)
 
 
 func _build_tiles() -> void:
@@ -36,9 +71,9 @@ func _build_tiles() -> void:
 		ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
 		ground_layer.set_cell(Vector2i(14, y), 0, Vector2i(2, 0))
 
-	# Stone Courtyard in front of Guild Hall (x=5..12, y=6..12)
-	for y in range(6, 13):
-		for x in range(5, 13):
+	# Grand Stone Courtyard around the Fantasy Guild Hall (x=2..12, y=3..12)
+	for y in range(3, 13):
+		for x in range(2, 13):
 			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 1))
 
 	# Training Field dirt arena (x=16..24, y=5..14)

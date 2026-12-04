@@ -1,88 +1,617 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/guild_interior.gd" id="1_guild_script"]
-[ext_resource type="TileSet" path="res://assets/environment/interior_tileset.tres" id="2_int_tileset"]
-[ext_resource type="Script" path="res://scripts/world/prop_sprite.gd" id="3_prop_sprite"]
+[ext_resource type="TileSet" path="res://assets/environment/guild_tileset.tres" id="2_guild_tileset"]
+[ext_resource type="Script" path="res://scripts/world/guild_prop_sprite.gd" id="3_guild_prop"]
 [ext_resource type="Script" path="res://scripts/quest/quest_board_interactable.gd" id="4_quest_board"]
-[ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="5_village_props"]
-[ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="6_door_portal"]
-[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="7_npc_scene"]
-[ext_resource type="Resource" path="res://data/npc/kapten_arya.tres" id="8_kapten_arya"]
+[ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="5_door_portal"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="6_npc_scene"]
+[ext_resource type="Resource" path="res://data/npc/kapten_arya.tres" id="7_kapten_arya"]
+[ext_resource type="Script" path="res://scripts/world/guild_interactable_prop.gd" id="8_guild_interact"]
+[ext_resource type="Script" path="res://scripts/world/guild_ambient_light.gd" id="9_ambient_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
-size = Vector2(24, 14)
+size = Vector2(58, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_board"]
-size = Vector2(22, 10)
+size = Vector2(30, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shelf"]
+size = Vector2(28, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hearth"]
+size = Vector2(44, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_armor"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_map"]
+size = Vector2(38, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(42, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crystal"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alchemy"]
+size = Vector2(32, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rack"]
+size = Vector2(30, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_small"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench"]
+size = Vector2(26, 8)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
-radius = 14.0
+radius = 18.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(28, 12)
+size = Vector2(56, 12)
 
 [node name="GuildInterior" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_guild_script")
 
+[node name="HallMood" type="CanvasModulate" parent="."]
+color = Color(0.96, 0.93, 0.89, 1)
+
 [node name="FloorLayer" type="TileMapLayer" parent="."]
 z_index = -10
-tile_set = ExtResource("2_int_tileset")
+tile_set = ExtResource("2_guild_tileset")
 
 [node name="WallLayer" type="TileMapLayer" parent="."]
-tile_set = ExtResource("2_int_tileset")
+tile_set = ExtResource("2_guild_tileset")
+
+[node name="WallDecor" type="Node2D" parent="."]
+z_index = 1
+
+[node name="TapestryCrimson_L" type="Sprite2D" parent="WallDecor"]
+position = Vector2(180, 22)
+script = ExtResource("3_guild_prop")
+prop_id = &"banner_crimson"
+
+[node name="TapestryCrimson_R" type="Sprite2D" parent="WallDecor"]
+position = Vector2(268, 22)
+script = ExtResource("3_guild_prop")
+prop_id = &"banner_crimson"
+
+[node name="TapestryNavy_NW" type="Sprite2D" parent="WallDecor"]
+position = Vector2(124, 22)
+script = ExtResource("3_guild_prop")
+prop_id = &"banner_navy"
+
+[node name="TapestryNavy_NE" type="Sprite2D" parent="WallDecor"]
+position = Vector2(324, 22)
+script = ExtResource("3_guild_prop")
+prop_id = &"banner_navy"
+
+[node name="TrophyPlaque" type="Node2D" parent="WallDecor"]
+position = Vector2(224, 22)
+
+[node name="Sprite2D" type="Sprite2D" parent="WallDecor/TrophyPlaque"]
+script = ExtResource("3_guild_prop")
+prop_id = &"trophy_plaque"
+
+[node name="Interactable" type="Area2D" parent="WallDecor/TrophyPlaque"]
+position = Vector2(0, 20)
+script = ExtResource("8_guild_interact")
+prop_mode = 1
+title_text = "Aula Kehormatan & Peringkat Guild"
+prompt_text = "Periksa Peringkat Guild"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallDecor/TrophyPlaque/Interactable"]
+shape = SubResource("CircleShape2D_interact")
 
 [node name="Furniture" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="GuildDesk" type="StaticBody2D" parent="Furniture"]
-position = Vector2(80, 56)
+position = Vector2(224, 92)
 
 [node name="Sprite2D" type="Sprite2D" parent="Furniture/GuildDesk"]
-offset = Vector2(0, -10)
-script = ExtResource("3_prop_sprite")
-prop_index = 1
+offset = Vector2(0, -14)
+script = ExtResource("3_guild_prop")
+prop_id = &"reception_counter"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/GuildDesk"]
-position = Vector2(0, -4)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_desk")
 
 [node name="QuestBoard" type="StaticBody2D" parent="Furniture"]
-position = Vector2(184, 52)
+position = Vector2(276, 118)
 
 [node name="Sprite2D" type="Sprite2D" parent="Furniture/QuestBoard"]
-texture = ExtResource("5_village_props")
-offset = Vector2(0, -10)
-region_enabled = true
-region_rect = Rect2(96, 40, 24, 24)
+offset = Vector2(0, -18)
+script = ExtResource("3_guild_prop")
+prop_id = &"quest_board"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/QuestBoard"]
-position = Vector2(0, -2)
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_board")
 
 [node name="Interactable" type="Area2D" parent="Furniture/QuestBoard"]
-position = Vector2(0, 4)
+position = Vector2(0, 6)
 script = ExtResource("4_quest_board")
 prompt_text = "Lihat Papan Quest"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/QuestBoard/Interactable"]
 shape = SubResource("CircleShape2D_interact")
 
-[node name="KaptenArya" parent="Furniture" instance=ExtResource("7_npc_scene")]
-position = Vector2(112, 72)
-npc_data = ExtResource("8_kapten_arya")
+[node name="KaptenArya" parent="Furniture" instance=ExtResource("6_npc_scene")]
+position = Vector2(224, 68)
+npc_data = ExtResource("7_kapten_arya")
 wander_radius = 10.0
 
+[node name="KnightArmor_L" type="StaticBody2D" parent="Furniture"]
+position = Vector2(152, 66)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/KnightArmor_L"]
+offset = Vector2(0, -20)
+script = ExtResource("3_guild_prop")
+prop_id = &"knight_armor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/KnightArmor_L"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_armor")
+
+[node name="Interactable" type="Area2D" parent="Furniture/KnightArmor_L"]
+position = Vector2(0, 4)
+script = ExtResource("8_guild_interact")
+title_text = "Zirah Ksatria Pendiri Guild"
+message_text = "Baju zirah baja Mithril ini dikenakan oleh Pendiri Guild Pertama saat menjaga lembah Bumi Tandur dari serangan monster gua kuno."
+prompt_text = "Amati Zirah Ksatria"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/KnightArmor_L/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="KnightArmor_R" type="StaticBody2D" parent="Furniture"]
+position = Vector2(296, 66)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/KnightArmor_R"]
+offset = Vector2(0, -20)
+script = ExtResource("3_guild_prop")
+prop_id = &"knight_armor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/KnightArmor_R"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_armor")
+
+[node name="Bookshelf_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(44, 54)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Bookshelf_1"]
+offset = Vector2(0, -20)
+script = ExtResource("3_guild_prop")
+prop_id = &"bookshelf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bookshelf_1"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_shelf")
+
+[node name="Interactable" type="Area2D" parent="Furniture/Bookshelf_1"]
+position = Vector2(0, 6)
+script = ExtResource("8_guild_interact")
+title_text = "Ensiklopedia Bestiary & Sihir"
+message_text = "Catatan Monster Gua: Slime Hijau meninggalkan Gel Slime berharga, sementara Kelelawar Gua sering menjatuhkan Sayap Kelelawar. Bawa Pedang Besi dan Ramuan HP sebelum masuk lebih dalam!"
+prompt_text = "Baca Buku Bestiary"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bookshelf_1/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Bookshelf_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(82, 54)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Bookshelf_2"]
+offset = Vector2(0, -20)
+script = ExtResource("3_guild_prop")
+prop_id = &"bookshelf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bookshelf_2"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_shelf")
+
+[node name="ManaCrystal" type="StaticBody2D" parent="Furniture"]
+position = Vector2(80, 114)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/ManaCrystal"]
+offset = Vector2(0, -18)
+script = ExtResource("3_guild_prop")
+prop_id = &"mana_crystal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/ManaCrystal"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_crystal")
+
+[node name="AmbientLight" type="Node2D" parent="Furniture/ManaCrystal"]
+position = Vector2(0, -24)
+script = ExtResource("9_ambient_light")
+glow_color = Color(0.42, 0.88, 1, 1)
+glow_radius = 36.0
+base_alpha = 0.45
+flicker_speed = 2.8
+flicker_amount = 0.08
+particle_color = Color(0.65, 0.94, 1, 0.9)
+particle_amount = 8
+
+[node name="Interactable" type="Area2D" parent="Furniture/ManaCrystal"]
+position = Vector2(0, 4)
+script = ExtResource("8_guild_interact")
+prop_mode = 2
+title_text = "Kristal Mana Suci"
+prompt_text = "Sentuh Kristal Mana (Pulihkan HP)"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/ManaCrystal/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="AlchemyStation" type="StaticBody2D" parent="Furniture"]
+position = Vector2(36, 120)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/AlchemyStation"]
+offset = Vector2(0, -18)
+script = ExtResource("3_guild_prop")
+prop_id = &"alchemy_station"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/AlchemyStation"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_alchemy")
+
+[node name="Interactable" type="Area2D" parent="Furniture/AlchemyStation"]
+position = Vector2(0, 6)
+script = ExtResource("8_guild_interact")
+title_text = "Meja Alkimia & Ramuan"
+message_text = "Kuali ramuan mendidih perlahan dengan aroma herbal pegunungan. Kamu bisa membeli Ramuan HP di Distrik Pasar untuk bekal menjelajah Dungeon."
+prompt_text = "Periksa Meja Alkimia"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/AlchemyStation/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="WeaponRack_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(342, 54)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/WeaponRack_1"]
+offset = Vector2(0, -16)
+script = ExtResource("3_guild_prop")
+prop_id = &"weapon_rack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/WeaponRack_1"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rack")
+
+[node name="Interactable" type="Area2D" parent="Furniture/WeaponRack_1"]
+position = Vector2(0, 6)
+script = ExtResource("8_guild_interact")
+title_text = "Gudang Senjata Guild"
+message_text = "Deretan pedang baja tempaan dan perisai berlapis emas terawat rapi. Kunjungi Pandai Besi di Distrik Pasar untuk menempa perlengkapan petualanganmu!"
+prompt_text = "Lihat Rak Senjata"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/WeaponRack_1/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="WeaponRack_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(382, 54)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/WeaponRack_2"]
+offset = Vector2(0, -16)
+script = ExtResource("3_guild_prop")
+prop_id = &"weapon_rack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/WeaponRack_2"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rack")
+
+[node name="VaultChest" type="StaticBody2D" parent="Furniture"]
+position = Vector2(414, 64)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/VaultChest"]
+offset = Vector2(0, -12)
+script = ExtResource("3_guild_prop")
+prop_id = &"vault_chest"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/VaultChest"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="Interactable" type="Area2D" parent="Furniture/VaultChest"]
+position = Vector2(0, 6)
+script = ExtResource("8_guild_interact")
+title_text = "Peti Kas Guild Petualang"
+message_text = "Peti besi bersegel emas ini menyimpan dana hadiah misi bagi para petualang yang berjasa menjaga kedamaian Bumi Tandur."
+prompt_text = "Periksa Peti Kas"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/VaultChest/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="TacticalMapTable" type="StaticBody2D" parent="Furniture"]
+position = Vector2(376, 114)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/TacticalMapTable"]
+offset = Vector2(0, -18)
+script = ExtResource("3_guild_prop")
+prop_id = &"tactical_map"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/TacticalMapTable"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_map")
+
+[node name="Interactable" type="Area2D" parent="Furniture/TacticalMapTable"]
+position = Vector2(0, 6)
+script = ExtResource("8_guild_interact")
+title_text = "Meja Peta Taktis Bumi Tandur"
+message_text = "Peta ekspedisi menunjukkan jalur strategis: Gua & Dungeon berada tepat di utara Distrik Guild, sementara Sungai & Air Terjun berada di utara Alun-Alun. Tekan [V] untuk membuka Peta Dunia!"
+prompt_text = "Pelajari Peta Taktis"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/TacticalMapTable/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="GrandFireplace" type="StaticBody2D" parent="Furniture"]
+position = Vector2(56, 182)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/GrandFireplace"]
+offset = Vector2(0, -20)
+script = ExtResource("3_guild_prop")
+prop_id = &"fireplace"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/GrandFireplace"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_hearth")
+
+[node name="AmbientLight" type="Node2D" parent="Furniture/GrandFireplace"]
+position = Vector2(0, -14)
+script = ExtResource("9_ambient_light")
+glow_color = Color(1, 0.62, 0.22, 1)
+glow_radius = 48.0
+base_alpha = 0.46
+flicker_speed = 6.2
+flicker_amount = 0.14
+particle_color = Color(1, 0.78, 0.3, 0.9)
+particle_amount = 8
+
+[node name="Interactable" type="Area2D" parent="Furniture/GrandFireplace"]
+position = Vector2(0, 8)
+script = ExtResource("8_guild_interact")
+title_text = "Tungku Perapian Agung"
+message_text = "Api unggun hangat berderak tenang, menghangatkan para petualang yang baru pulang dari ekspedisi di Gua Kristal."
+prompt_text = "Hangatkan Diri"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/GrandFireplace/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="BanquetTable_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(102, 236)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/BanquetTable_1"]
+offset = Vector2(0, -14)
+script = ExtResource("3_guild_prop")
+prop_id = &"banquet_table"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/BanquetTable_1"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_table")
+
+[node name="Interactable" type="Area2D" parent="Furniture/BanquetTable_1"]
+position = Vector2(0, 6)
+script = ExtResource("8_guild_interact")
+title_text = "Meja Jamuan Petualang"
+message_text = "Sup hangat dan minuman sari apel tersaji di atas meja. Di sinilah para petualang bertukar cerita tentang harta karun dan monster legendaris."
+prompt_text = "Lihat Meja Jamuan"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/BanquetTable_1/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Bench_1A" type="StaticBody2D" parent="Furniture"]
+position = Vector2(102, 214)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Bench_1A"]
+offset = Vector2(0, -6)
+script = ExtResource("3_guild_prop")
+prop_id = &"bench"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bench_1A"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="Bench_1B" type="StaticBody2D" parent="Furniture"]
+position = Vector2(102, 256)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Bench_1B"]
+offset = Vector2(0, -6)
+script = ExtResource("3_guild_prop")
+prop_id = &"bench"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bench_1B"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="BanquetTable_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(348, 236)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/BanquetTable_2"]
+offset = Vector2(0, -14)
+script = ExtResource("3_guild_prop")
+prop_id = &"banquet_table"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/BanquetTable_2"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_table")
+
+[node name="Bench_2A" type="StaticBody2D" parent="Furniture"]
+position = Vector2(348, 214)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Bench_2A"]
+offset = Vector2(0, -6)
+script = ExtResource("3_guild_prop")
+prop_id = &"bench"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bench_2A"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="Bench_2B" type="StaticBody2D" parent="Furniture"]
+position = Vector2(348, 256)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Bench_2B"]
+offset = Vector2(0, -6)
+script = ExtResource("3_guild_prop")
+prop_id = &"bench"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bench_2B"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="Bookshelf_3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(408, 182)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Bookshelf_3"]
+offset = Vector2(0, -20)
+script = ExtResource("3_guild_prop")
+prop_id = &"bookshelf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bookshelf_3"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_shelf")
+
+[node name="Brazier_Dais_L" type="StaticBody2D" parent="Furniture"]
+position = Vector2(174, 114)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Brazier_Dais_L"]
+offset = Vector2(0, -16)
+script = ExtResource("3_guild_prop")
+prop_id = &"brazier"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Brazier_Dais_L"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="AmbientLight" type="Node2D" parent="Furniture/Brazier_Dais_L"]
+position = Vector2(0, -24)
+script = ExtResource("9_ambient_light")
+glow_color = Color(1, 0.72, 0.28, 1)
+glow_radius = 34.0
+base_alpha = 0.42
+particle_amount = 5
+
+[node name="Brazier_Dais_R" type="StaticBody2D" parent="Furniture"]
+position = Vector2(314, 114)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Brazier_Dais_R"]
+offset = Vector2(0, -16)
+script = ExtResource("3_guild_prop")
+prop_id = &"brazier"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Brazier_Dais_R"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="AmbientLight" type="Node2D" parent="Furniture/Brazier_Dais_R"]
+position = Vector2(0, -24)
+script = ExtResource("9_ambient_light")
+glow_color = Color(1, 0.72, 0.28, 1)
+glow_radius = 34.0
+base_alpha = 0.42
+particle_amount = 5
+
+[node name="Brazier_Entry_L" type="StaticBody2D" parent="Furniture"]
+position = Vector2(174, 274)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Brazier_Entry_L"]
+offset = Vector2(0, -16)
+script = ExtResource("3_guild_prop")
+prop_id = &"brazier"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Brazier_Entry_L"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="AmbientLight" type="Node2D" parent="Furniture/Brazier_Entry_L"]
+position = Vector2(0, -24)
+script = ExtResource("9_ambient_light")
+glow_color = Color(1, 0.72, 0.28, 1)
+glow_radius = 32.0
+base_alpha = 0.4
+particle_amount = 5
+
+[node name="Brazier_Entry_R" type="StaticBody2D" parent="Furniture"]
+position = Vector2(274, 274)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Brazier_Entry_R"]
+offset = Vector2(0, -16)
+script = ExtResource("3_guild_prop")
+prop_id = &"brazier"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Brazier_Entry_R"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="AmbientLight" type="Node2D" parent="Furniture/Brazier_Entry_R"]
+position = Vector2(0, -24)
+script = ExtResource("9_ambient_light")
+glow_color = Color(1, 0.72, 0.28, 1)
+glow_radius = 32.0
+base_alpha = 0.4
+particle_amount = 5
+
+[node name="Planter_SW" type="StaticBody2D" parent="Furniture"]
+position = Vector2(34, 276)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Planter_SW"]
+offset = Vector2(0, -14)
+script = ExtResource("3_guild_prop")
+prop_id = &"planter"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Planter_SW"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="Planter_SE" type="StaticBody2D" parent="Furniture"]
+position = Vector2(414, 276)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Planter_SE"]
+offset = Vector2(0, -14)
+script = ExtResource("3_guild_prop")
+prop_id = &"planter"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Planter_SE"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="Planter_Entry_L" type="StaticBody2D" parent="Furniture"]
+position = Vector2(148, 278)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Planter_Entry_L"]
+offset = Vector2(0, -14)
+script = ExtResource("3_guild_prop")
+prop_id = &"planter"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Planter_Entry_L"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="Planter_Entry_R" type="StaticBody2D" parent="Furniture"]
+position = Vector2(300, 278)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Planter_Entry_R"]
+offset = Vector2(0, -14)
+script = ExtResource("3_guild_prop")
+prop_id = &"planter"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Planter_Entry_R"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
 [node name="ExitDoor" type="Area2D" parent="."]
-position = Vector2(128, 152)
-script = ExtResource("6_door_portal")
+position = Vector2(224, 296)
+script = ExtResource("5_door_portal")
 target_scene_path = "res://scenes/world/guild_district_world.tscn"
 target_spawn_name = "FromGuildSpawn"
 auto_trigger = true
-prompt_text = "Keluar ke Desa"
+prompt_text = "Keluar ke Distrik Guild"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
 shape = SubResource("RectangleShape2D_exit")
 
 [node name="FromVillageSpawn" type="Marker2D" parent="."]
-position = Vector2(128, 132)
+position = Vector2(224, 268)

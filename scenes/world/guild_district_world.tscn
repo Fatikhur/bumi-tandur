@@ -1,8 +1,8 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/guild_district_world.gd" id="1_guild_dist_script"]
 [ext_resource type="TileSet" path="res://assets/environment/world_tileset.tres" id="2_tileset"]
-[ext_resource type="Texture2D" path="res://assets/environment/house_placeholder.png" id="3_house_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/guild_hall_fantasy.png" id="3_guild_hall_tex"]
 [ext_resource type="Texture2D" path="res://assets/environment/guild_props.png" id="4_guild_props"]
 [ext_resource type="Texture2D" path="res://assets/environment/village_props.png" id="5_village_props"]
 [ext_resource type="Texture2D" path="res://assets/environment/tree_placeholder.png" id="6_tree_tex"]
@@ -11,9 +11,11 @@
 [ext_resource type="Script" path="res://scripts/combat/training_dummy.gd" id="9_dummy_script"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="10_health_script"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="11_hurtbox_script"]
+[ext_resource type="Script" path="res://scripts/world/guild_prop_sprite.gd" id="12_guild_prop_sprite"]
+[ext_resource type="Script" path="res://scripts/world/guild_ambient_light.gd" id="13_ambient_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_house"]
-size = Vector2(48, 20)
+size = Vector2(126, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
 size = Vector2(14, 10)
@@ -34,7 +36,7 @@ size = Vector2(18, 8)
 size = Vector2(12, 8)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
-radius = 14.0
+radius = 16.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_v"]
 size = Vector2(16, 32)
@@ -60,19 +62,44 @@ tile_set = ExtResource("2_tileset")
 y_sort_enabled = true
 
 [node name="GuildHall" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(136, 104)
+position = Vector2(116, 128)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildHall"]
-modulate = Color(0.84, 0.88, 0.98, 1)
-texture = ExtResource("3_house_tex")
-offset = Vector2(0, -24)
+texture = ExtResource("3_guild_hall_tex")
+offset = Vector2(0, -52)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildHall"]
-position = Vector2(0, -6)
+position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_house")
 
+[node name="DoorGlowLeft" type="Node2D" parent="BuildingsAndProps/GuildHall"]
+position = Vector2(-15, -22)
+script = ExtResource("13_ambient_light")
+glow_color = Color(1, 0.78, 0.34, 1)
+glow_radius = 18.0
+base_alpha = 0.32
+emit_particles = false
+
+[node name="DoorGlowRight" type="Node2D" parent="BuildingsAndProps/GuildHall"]
+position = Vector2(15, -22)
+script = ExtResource("13_ambient_light")
+glow_color = Color(1, 0.78, 0.34, 1)
+glow_radius = 18.0
+base_alpha = 0.32
+emit_particles = false
+
+[node name="RoseWindowGlow" type="Node2D" parent="BuildingsAndProps/GuildHall"]
+position = Vector2(0, -70)
+script = ExtResource("13_ambient_light")
+glow_color = Color(0.55, 0.88, 1, 1)
+glow_radius = 22.0
+base_alpha = 0.28
+flicker_speed = 2.6
+flicker_amount = 0.06
+emit_particles = false
+
 [node name="GuildBanner_1" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(96, 112)
+position = Vector2(40, 134)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBanner_1"]
 texture = ExtResource("4_guild_props")
@@ -85,7 +112,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_small")
 
 [node name="GuildBanner_2" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(176, 112)
+position = Vector2(192, 134)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBanner_2"]
 texture = ExtResource("4_guild_props")
@@ -97,8 +124,48 @@ region_rect = Rect2(24, 0, 24, 32)
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_small")
 
+[node name="GuildBrazier_Left" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(74, 136)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBrazier_Left"]
+offset = Vector2(0, -16)
+script = ExtResource("12_guild_prop_sprite")
+prop_id = &"brazier"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBrazier_Left"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="AmbientLight" type="Node2D" parent="BuildingsAndProps/GuildBrazier_Left"]
+position = Vector2(0, -22)
+script = ExtResource("13_ambient_light")
+glow_color = Color(1, 0.72, 0.28, 1)
+glow_radius = 26.0
+base_alpha = 0.36
+particle_amount = 4
+
+[node name="GuildBrazier_Right" type="StaticBody2D" parent="BuildingsAndProps"]
+position = Vector2(158, 136)
+
+[node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBrazier_Right"]
+offset = Vector2(0, -16)
+script = ExtResource("12_guild_prop_sprite")
+prop_id = &"brazier"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBrazier_Right"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_small")
+
+[node name="AmbientLight" type="Node2D" parent="BuildingsAndProps/GuildBrazier_Right"]
+position = Vector2(0, -22)
+script = ExtResource("13_ambient_light")
+glow_color = Color(1, 0.72, 0.28, 1)
+glow_radius = 26.0
+base_alpha = 0.36
+particle_amount = 4
+
 [node name="GuildBoard" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(96, 144)
+position = Vector2(68, 192)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/GuildBoard"]
 texture = ExtResource("5_village_props")
@@ -113,7 +180,7 @@ shape = SubResource("RectangleShape2D_sign")
 [node name="Interactable" type="Area2D" parent="BuildingsAndProps/GuildBoard"]
 script = ExtResource("7_signpost")
 title_text = "Distrik Guild Petualang"
-message_text = "Masuk ke Balai Guild untuk menemui Kapten Arya & Papan Quest! Utara: Pintu Gua & Dungeon | Barat: Alun-Alun | Selatan: Distrik Pasar."
+message_text = "Masuk ke Balai Agung Guild untuk menemui Kapten Arya, Papan Quest, Kristal Mana, dan Aula Kehormatan! Utara: Pintu Gua & Dungeon | Barat: Alun-Alun | Selatan: Distrik Pasar."
 prompt_text = "Baca Papan Guild"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/GuildBoard/Interactable"]
@@ -213,7 +280,7 @@ health_component = NodePath("../HealthComponent")
 shape = SubResource("CircleShape2D_dummy_hurt")
 
 [node name="Tree_1" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(56, 72)
+position = Vector2(28, 60)
 
 [node name="Sprite2D" type="Sprite2D" parent="BuildingsAndProps/Tree_1"]
 texture = ExtResource("6_tree_tex")
@@ -246,7 +313,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_tree")
 
 [node name="GuildPortal" type="Area2D" parent="."]
-position = Vector2(136, 112)
+position = Vector2(116, 134)
 script = ExtResource("8_door_portal")
 target_scene_path = "res://scenes/world/guild_interior.tscn"
 target_spawn_name = "FromVillageSpawn"
@@ -257,7 +324,7 @@ prompt_text = "Masuk Balai Guild"
 shape = SubResource("CircleShape2D_interact")
 
 [node name="FromGuildSpawn" type="Marker2D" parent="."]
-position = Vector2(136, 132)
+position = Vector2(116, 152)
 
 [node name="PlazaPortal" type="Area2D" parent="."]
 position = Vector2(8, 160)
@@ -296,4 +363,4 @@ auto_trigger = true
 shape = SubResource("RectangleShape2D_gate_h")
 
 [node name="FromCaveSpawn" type="Marker2D" parent="."]
-position = Vector2(224, 40)
+position = Vector2(224, 56)

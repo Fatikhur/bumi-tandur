@@ -3,6 +3,8 @@ extends Node2D
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 const ForestBorder := preload("res://scripts/world/forest_border.gd")
+const AreaGateScript := preload("res://scripts/world/area_gate.gd")
+const CaveEntranceScript := preload("res://scripts/world/cave_entrance.gd")
 
 @onready var ground_layer: TileMapLayer = $GroundLayer
 @onready var boundary_layer: TileMapLayer = $BoundaryLayer
@@ -18,11 +20,49 @@ func _ready() -> void:
 	_build_tiles()
 	WorldAutoTiler.apply(ground_layer, boundary_layer)
 	ForestBorder.apply(self, ground_layer, boundary_layer)
+	_setup_area_gates()
 	_setup_mist()
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.season_changed.connect(func(_s: String) -> void: _apply_season_tint())
 		_apply_season_tint()
+
+
+func _setup_area_gates() -> void:
+	if ground_layer != null:
+		for y in range(22, 26):
+			ground_layer.set_cell(Vector2i(15, y), 0, Vector2i(2, 0))
+			ground_layer.set_cell(Vector2i(16, y), 0, Vector2i(2, 0))
+		WorldAutoTiler.apply(ground_layer, null)
+
+	_add_gate("VillageGate", Vector2(256, 330), "res://assets/environment/village_gate_h.png", true, false)
+	_add_cave_entrance("DungeonGate", Vector2(516, 76), "res://assets/environment/dungeon_cave_east.png", CaveEntranceScript.MouthDirection.EAST_MOUTH)
+
+
+func _add_cave_entrance(cave_name: String, pos: Vector2, tex_path: String, dir: CaveEntranceScript.MouthDirection) -> void:
+	if get_node_or_null(cave_name) != null:
+		return
+	var cave: CaveEntranceScript = CaveEntranceScript.new()
+	cave.name = cave_name
+	cave.position = pos
+	cave.mouth_direction = dir
+	if ResourceLoader.exists(tex_path):
+		cave.cave_texture = load(tex_path) as Texture2D
+	add_child(cave)
+
+
+func _add_gate(gate_name: String, pos: Vector2, tex_path: String, horiz: bool, flipped: bool) -> void:
+	if get_node_or_null(gate_name) != null:
+		return
+	var gate := AreaGateScript.new()
+	gate.name = gate_name
+	gate.position = pos
+	gate.is_horizontal = horiz
+	gate.flip_h = flipped
+	gate.show_floating_label = false
+	if ResourceLoader.exists(tex_path):
+		gate.gate_texture = load(tex_path) as Texture2D
+	add_child(gate)
 
 
 func _process(delta: float) -> void:

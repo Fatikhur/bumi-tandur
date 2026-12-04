@@ -2,6 +2,7 @@ extends Node2D
 ## Residential Village area (Perumahan Desa) south of Plaza and west of Market District.
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
+const AreaGateScript := preload("res://scripts/world/area_gate.gd")
 
 @onready var ground_layer: TileMapLayer = $GroundLayer
 @onready var boundary_layer: TileMapLayer = $BoundaryLayer
@@ -11,10 +12,30 @@ const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 func _ready() -> void:
 	_build_tiles()
 	WorldAutoTiler.apply(ground_layer, boundary_layer)
+	_setup_area_gates()
 	var tm: Node = get_node_or_null("/root/TimeManager")
 	if tm != null:
 		tm.season_changed.connect(func(_s: String) -> void: _apply_season_tint())
 		_apply_season_tint()
+
+
+func _setup_area_gates() -> void:
+	_add_gate("PlazaGate", Vector2(208, 14), "res://assets/environment/village_gate_h.png", true, false)
+	_add_gate("MarketGate", Vector2(396, 160), "res://assets/environment/market_gate.png", false, false)
+
+
+func _add_gate(gate_name: String, pos: Vector2, tex_path: String, horiz: bool, flipped: bool) -> void:
+	if get_node_or_null(gate_name) != null:
+		return
+	var gate := AreaGateScript.new()
+	gate.name = gate_name
+	gate.position = pos
+	gate.is_horizontal = horiz
+	gate.flip_h = flipped
+	gate.show_floating_label = false
+	if ResourceLoader.exists(tex_path):
+		gate.gate_texture = load(tex_path) as Texture2D
+	add_child(gate)
 
 
 func _build_tiles() -> void:

@@ -145,44 +145,6 @@ shape = SubResource("RectangleShape2D_road_portal")
 [node name="VillageReturnSpawn" type="Marker2D" parent="."]
 position = Vector2(404, 176)
 
-[node name="VillageDirectionSign" type="StaticBody2D" parent="BuildingsAndProps"]
-position = Vector2(392, 152)
-
-[node name="PostVisual" type="ColorRect" parent="BuildingsAndProps/VillageDirectionSign"]
-offset_left = -2.0
-offset_top = -8.0
-offset_right = 2.0
-color = Color(0.42, 0.27, 0.16, 1)
-
-[node name="BoardVisual" type="ColorRect" parent="BuildingsAndProps/VillageDirectionSign"]
-offset_left = -6.0
-offset_top = -14.0
-offset_right = 8.0
-offset_bottom = -7.0
-color = Color(0.74, 0.54, 0.32, 1)
-
-[node name="ArrowTip" type="ColorRect" parent="BuildingsAndProps/VillageDirectionSign"]
-offset_left = 8.0
-offset_top = -12.0
-offset_right = 10.0
-offset_bottom = -9.0
-color = Color(0.88, 0.72, 0.42, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/VillageDirectionSign"]
-position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_sign_body")
-
-[node name="Interactable" type="Area2D" parent="BuildingsAndProps/VillageDirectionSign"]
-script = ExtResource("4_signpost_script")
-title_text = "Papan Penunjuk Arah"
-message_text = "→ Ke Timur: Desa Tandur (Warga & Toko)
-← Ke Barat: Lahan Pertanian & Rumah"
-prompt_text = "Baca Papan Arah"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildingsAndProps/VillageDirectionSign/Interactable"]
-position = Vector2(0, -2)
-shape = SubResource("CircleShape2D_sign_interact")
-
 [node name="Signpost" type="StaticBody2D" parent="BuildingsAndProps"]
 position = Vector2(148, 136)
 
