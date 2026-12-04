@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/house_interior.gd" id="0_house_script"]
-[ext_resource type="TileSet" path="res://assets/environment/interior_tileset.tres" id="1_int_tileset"]
+[ext_resource type="TileSet" path="res://assets/environment/farm/interior_tileset.tres" id="1_int_tileset"]
 [ext_resource type="Script" path="res://scripts/world/prop_sprite.gd" id="2_prop_sprite"]
 [ext_resource type="Script" path="res://scripts/world/sleep_door.gd" id="3_sleep_door"]
 [ext_resource type="Script" path="res://scripts/world/diary_interactable.gd" id="4_diary"]

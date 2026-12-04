@@ -4,9 +4,9 @@ extends Node2D
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 const ForestBorder := preload("res://scripts/world/forest_border.gd")
 const AreaGateScript := preload("res://scripts/world/area_gate.gd")
-const VILLAGE_GATE_TEX_PATH: String = "res://assets/environment/village_gate.png"
-const FARM_POND_TEX_PATH: String = "res://assets/environment/farm_pond.png"
-const FARM_POND_MASK_PATH: String = "res://assets/environment/farm_pond_mask.png"
+const VILLAGE_GATE_TEX_PATH: String = "res://assets/environment/shared/gates/village_gate.png"
+const FARM_POND_TEX_PATH: String = "res://assets/environment/farm/farm_pond.png"
+const FARM_POND_MASK_PATH: String = "res://assets/environment/farm/farm_pond_mask.png"
 const FARM_POND_SHADER_PATH: String = "res://assets/shaders/pond_water.gdshader"
 
 @onready var season_modulate: CanvasModulate = $SeasonModulate

@@ -23,9 +23,9 @@ func _ready() -> void:
 
 
 func _setup_area_gates() -> void:
-	_add_gate("PlazaGate", Vector2(20, 160), "res://assets/environment/village_gate.png", false, true)
-	_add_gate("MarketGate", Vector2(224, 298), "res://assets/environment/market_gate_h.png", true, false)
-	_add_cave_entrance("DungeonGate", Vector2(224, 4), "res://assets/environment/dungeon_cave_north.png", CaveEntranceScript.MouthDirection.NORTH_MOUTH)
+	_add_gate("PlazaGate", Vector2(20, 160), "res://assets/environment/shared/gates/village_gate.png", false, true)
+	_add_gate("MarketGate", Vector2(224, 298), "res://assets/environment/shared/gates/market_gate_h.png", true, false)
+	_add_cave_entrance("DungeonGate", Vector2(224, 4), "res://assets/environment/dungeon/dungeon_cave_north.png", CaveEntranceScript.MouthDirection.NORTH_MOUTH)
 
 
 func _add_cave_entrance(cave_name: String, pos: Vector2, tex_path: String, dir: CaveEntranceScript.MouthDirection) -> void:

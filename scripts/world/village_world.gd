@@ -4,8 +4,8 @@ extends Node2D
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
 const ForestBorder := preload("res://scripts/world/forest_border.gd")
 const AreaGateScript := preload("res://scripts/world/area_gate.gd")
-const FOUNTAIN_TEX_PATH: String = "res://assets/environment/plaza_fountain.png"
-const FOUNTAIN_MASK_PATH: String = "res://assets/environment/plaza_fountain_mask.png"
+const FOUNTAIN_TEX_PATH: String = "res://assets/environment/village/plaza_fountain.png"
+const FOUNTAIN_MASK_PATH: String = "res://assets/environment/village/plaza_fountain_mask.png"
 const FOUNTAIN_SHADER_PATH: String = "res://assets/shaders/fountain_water.gdshader"
 
 @onready var ground_layer: TileMapLayer = $GroundLayer
@@ -45,10 +45,10 @@ func _setup_area_gates() -> void:
 			ground_layer.set_cell(Vector2i(13, y), 0, Vector2i(2, 0))
 		WorldAutoTiler.apply(ground_layer, null)
 
-	_add_gate("FarmGate", Vector2(20, 160), "res://assets/environment/farm_gate.png", false, true)
-	_add_gate("GuildGate", Vector2(396, 160), "res://assets/environment/guild_gate.png", false, false)
-	_add_gate("ScenicGate", Vector2(208, 14), "res://assets/environment/scenic_gate_h.png", true, false)
-	_add_gate("ResidentialGate", Vector2(208, 298), "res://assets/environment/residential_gate_h.png", true, false)
+	_add_gate("FarmGate", Vector2(20, 160), "res://assets/environment/shared/gates/farm_gate.png", false, true)
+	_add_gate("GuildGate", Vector2(396, 160), "res://assets/environment/shared/gates/guild_gate.png", false, false)
+	_add_gate("ScenicGate", Vector2(208, 14), "res://assets/environment/shared/gates/scenic_gate_h.png", true, false)
+	_add_gate("ResidentialGate", Vector2(208, 298), "res://assets/environment/shared/gates/residential_gate_h.png", true, false)
 
 
 func _add_gate(gate_name: String, pos: Vector2, tex_path: String, horiz: bool, flipped: bool) -> void:
