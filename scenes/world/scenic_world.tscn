@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/scenic_world.gd" id="1_scenic_script"]
 [ext_resource type="TileSet" path="res://assets/environment/shared/world_tileset.tres" id="2_tileset"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/village/village_props.png" id="6_village_props"]
 [ext_resource type="Script" path="res://scripts/world/signpost.gd" id="7_signpost"]
 [ext_resource type="PackedScene" path="res://scenes/fishing/fishing_spot.tscn" id="8_fishing_spot"]
+[ext_resource type="Texture2D" path="res://assets/environment/scenic/scenic_waterfall.png" id="9_waterfall_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cliff"]
 size = Vector2(64, 68)
@@ -85,17 +86,16 @@ shape = SubResource("RectangleShape2D_bridge_rail")
 y_sort_enabled = true
 
 [node name="WaterfallCliff" type="StaticBody2D" parent="Props"]
-position = Vector2(176, 36)
+position = Vector2(56, 30)
+z_index = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/WaterfallCliff"]
-texture = ExtResource("4_scenic_props")
-offset = Vector2(0, -4)
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
+texture_filter = 1
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("9_waterfall_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/WaterfallCliff"]
-position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_cliff")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Props/WaterfallCliff"]
+polygon = PackedVector2Array(-100, -72, 85, -72, 90, 22, 56, 44, 30, 66, -40, 66, -100, 56)
 
 [node name="ScenicBench" type="StaticBody2D" parent="Props"]
 position = Vector2(128, 196)
@@ -157,7 +157,7 @@ position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_interact")
 
 [node name="Rock_1" type="StaticBody2D" parent="Props"]
-position = Vector2(72, 64)
+position = Vector2(204, 192)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Rock_1"]
 texture = ExtResource("4_scenic_props")
@@ -183,7 +183,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_rock")
 
 [node name="Tree_1" type="StaticBody2D" parent="Props"]
-position = Vector2(48, 84)
+position = Vector2(48, 200)
 
 [node name="Sprite2D" type="Sprite2D" parent="Props/Tree_1"]
 texture = ExtResource("5_tree_tex")
