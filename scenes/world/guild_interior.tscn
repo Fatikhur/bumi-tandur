@@ -1,7 +1,7 @@
 [gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/guild_interior.gd" id="1_guild_script"]
-[ext_resource type="TileSet" path="res://assets/environment/guild_tileset.tres" id="2_guild_tileset"]
+[ext_resource type="TileSet" path="res://assets/environment/guild/guild_tileset.tres" id="2_guild_tileset"]
 [ext_resource type="Script" path="res://scripts/world/guild_prop_sprite.gd" id="3_guild_prop"]
 [ext_resource type="Script" path="res://scripts/quest/quest_board_interactable.gd" id="4_quest_board"]
 [ext_resource type="Script" path="res://scripts/world/door_portal.gd" id="5_door_portal"]

@@ -22,8 +22,8 @@ func _ready() -> void:
 
 
 func _setup_area_gates() -> void:
-	_add_gate("ResidentialGate", Vector2(20, 160), "res://assets/environment/residential_gate.png", false, true)
-	_add_gate("GuildGate", Vector2(224, 14), "res://assets/environment/guild_gate_h.png", true, false)
+	_add_gate("ResidentialGate", Vector2(20, 160), "res://assets/environment/shared/gates/residential_gate.png", false, true)
+	_add_gate("GuildGate", Vector2(224, 14), "res://assets/environment/shared/gates/guild_gate_h.png", true, false)
 
 
 func _add_gate(gate_name: String, pos: Vector2, tex_path: String, horiz: bool, flipped: bool) -> void:

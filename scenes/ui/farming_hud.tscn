@@ -1,9 +1,12 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/farming_hud.gd" id="1_hud_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_wood_bar.png" id="2_wood_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_wood_slot.png" id="3_wood_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/coin_icon.png" id="4_coin_icon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_parchment"]
-bg_color = Color(0.95, 0.85, 0.64, 0.97)
+bg_color = Color(0.95, 0.85, 0.64, 0.94)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -14,38 +17,41 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_money"]
-bg_color = Color(0.9, 0.76, 0.48, 0.98)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.62, 0.38, 0.18, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood_bar"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+texture = ExtResource("2_wood_bar")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood_slot"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+texture = ExtResource("3_wood_slot")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quest_tracker"]
-bg_color = Color(0.14, 0.11, 0.08, 0.74)
+bg_color = Color(0.14, 0.11, 0.08, 0.68)
 border_width_left = 2
-border_color = Color(0.94, 0.76, 0.28, 0.95)
+border_color = Color(0.94, 0.76, 0.28, 0.9)
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
-bg_color = Color(0.32, 0.14, 0.12, 0.9)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
-bg_color = Color(0.84, 0.22, 0.18, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tool_pill"]
+bg_color = Color(0.14, 0.10, 0.07, 0.68)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="FarmingHUD" type="CanvasLayer"]
 script = ExtResource("1_hud_script")
@@ -62,151 +68,128 @@ mouse_filter = 2
 
 [node name="TopLeftStack" type="VBoxContainer" parent="Root"]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 176.0
-offset_bottom = 128.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 190.0
+offset_bottom = 96.0
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
-[node name="WidgetPanel" type="PanelContainer" parent="Root/TopLeftStack"]
-custom_minimum_size = Vector2(168, 0)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
-
-[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WidgetPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 5
-
-[node name="VBox" type="VBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="TopRow" type="HBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="WeatherBox" type="PanelContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_money")
-
-[node name="WeatherIcon" type="TextureRect" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/WeatherBox"]
+[node name="WoodBar" type="PanelContainer" parent="Root/TopLeftStack"]
 texture_filter = 1
-custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-stretch_mode = 5
-
-[node name="DateCol" type="VBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 1
-
-[node name="DateLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
-theme_override_font_sizes/font_size = 10
-text = "Spring • Hari 1"
-horizontal_alignment = 2
-
-[node name="TimeLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/TopRow/DateCol"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.34, 0.18, 0.08, 1)
-theme_override_font_sizes/font_size = 9
-text = "06:00 • Th 1"
-horizontal_alignment = 2
-
-[node name="MoneyBox" type="PanelContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox"]
-layout_mode = 2
+size_flags_horizontal = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_money")
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_bar")
 
-[node name="MoneyMargin" type="MarginContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/MoneyBox"]
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar"]
 layout_mode = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
-[node name="MoneyLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.58, 0.14, 0.08, 1)
-theme_override_font_sizes/font_size = 11
-text = "G   100"
-horizontal_alignment = 2
-
-[node name="HPRow" type="HBoxContainer" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 5
-
-[node name="HPLabel" type="Label" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/HPRow"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.52, 0.12, 0.08, 1)
-theme_override_font_sizes/font_size = 9
-text = "HP 100/100"
-
-[node name="HPBar" type="ProgressBar" parent="Root/TopLeftStack/WidgetPanel/Margin/VBox/HPRow"]
-custom_minimum_size = Vector2(0, 8)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
-theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
-max_value = 100.0
-value = 100.0
-show_percentage = false
-
-[node name="ToolPanel" type="PanelContainer" parent="Root/TopLeftStack"]
-custom_minimum_size = Vector2(168, 0)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
-
-[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/ToolPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 4
-
-[node name="VBox" type="VBoxContainer" parent="Root/TopLeftStack/ToolPanel/Margin"]
+[node name="Row" type="HBoxContainer" parent="Root/TopLeftStack/WoodBar/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="ToolLabel" type="Label" parent="Root/TopLeftStack/ToolPanel/Margin/VBox"]
+[node name="DateSlot" type="PanelContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row"]
+texture_filter = 1
 layout_mode = 2
-theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
-theme_override_font_sizes/font_size = 10
-text = "Dipilih: Cangkul"
-autowrap_mode = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_slot")
 
-[node name="HarvestLabel" type="Label" parent="Root/TopLeftStack/ToolPanel/Margin/VBox"]
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 0.42, 0.16, 1)
-theme_override_font_sizes/font_size = 8
-text = "[F] Pakai [I] Tas [V] Peta"
-autowrap_mode = 3
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="WeatherIcon" type="TextureRect" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="DateLabel" type="Label" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin/HBox"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.92, 0.80, 1)
+theme_override_font_sizes/font_size = 7
+text = "Spring • Hari 1"
+
+[node name="TimeSlot" type="PanelContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_slot")
+
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/TimeSlot"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="TimeLabel" type="Label" parent="Root/TopLeftStack/WoodBar/Margin/Row/TimeSlot/Margin"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.92, 0.80, 1)
+theme_override_font_sizes/font_size = 7
+text = "07:00"
+
+[node name="MoneySlot" type="PanelContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_slot")
+
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot"]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CoinIcon" type="TextureRect" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot/Margin/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_coin_icon")
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot/Margin/HBox"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.62, 1)
+theme_override_font_sizes/font_size = 7
+text = "100 G"
 
 [node name="QuestTrackerPanel" type="PanelContainer" parent="Root/TopLeftStack"]
 visible = false
-custom_minimum_size = Vector2(168, 0)
+custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_quest_tracker")
 
 [node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/QuestTrackerPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
 
 [node name="VBox" type="VBoxContainer" parent="Root/TopLeftStack/QuestTrackerPanel/Margin"]
 layout_mode = 2
@@ -215,12 +198,52 @@ theme_override_constants/separation = 2
 [node name="HeaderLabel" type="Label" parent="Root/TopLeftStack/QuestTrackerPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.82, 0.36, 1)
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 8
 text = "Misi Aktif [Q]"
 
 [node name="ListVBox" type="VBoxContainer" parent="Root/TopLeftStack/QuestTrackerPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 2
+
+[node name="BottomToolStrip" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -92.0
+offset_top = -62.0
+offset_right = 92.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tool_pill")
+
+[node name="Margin" type="MarginContainer" parent="Root/BottomToolStrip"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="HBox" type="HBoxContainer" parent="Root/BottomToolStrip/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="ToolLabel" type="Label" parent="Root/BottomToolStrip/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.76, 1)
+theme_override_font_sizes/font_size = 8
+text = "Cangkul"
+
+[node name="HarvestLabel" type="Label" parent="Root/BottomToolStrip/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.92, 0.68, 0.92)
+theme_override_font_sizes/font_size = 7
+text = "[F] Pakai • [I] Tas • [V] Peta"
 
 [node name="AreaBanner" type="PanelContainer" parent="Root"]
 modulate = Color(1, 1, 1, 0)

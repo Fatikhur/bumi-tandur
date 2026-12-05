@@ -6,8 +6,8 @@ extends RefCounted
 ## playable area — never covering houses, signs, or gameplay components!
 
 const WorldAutoTiler := preload("res://scripts/world/world_autotiler.gd")
-const PROPS_TEX_PATH: String = "res://assets/environment/forest_props.png"
-const TREE_TEX_PATH: String = "res://assets/environment/tree_placeholder.png"
+const PROPS_TEX_PATH: String = "res://assets/environment/shared/forest_props.png"
+const TREE_TEX_PATH: String = "res://assets/environment/shared/tree_placeholder.png"
 const TILE_SIZE: int = 16
 const PAD_TILES: int = 5
 
