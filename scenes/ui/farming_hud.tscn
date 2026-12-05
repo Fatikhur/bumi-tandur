@@ -1,6 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/farming_hud.gd" id="1_hud_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_wood_bar.png" id="2_wood_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_wood_slot.png" id="3_wood_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/coin_icon.png" id="4_coin_icon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_parchment"]
 bg_color = Color(0.95, 0.85, 0.64, 0.94)
@@ -14,24 +17,34 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_money"]
-bg_color = Color(0.9, 0.76, 0.48, 0.96)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.62, 0.38, 0.18, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood_bar"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+texture = ExtResource("2_wood_bar")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood_slot"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+texture = ExtResource("3_wood_slot")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quest_tracker"]
-bg_color = Color(0.14, 0.11, 0.08, 0.74)
+bg_color = Color(0.14, 0.11, 0.08, 0.68)
 border_width_left = 2
-border_color = Color(0.94, 0.76, 0.28, 0.95)
-corner_radius_top_left = 4
-corner_radius_bottom_left = 4
+border_color = Color(0.94, 0.76, 0.28, 0.9)
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tool_pill"]
 bg_color = Color(0.14, 0.10, 0.07, 0.68)
@@ -53,117 +66,142 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TopRightStack" type="VBoxContainer" parent="Root"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -114.0
-offset_top = 88.0
-offset_right = -8.0
-offset_bottom = 188.0
-grow_horizontal = 0
+[node name="TopLeftStack" type="VBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 190.0
+offset_bottom = 96.0
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
-[node name="WidgetPanel" type="PanelContainer" parent="Root/TopRightStack"]
-custom_minimum_size = Vector2(106, 0)
+[node name="WoodBar" type="PanelContainer" parent="Root/TopLeftStack"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_bar")
+
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Row" type="HBoxContainer" parent="Root/TopLeftStack/WoodBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DateSlot" type="PanelContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row"]
+texture_filter = 1
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_slot")
 
-[node name="Margin" type="MarginContainer" parent="Root/TopRightStack/WidgetPanel"]
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot"]
 layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
 
-[node name="VBox" type="VBoxContainer" parent="Root/TopRightStack/WidgetPanel/Margin"]
+[node name="HBox" type="HBoxContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="TopRow" type="HBoxContainer" parent="Root/TopRightStack/WidgetPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="WeatherBox" type="PanelContainer" parent="Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow"]
-custom_minimum_size = Vector2(18, 18)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_money")
-
-[node name="WeatherIcon" type="TextureRect" parent="Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/WeatherBox"]
+[node name="WeatherIcon" type="TextureRect" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin/HBox"]
 texture_filter = 1
-custom_minimum_size = Vector2(14, 14)
+custom_minimum_size = Vector2(8, 8)
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
 stretch_mode = 5
 
-[node name="DateCol" type="VBoxContainer" parent="Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow"]
+[node name="DateLabel" type="Label" parent="Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin/HBox"]
+texture_filter = 2
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
+theme_override_colors/font_color = Color(0.97, 0.92, 0.80, 1)
+theme_override_font_sizes/font_size = 7
+text = "Spring • Hari 1"
 
-[node name="DateLabel" type="Label" parent="Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/DateCol"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.28, 0.15, 0.06, 1)
-theme_override_font_sizes/font_size = 8
-text = "Spring • Hr 1"
-horizontal_alignment = 2
-
-[node name="TimeLabel" type="Label" parent="Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/DateCol"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.34, 0.18, 0.08, 1)
-theme_override_font_sizes/font_size = 8
-text = "06:00 • Th 1"
-horizontal_alignment = 2
-
-[node name="MoneyBox" type="PanelContainer" parent="Root/TopRightStack/WidgetPanel/Margin/VBox"]
+[node name="TimeSlot" type="PanelContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row"]
+texture_filter = 1
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_money")
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_slot")
 
-[node name="MoneyMargin" type="MarginContainer" parent="Root/TopRightStack/WidgetPanel/Margin/VBox/MoneyBox"]
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/TimeSlot"]
 layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 1
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 1
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
 
-[node name="MoneyLabel" type="Label" parent="Root/TopRightStack/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin"]
+[node name="TimeLabel" type="Label" parent="Root/TopLeftStack/WoodBar/Margin/Row/TimeSlot/Margin"]
+texture_filter = 2
 layout_mode = 2
-theme_override_colors/font_color = Color(0.58, 0.14, 0.08, 1)
-theme_override_font_sizes/font_size = 9
-text = "G 100"
-horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.97, 0.92, 0.80, 1)
+theme_override_font_sizes/font_size = 7
+text = "07:00"
 
-[node name="QuestTrackerPanel" type="PanelContainer" parent="Root/TopRightStack"]
+[node name="MoneySlot" type="PanelContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wood_slot")
+
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot"]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CoinIcon" type="TextureRect" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot/Margin/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_coin_icon")
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot/Margin/HBox"]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.62, 1)
+theme_override_font_sizes/font_size = 7
+text = "100 G"
+
+[node name="QuestTrackerPanel" type="PanelContainer" parent="Root/TopLeftStack"]
 visible = false
-custom_minimum_size = Vector2(106, 0)
+custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_quest_tracker")
 
-[node name="Margin" type="MarginContainer" parent="Root/TopRightStack/QuestTrackerPanel"]
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftStack/QuestTrackerPanel"]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 3
 
-[node name="VBox" type="VBoxContainer" parent="Root/TopRightStack/QuestTrackerPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeftStack/QuestTrackerPanel/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="HeaderLabel" type="Label" parent="Root/TopRightStack/QuestTrackerPanel/Margin/VBox"]
+[node name="HeaderLabel" type="Label" parent="Root/TopLeftStack/QuestTrackerPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.82, 0.36, 1)
 theme_override_font_sizes/font_size = 8
 text = "Misi Aktif [Q]"
 
-[node name="ListVBox" type="VBoxContainer" parent="Root/TopRightStack/QuestTrackerPanel/Margin/VBox"]
+[node name="ListVBox" type="VBoxContainer" parent="Root/TopLeftStack/QuestTrackerPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 2
 

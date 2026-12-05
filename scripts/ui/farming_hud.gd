@@ -5,16 +5,16 @@ extends CanvasLayer
 const PlayerFarmingScript := preload("res://scripts/player/player_farming.gd")
 const WEATHER_TEX_PATH: String = "res://assets/ui/weather_icons.png"
 
-@onready var weather_icon: TextureRect = $Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/WeatherBox/WeatherIcon
-@onready var date_label: Label = $Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/DateCol/DateLabel
-@onready var time_label: Label = $Root/TopRightStack/WidgetPanel/Margin/VBox/TopRow/DateCol/TimeLabel
-@onready var money_label: Label = $Root/TopRightStack/WidgetPanel/Margin/VBox/MoneyBox/MoneyMargin/MoneyLabel
+@onready var weather_icon: TextureRect = $Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin/HBox/WeatherIcon
+@onready var date_label: Label = $Root/TopLeftStack/WoodBar/Margin/Row/DateSlot/Margin/HBox/DateLabel
+@onready var time_label: Label = $Root/TopLeftStack/WoodBar/Margin/Row/TimeSlot/Margin/TimeLabel
+@onready var money_label: Label = $Root/TopLeftStack/WoodBar/Margin/Row/MoneySlot/Margin/HBox/MoneyLabel
 @onready var tool_label: Label = $Root/BottomToolStrip/Margin/HBox/ToolLabel
 @onready var harvest_label: Label = $Root/BottomToolStrip/Margin/HBox/HarvestLabel
 @onready var area_banner: PanelContainer = $Root/AreaBanner
 @onready var area_label: Label = $Root/AreaBanner/Margin/AreaLabel
-@onready var quest_tracker_panel: PanelContainer = $Root/TopRightStack/QuestTrackerPanel
-@onready var quest_list_vbox: VBoxContainer = $Root/TopRightStack/QuestTrackerPanel/Margin/VBox/ListVBox
+@onready var quest_tracker_panel: PanelContainer = $Root/TopLeftStack/QuestTrackerPanel
+@onready var quest_list_vbox: VBoxContainer = $Root/TopLeftStack/QuestTrackerPanel/Margin/VBox/ListVBox
 
 var _weather_tex: Texture2D
 var _banner_tween: Tween
@@ -106,7 +106,7 @@ func _refresh_weather() -> void:
 func _refresh_money() -> void:
 	var econ: Node = get_node_or_null("/root/EconomyManager")
 	if econ != null and money_label != null:
-		money_label.text = "G %d" % econ.money
+		money_label.text = "%d G" % econ.money
 
 
 func _on_time_or_date_changed(_hour: int, _minute: int) -> void:
@@ -124,8 +124,10 @@ func _refresh_date_time() -> void:
 		return
 	var s_data = tm.get_current_season_data()
 	var s_name: String = s_data.display_name if s_data != null else "Spring"
-	date_label.text = "%s • Hr %d" % [s_name, tm.current_day]
-	time_label.text = "%s • Th %d" % [tm.get_formatted_time(), tm.current_year]
+	if date_label != null:
+		date_label.text = "%s • Hari %d" % [s_name, tm.current_day]
+	if time_label != null:
+		time_label.text = tm.get_formatted_time()
 
 
 func _on_crop_harvested(crop_data: Resource) -> void:
