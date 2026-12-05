@@ -269,7 +269,7 @@ auto_trigger = true
 shape = SubResource("RectangleShape2D_gate_h")
 
 [node name="DungeonPortal" type="Area2D" parent="."]
-position = Vector2(504, 80)
+position = Vector2(510, 80)
 script = ExtResource("3_door_portal")
 target_scene_path = "res://scenes/world/dungeon_world.tscn"
 target_spawn_name = "FromScenicSpawn"

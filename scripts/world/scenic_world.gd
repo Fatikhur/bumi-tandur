@@ -30,8 +30,15 @@ func _ready() -> void:
 
 
 func _setup_area_gates() -> void:
+	# Hide ForestBorder's extended east dirt road behind the cave mouth so no road peeks out.
+	if ground_layer != null:
+		for x in range(32, 37):
+			ground_layer.set_cell(Vector2i(x, 4), 0, Vector2i(0, 0))
+			ground_layer.set_cell(Vector2i(x, 5), 0, Vector2i(0, 0))
+		WorldAutoTiler.autotile_dirt_cells(ground_layer)
+
 	_add_gate("VillageGate", Vector2(256, 330), "res://assets/environment/village_gate_h.png", true, false)
-	_add_cave_entrance("DungeonGate", Vector2(516, 60), "res://assets/environment/dungeon_cave_east.png", CaveEntranceScript.MouthDirection.EAST_MOUTH)
+	_add_cave_entrance("DungeonGate", Vector2(524, 62), "res://assets/environment/dungeon_cave_east.png", CaveEntranceScript.MouthDirection.EAST_MOUTH)
 
 
 func _add_cave_entrance(cave_name: String, pos: Vector2, tex_path: String, dir: CaveEntranceScript.MouthDirection) -> void:

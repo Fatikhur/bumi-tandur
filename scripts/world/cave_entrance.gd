@@ -58,8 +58,8 @@ func _build_colliders() -> void:
 	add_child(body)
 
 	if mouth_direction == MouthDirection.EAST_MOUTH:
-		# Solid cliff shoulder strictly above the 32px road (river already bounds south)
-		_add_box(body, "NorthCliff", Vector2(6.0, -10.0), Vector2(56.0, 22.0))
+		# Solid cliff rock strictly above the east road (y_world = 64..96)
+		_add_box(body, "NorthCliff", Vector2(4.0, -12.0), Vector2(52.0, 22.0))
 	else:
 		# Solid cliff shoulders left and right of the 36px cavern opening
 		_add_box(body, "WestCliff", Vector2(-42.0, 18.0), Vector2(44.0, 38.0))
@@ -78,12 +78,11 @@ func _add_box(parent: StaticBody2D, col_name: String, pos: Vector2, box_size: Ve
 
 func _build_arcane_effects() -> void:
 	if mouth_direction == MouthDirection.EAST_MOUTH:
-		# Warm flickering dungeon torch on upper-left cliff shoulder (well above river)
-		_add_light("TorchGlowTop", Vector2(-23.0, -8.0), Color(1.0, 0.58, 0.18, 1.0), 24.0, 0.44, true, Color(1.0, 0.78, 0.32, 0.85), 4, 6.4)
-		# Cool arcane rune keystone & cliffside crystal glow
-		_add_light("RuneGlow", Vector2(-8.0, -8.0), Color(0.36, 0.88, 1.0, 1.0), 20.0, 0.36, false)
-		_add_light("CrystalGlow", Vector2(16.0, 24.0), Color(0.36, 0.84, 1.0, 1.0), 18.0, 0.28, false)
-		_add_light("CaveMistGlow", Vector2(-10.0, 18.0), Color(0.34, 0.64, 0.98, 1.0), 24.0, 0.22, true, Color(0.58, 0.92, 1.0, 0.75), 4, 2.4)
+		# Warm fiery torch on the carved stone pillar + cool rune & crystal glow (matching North cave)
+		_add_light("TorchGlowTop", Vector2(1.0, 3.0), Color(1.0, 0.58, 0.18, 1.0), 26.0, 0.46, true, Color(1.0, 0.78, 0.32, 0.85), 4, 6.4)
+		_add_light("RuneGlow", Vector2(-9.0, -8.0), Color(0.36, 0.88, 1.0, 1.0), 20.0, 0.36, false)
+		_add_light("CrystalGlow", Vector2(12.0, 27.0), Color(0.36, 0.84, 1.0, 1.0), 18.0, 0.28, false)
+		_add_light("CaveMistGlow", Vector2(-14.0, 18.0), Color(0.34, 0.64, 0.98, 1.0), 24.0, 0.22, true, Color(0.58, 0.92, 1.0, 0.75), 4, 2.4)
 	else:
 		# Twin warm fiery dungeon torches on the carved pillars
 		_add_light("TorchGlowL", Vector2(-25.0, 10.0), Color(1.0, 0.58, 0.18, 1.0), 28.0, 0.46, true, Color(1.0, 0.78, 0.32, 0.85), 4, 6.2)
